@@ -4,11 +4,11 @@ Who reads Ohm Sweet Ohm, what they try to do and where they get stuck, from the 
 
 ## Method and limits
 
-- **Owner testimony**: four multiple-choice questions (device, moment, pains, recruiter), 2026-11-29; options were drawn from the audit of 2026-11-28 and every answer selected all four, so the answers carry no ranking and the pains are prompted, not spontaneous.
+- **Owner testimony**: four multiple-choice questions (device, moment, pains, recruiter), 2026-11-29; the pain options were drawn from the audit of 2026-11-28 and every answer selected all four, so the answers carry no ranking and the pains are prompted, not spontaneous.
 - **Online research** (`customer-research`, online mode): 19 forum pages opened on 2026-11-29, 17 usable; E2 (a tutorial link share) and F10 (a joke post) carry no pain and are listed for completeness only; only opened pages are cited.
 - **Not covered**: Reddit (every fetch refused), forum.hardware.fr and electronique-pratique (nothing usable found), element14 (timeout).
 - **Sample bias**: small, mostly French (Futura-Sciences 2012-2025), only 2 threads from the last 12 months; most posters got stuck, but A2 is a general discussion and I3 a proposal for a reference page. 6 of the 17 usable threads are about mains or switch-mode boards (F4, F6, F7, F8, A1, I4), outside the site's low-voltage scope (« out of scope » below); their pains transfer.
-- **Confidence**: one level per pain in the table below; the audience caveat (hobby forums, not the site's readers) keeps every level one step below what the counts alone would give, except P1.
+- **Confidence**: one level per pain, by a stated rule: high from 10 threads on at least 5 forums, medium from 5 threads, low below; the audience caveat (hobby forums, not the site's readers) is why no count alone reaches high. Pain IDs stay stable; rows keep their first ranking.
 - **Learners**: weak outside evidence (I1, I2: 2 data points, under the minimum of 5). **Portfolio reviewers**: no outside evidence, owner's statement only.
 
 ## Owner testimony
@@ -28,16 +28,16 @@ Pains, ranked by the number of usable threads where they appear (out of 17):
 | --- | --- | --- | --- | --- |
 | P1 | No method: a dead board and no idea where to start | 10 | F1, F3, F5, F8, F9, A1, A2, D1, I2, I3 | high (5 forums, unprompted) |
 | P2 | Reading a part in circuit: desolder or not, readings that look wrong | 7 | F1, F2, F4, F5, F6, A1, I1 | medium |
-| P3 | No schematic, part not identified (SMD codes, unmarked parts) | 7 | F1, F2, F3, F9, A2, D1, I2 | medium |
+| P3 | No schematic, part not identified (SMD codes, unmarked parts) | 7 | F1, F2, F3, F4, F9, A2, I2 | medium |
 | P4 | Capacitor: cannot tell good from bad with a basic meter | 6 | F2, F4, F5, F6, I1, I2 | medium |
 | P5 | Finding a short: low ohms everywhere, nothing heats | 5 | F2, F3, F7, F8, E1 | medium |
-| P6 | Which meter mode or range for which part | 4 | F1, F2, F6, I4 | low |
-| P7 | Replacing parts without finding the cause | 4 | F3, F7, A2, D1 | low |
-| P8 | Safety fear, rare but intense (one poster plans to rebuy instead of measuring) | 3 | F5, F7, I4 | low |
+| P6 | Which meter mode or range for which part | 3 | F1, F5, I4 | low |
+| P7 | Replacing parts without finding the cause | 5 | F3, F6, F7, A2, D1 | medium |
+| P8 | Safety fear, rare but intense (one poster plans to rebuy instead of measuring) | 2 | F5, I4 | low |
 | P9 | Intermittent fault (dry joint, cracked track) | 3 | F4, F5, A2 | low |
 
 - **Triggers**: a cheap or sentimental object dies, visible damage (swollen capacitor, burnt smell), a fuse that blows at power-on, the wish to learn rather than rebuy.
-- **Desired outcomes**: a first move and an order of operations (two posters ask for a flowchart (A1, I3)), which parts to test with the expected reading, a verdict (repair or give up), safe measurements.
+- **Desired outcomes**: a first move and an order of operations (two posters, A1 and I3, ask for a flowchart), which parts to test with the expected reading, a verdict (repair or give up), safe measurements.
 - **Photos**: helpers ask for photos in 7 threads, of both faces in 3 (F1, F4, F8); posters photograph their boards.
 - **Words to use in French**: panne, carte, condensateur (« condo » when informal), HS, CMS, bip, court-circuit franc, soudure sèche, dessouder, tension, masse, schéma.
 
@@ -80,7 +80,7 @@ Actor names are roles, the ones the use case diagram of #180 will use. Details w
 
 - **Context**: a hobbyist with a basic multimeter and a dead object (toy, speaker, pedal); patient, works over days; photographs the board; afraid of damaging it or getting hurt.
 - **Job**: when an object dies, know where to start and which part to test, to repair instead of rebuying.
-- **Pains**: P1, P2, P4, P6, P8.
+- **Pains**: P1 to P6, P8.
 - **Success**: a first move, an order of operations, the reading to expect, and a clear verdict.
 
 ### Learner
@@ -116,7 +116,7 @@ Candidates, not decisions; each one cites its evidence.
 | N11 | Annotated photos and illustrations that read on a small screen, in the style of the existing figures | beginner repairer, portfolio reviewer | photo requests in 7 threads (both faces in F1, F4, F8), owner rule on #181 |
 | N12 | Show the method and the code behind the site (sources, tests, repository) | portfolio reviewer | owner testimony |
 | N13 | Identify a part from its marking or its place on the board when there is no schematic | beginner repairer, bench repairer | P3 |
-| N14 | Find an intermittent fault (dry joint, cracked track) | bench repairer | P9 |
+| N14 | Find an intermittent fault (dry joint, cracked track) | bench repairer, beginner repairer | P9 |
 
 ## Open questions
 
