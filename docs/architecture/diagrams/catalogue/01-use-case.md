@@ -301,12 +301,12 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
   6. The system gives which part to desolder first and what to check after finding it.
 - **Extensions**:
   - 3a. The low reading is a junction, a charging capacitor or a load that a healthy board or the schematic explains, not a short: the system says so; the repairer resumes UC11 at step 6 (measure again unpowered, regulators included, then power up).
-  - 4a. The rail is only doubtful (a few ohms to a few hundred ohms, with no healthy board or schematic to explain it): the system gives the limited injection first, read as in extension 5c; nothing is lifted or desoldered until the fault is confirmed, and dividing the rail comes only after (guide 92, « Avant de chercher » and « Diviser le rail »).
+  - 4a. The rail is only doubtful (a few ohms to a few hundred ohms, that no healthy board or schematic explains): the system gives the limited injection first, read as in extension 5c; nothing is lifted or desoldered until the fault is confirmed, and dividing the rail comes only after (guide 92, « Avant de chercher » and « Diviser le rail »).
   - 5a. The rail leaks rather than shorts: the system gives the leaking-rail method.
   - 5b. The short is between two rails: the system gives that case.
   - 5c. The injection reaches the rail's nominal voltage, the supply stays out of current limit and nothing heats: no hard short; the repairer notes the current, removes the injection leads, closes what was opened and resumes UC11 at step 6 (measure again unpowered, regulators included, then power up) (guide 92, « Régler et monter par paliers », point 5).
   - 5d. The ceiling of the steps is unknown and the rail is only doubtful: a current limit at 100 mA is a doubt, not a verdict; nothing is desoldered on that reading; the use case ends with the minimal guarantee (guide 03, « Quand s'arrêter »).
-- **Relationships**: extends UC11 at « Rails unpowered » [a rail reads a short or a doubtful low reading] and at « Power-up » [the supply stays in current limit near 0 V, or a part heats]; also started on its own by a repairer who already knows the rail is shorted.
+- **Relationships**: extends UC11 at « Rails unpowered » [a rail reads a short or a doubtful low reading] and at « Power-up » [the supply stays in current limit near 0 V or at the adapter's nominal current, or a part heats]; also started on its own by a repairer who already knows the rail is shorted.
 - **Needs and NFR**: N5, N8; NFR-4.
 - **Today**: guide 92, reachable from the menu (part 9) and from guide 03.
 
