@@ -289,7 +289,7 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
 - **Primary actor**: Repairer.
 - **Stakeholders and interests**: repairer — locate the shorted part without destroying the board or getting burnt; author — injection is described only with a current-limited bench supply.
 - **Precondition**: the board is within the low-voltage scope (UC11 step 3, or guide 00).
-- **Trigger**: a rail reads a short, or a doubtful low resistance to ground with every regulator of the rail reading sound between its input and its output, the supply stays in current limit at power-up, or a fuse blows at power-on.
+- **Trigger**: a rail reads a short, or a doubtful low resistance to ground with every regulator of the rail reading sound between its input and its output, at power-up the supply stays in current limit near 0 V, a part heats, or the limit stays reached at the adapter's nominal current (UC11 7a: a partial voltage with nothing heating first raises the limit in steps), or a fuse blows at power-on.
 - **Minimal guarantee**: no step powers the board normally while the short stands; injection is given only from a current-limited bench supply, at most at the rail's nominal voltage, every other source removed.
 - **Success guarantee**: the shorted part or defect is located, and the repairer knows what to check before replacing it.
 - **Main success scenario**:
@@ -301,6 +301,7 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
   6. The system gives which part to desolder first and what to check after finding it.
 - **Extensions**:
   - 3a. The low reading is a junction, a charging capacitor or a load that a healthy board or the schematic explains, not a short: the system says so; the repairer resumes UC11 at step 6 (measure again unpowered, regulators included, then power up).
+  - 4a. The rail is only doubtful (a few ohms to a few hundred ohms, with no healthy board or schematic to explain it): the system gives the limited injection first, read as in extension 5c; nothing is lifted or desoldered until the fault is confirmed, and dividing the rail comes only after (guide 92, « Avant de chercher » and « Diviser le rail »).
   - 5a. The rail leaks rather than shorts: the system gives the leaking-rail method.
   - 5b. The short is between two rails: the system gives that case.
   - 5c. The injection reaches the rail's nominal voltage, the supply stays out of current limit and nothing heats: no hard short; the repairer notes the current, removes the injection leads, closes what was opened and resumes UC11 at step 6 (measure again unpowered, regulators included, then power up) (guide 92, « Régler et monter par paliers », point 5).
