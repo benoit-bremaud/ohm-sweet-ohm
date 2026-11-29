@@ -30,7 +30,7 @@ flowchart LR
     end
   end
   subgraph Edge ["«device» Cloudflare edge"]
-    Zone["«executionEnvironment» Cloudflare zone benoitbremaud.fr (TLS, HSTS)"]
+    Zone["Cloudflare zone benoitbremaud.fr (TLS, HSTS; zone settings, not a runtime)"]
     subgraph Worker ["«executionEnvironment» Workers isolate: ohm-sweet-ohm-web"]
       WorkerJs["«artifact» Worker bundle (@astrojs/cloudflare server entrypoint)"]
       Assets["«artifact» dist/ (prerendered guides, _headers, CSS, fonts, figures) via ASSETS"]

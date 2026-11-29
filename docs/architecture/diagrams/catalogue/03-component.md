@@ -67,7 +67,7 @@ Solid arrows are runtime calls; dotted arrows are compile-time imports.
 
 ## Deployment view
 
-Where each part runs, the pipelines and the secrets of each hop: [front/08-deployment.md](../front/08-deployment.md) (issue #19, amended by ADR-0005 and #180).
+Where each part runs, how the nodes talk, the deploys by Workers Builds and where the secrets live: [front/08-deployment.md](../front/08-deployment.md) (issue #19, amended by ADR-0005 and #180).
 
 ## Notes
 

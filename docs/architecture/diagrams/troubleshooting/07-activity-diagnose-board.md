@@ -34,6 +34,7 @@ flowchart TD
     R5["Measure each rail to ground both ways, and each regulator input to output, unpowered"]
     R5d["Discharge again"]
     R5n["Do not power the board normally"]
+    RReg["Do not power: the regulator is the suspect (guide 91, « Hors tension »)"]
     R6["Power up from a current-limited bench supply: nominal voltage, low limit, polarity checked"]
     R6r["Raise the limit in steps, up to the original adapter's nominal current"]
     RX1["Switch off at once"]
@@ -66,12 +67,13 @@ flowchart TD
   D0b -->|"[no]"| R5
   R5 --> D1{"unpowered reading?"}
   D1 -->|"[negative or falling, probes not swapped]"| R5d --> R5
-  D1 -->|"[a rail below 1 Ω both ways, or a regulator near 0 Ω input to output]"| R5n --> UC13A
+  D1 -->|"[a rail below 1 Ω both ways]"| R5n --> UC13A
+  D1 -->|"[a regulator near 0 Ω input to output, its rails not below 1 Ω]"| RReg --> M1
   D1 -->|"[a doubtful low reading that no healthy board or schematic explains, regulators sound input to output]"| UC13A
   D1 -->|"[else: kΩ or more, rising, or a low reading a healthy board or schematic explains]"| R6
   R6 --> D2{"supply in current limit, or a part heats?"}
   D2 -->|"[near 0 V, or a part heats]"| RX1
-  D2 -->|"[partial voltage, nothing heats]"| R6r --> D2
+  D2 -->|"[partial voltage, nothing heats, limit below the adapter's nominal current]"| R6r --> D2
   D2 -->|"[still in current limit at the adapter's nominal current]"| RX1
   D2 -->|"[no]"| R6c
   RX1 --> UC13A
@@ -87,9 +89,9 @@ flowchart TD
   UC13A -->|"[doubt, not a verdict]"| S5
   UC16A -->|"[fault located]"| M1
   UC16A -->|"[the fault never shows]"| S5
-  M1{"merge"} --> D5{"a suspect is left?"}
+  M1{"merge"} --> D5{"an untested suspect is left?"}
   D5 -->|"[yes]"| S4 --> R8
-  D5 -->|"[else]"| S5 --> R10 --> End1(["end"])
+  D5 -->|"[else: none, or only « not proven » parts]"| S5 --> R10 --> End1(["end"])
   R8 --> D6{"verdict?"}
   D6 -->|"[faulty]"| D7{"cause of the failure found?"}
   D6 -->|"[not faulty: next suspect]"| M1
@@ -113,7 +115,9 @@ flowchart TD
   Start(["start"]) --> S1
   subgraph Repairer ["Repairer"]
     R1["Inspect the part by the senses (level 1)"]
+    RP["Switch off, remove the batteries, discharge the capacitors and check them with the voltmeter (guides 00, 02)"]
     R2["Measure the part in circuit (level 3)"]
+    RP2["Switch off, remove the batteries, discharge the capacitors and check them with the voltmeter"]
     R3["Lift a leg and measure out of circuit (level 2)"]
     R4["Measure with the named instrument (level 4)"]
   end
@@ -125,9 +129,12 @@ flowchart TD
   end
   S1 --> R1 --> D1{"visible damage?"}
   D1 -->|"[yes: burnt, swollen, cracked]"| Faulty["verdict = faulty"]
-  D1 -->|"[else]"| S2 --> R2 --> D2{"reading in circuit?"}
+  D1 -->|"[else]"| S2 --> Dm{"measurement the guide gives?"}
+  Dm -->|"[ohmmeter, beeper, diode or capacitance]"| RP --> R2
+  Dm -->|"[voltage under power, from the current-limited supply only]"| R2
+  R2 --> D2{"reading in circuit?"}
   D2 -->|"[matches a failure mode]"| Faulty
-  D2 -->|"[ambiguous: parallel paths or junctions]"| S3 --> R3 --> D3{"reading out of circuit?"}
+  D2 -->|"[ambiguous: parallel paths or junctions]"| S3 --> RP2 --> R3 --> D3{"reading out of circuit?"}
   D2 -->|"[matches a healthy part]"| Good["verdict = not faulty"]
   D3 -->|"[matches a failure mode]"| Faulty
   D3 -->|"[matches a healthy part]"| Good
@@ -145,10 +152,11 @@ flowchart TD
 
 - **Two partitions only**: the repairer acts on the board, the site gives the content. The site never measures and holds no state about a diagnosis (no account, no storage), so every site action is « show » or « give ».
 - **Scope first**: the scope check is the first decision and its « yes or unknown » branch ends the activity (guide 00 tree). A board whose mains supply is built in is out of scope even unplugged: its filter capacitor can hold several hundred volts (guide 03, « Sécurité »). A high-voltage marking (160 V, 250 V, 400 V capacitor), an unexpected transformer or a « high voltage » warning also stops the activity; it is often seen only when the markings are noted (guide 03, step 3), hence the second check after R4. Both realise the minimal guarantee of UC11 and NFR-4.
-- **Unpowered rails follow guide 03, step 5**: a rail below 1 Ω both ways, or a regulator near 0 Ω between its input and its output, is never powered normally and goes to the short-circuit search; a doubtful low reading that no healthy board or schematic explains goes to the limited injection of guide 92, once the regulators read sound input to output; kΩ or more, or a rising reading, goes to the power-up. A regulator test proves nothing when both of its rails read below 1 Ω to ground: the short to ground comes first (guide 03, step 5, point 3).
+- **Unpowered rails follow guide 03, step 5**: a rail below 1 Ω both ways is never powered normally and goes to the short-circuit search; a regulator near 0 Ω between its input and its output is never powered either (its output would receive its input voltage) and becomes the suspect itself, so it can never reach the power-up through the short-circuit search; a doubtful low reading that no healthy board or schematic explains goes to the limited injection of guide 92, once the regulators read sound input to output; kΩ or more, or a rising reading, goes to the power-up. A regulator test proves nothing when both of its rails read below 1 Ω to ground: the short to ground comes first (guide 03, step 5, point 3).
 - **Power-up follows guide 03, step 6**: at partial voltage with nothing heating, the limit is raised in steps up to the original adapter's nominal current first; near 0 V, a part that heats, or a supply still in current limit at that current: switch off, then the short-circuit search. A rail too high under power is switched off at once (the current limit does not protect against overvoltage, guide 03, step 7).
 - **Bench order of the levels**: the guides number the levels 1 to 4 (senses, out of circuit, in circuit, instruments) as an order of explanation. At the bench a soldered part is measured in circuit first (level 3); an ambiguous reading is settled by lifting a leg (level 2, guide 02 and guide 03 step 9). The sub-activity draws that bench order; the level numbers keep the guides' labels.
-- **« Not proven » is not « good »**: the sub-activity returns one of three verdicts, so a basic meter never clears a part it cannot test (capacitors first, need N4). A part « not proven » stays a suspect with its measurements noted; the repairer moves to the next suspect, or reaches the stop conditions (guide 03, « Quand s'arrêter »: an instrument or an information one does not have).
+- **Unpowered before the meter** (guide 02, « Sécurité »): ohmmeter, beeper, diode and capacitance readings, and lifting a leg, happen with the board switched off, batteries removed, capacitors discharged and checked with the voltmeter; only voltage readings are taken under power, from the current-limited supply.
+- **« Not proven » is not « good »**: the sub-activity returns one of three verdicts, so a basic meter never clears a part it cannot test (capacitors first, need N4). A part « not proven » stays a suspect with its measurements noted; the repairer moves to the next untested suspect, or, when only « not proven » parts remain, reaches the stop conditions (guide 03, « Quand s'arrêter »: an instrument or an information one does not have).
 - **UC13 and UC16 are call behaviour actions** (⋔): their own steps live in their use case text and in guides 92 and 03. UC13 returns with a located part, with no short (the rail holds its nominal voltage: power-up, guide 92 « Régler et monter par paliers » point 5, then guide 03 step 6), or with a doubt that is not a verdict (stop conditions); UC16 returns with a located fault or with none.
 - **Cause before replacement** (need N7): replacement happens only after the cause is found, or after the parts upstream and downstream read sound (wear or a past cause, guide 03 tree); an unsound upstream or downstream part becomes the suspect. A repair check that fails sends the repairer back to the merge: a fault can hide another (guide 03, « Les règles de la méthode »).
 - **What the redesign must add** (Site partition): an entry by symptom (S2 today needs the reader to open guide 03 and find its table; story #207) and a link from each suspect to its guide inside the flow (S4).

@@ -69,8 +69,8 @@ sequenceDiagram
 ## Notes
 
 - **On demand**: no catalogue page is prerendered (only the troubleshooting guides are, ADR-0003
-  amendment of 2026-11-18), so an import is visible on the site within the 5 s version check plus
-  the Hyperdrive query cache delay, with no redeploy.
+  amendment of 2026-11-18), so an import is visible on the site within the 5 s version check, with
+  no redeploy (the Hyperdrive query cache is off, ADR-0005).
 - **One connection per read**: the Worker opens a connection through Hyperdrive, reads, closes it;
   the cache is per isolate.
 - **Outage**: a failed check or reload is logged and the catalogue in memory keeps being served;

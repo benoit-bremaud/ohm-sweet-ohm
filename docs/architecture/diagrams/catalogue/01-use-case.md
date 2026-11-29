@@ -82,7 +82,7 @@ flowchart LR
   Learner --> UC12
   PortfolioReviewer --> UC17
   UC13 -.->|"«extend» [a rail reads a short or a doubtful low reading] at Rails unpowered"| UC11
-  UC13 -.->|"«extend» [the supply stays in current limit near 0 V, or a part heats] at Power-up"| UC11
+  UC13 -.->|"«extend» [the supply stays in current limit near 0 V or at the adapter's nominal current, or a part heats] at Power-up"| UC11
   UC16 -.->|"«extend» [the fault does not show at the bench] at Fault at the bench"| UC11
   UC18 -.->|"«extend» [the reader wants the guide on paper] at Guide open"| UC12
   Enthusiast --> UC1
@@ -237,9 +237,10 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
   - 1a. The symptom is not one the system lists: the system offers the method from its first step.
   - 3a. The board is out of scope, or the repairer does not know: the system says to stop and to hand the device to a professional; the use case ends with the minimal guarantee.
   - 5a. The markings show a high voltage (a 160 V, 250 V or 400 V capacitor, an unexpected transformer, a « high voltage » warning): continues as 3a.
-  - 6a. A rail reads below 1 Ω in both directions, or a regulator reads near 0 Ω between its input and its output: the repairer does not power the board normally; Find a short circuit (UC13).
-  - 6b. A rail gives a doubtful low reading that no healthy board or schematic explains, the regulators reading sound between input and output: the limited injection of Find a short circuit (UC13).
-  - 6c. After 6a or 6b, UC13 locates the part: the use case resumes at step 9 with it; UC13 finds no short (the rail holds its nominal voltage): the use case resumes at step 7; UC13 ends on a doubt, not a verdict: continues as 10a.
+  - 6a. A rail reads below 1 Ω in both directions: the repairer does not power the board normally; Find a short circuit (UC13).
+  - 6b. A rail gives a doubtful low reading that no healthy board or schematic explains, the regulators reading sound between input and output (guide 92, « Avant de chercher »): the limited injection of Find a short circuit (UC13).
+  - 6c. After 6a or 6b (a rail case), UC13 locates the part: the use case resumes at step 9 with it; UC13 finds no short (the rail holds its nominal voltage): the use case resumes at step 7; UC13 ends on a doubt, not a verdict: continues as 10a.
+  - 6d. A regulator reads near 0 Ω between its input and its output, its rails not below 1 Ω to ground: the repairer does not power the board, since its output would receive its input voltage (guide 91, « Hors tension »); the regulator is the suspect; the use case resumes at step 9. When both of its rails read below 1 Ω, the measurement proves nothing: continues as 6a, then the repairer measures the regulator again.
   - 7a. The supply stays in current limit at partial voltage and nothing heats: the repairer raises the limit in steps, up to the original adapter's nominal current, and watches again.
   - 7b. The supply stays in current limit at a voltage near 0 V, or a part heats, or the limit stays reached at the adapter's nominal current: the repairer switches off at once; Find a short circuit (UC13); continues as 6c.
   - 7c. A rail is too high: the repairer switches off at once (the current limit does not protect against overvoltage); its regulator is the suspect; the use case resumes at step 9.
@@ -267,8 +268,8 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
   1. The repairer opens the guide of the part's family (extension point « Guide open »).
   2. The system shows the summary, the safety note, how to identify the part and its failure modes ranked by frequency, each with what it implies elsewhere.
   3. The repairer inspects the part by the senses (level 1).
-  4. The system gives, for each measurement, whether it holds out of circuit (level 2) or in circuit (level 3), the meter mode and range, the expected reading for a healthy part and for each failure mode, and why the meter reacts so.
-  5. The repairer measures and compares with the expected readings.
+  4. The system gives, for each measurement, whether it holds out of circuit (level 2) or in circuit (level 3), whether it is taken unpowered (ohmmeter, beeper, diode, capacitance: board switched off, batteries removed, capacitors discharged and checked with the voltmeter) or as a voltage under power from a current-limited supply (guides 00, 02), the meter mode and range, the expected reading for a healthy part and for each failure mode, and why the meter reacts so.
+  5. The repairer switches off and discharges the board before any unpowered measurement or desoldering, measures and compares with the expected readings.
   6. The system gives the decision tree and the bench cheat sheet of the guide.
   7. The repairer reaches a verdict and, before replacing, checks the cause upstream and downstream.
 - **Extensions**:
@@ -287,7 +288,7 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
 - **Primary actor**: Repairer.
 - **Stakeholders and interests**: repairer — locate the shorted part without destroying the board or getting burnt; author — injection is described only with a current-limited bench supply.
 - **Precondition**: the board is within the low-voltage scope (UC11 step 3, or guide 00).
-- **Trigger**: a rail reads a short or a doubtful low resistance to ground, a regulator reads near 0 Ω between its input and its output, the supply stays in current limit at power-up, or a fuse blows at power-on.
+- **Trigger**: a rail reads a short, or a doubtful low resistance to ground with every regulator of the rail reading sound between its input and its output, the supply stays in current limit at power-up, or a fuse blows at power-on.
 - **Minimal guarantee**: no step powers the board normally while the short stands; injection is given only from a current-limited bench supply, at most at the rail's nominal voltage, every other source removed.
 - **Success guarantee**: the shorted part or defect is located, and the repairer knows what to check before replacing it.
 - **Main success scenario**:
@@ -299,10 +300,10 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
   6. The system gives which part to desolder first and what to check after finding it.
 - **Extensions**:
   - 3a. The low reading is a junction, a charging capacitor or a load that a healthy board or the schematic explains, not a short: the system says so; the repairer resumes UC11 at step 7 (power-up).
-  - 5c. The injection reaches the rail's nominal voltage, the supply stays out of current limit and nothing heats: no hard short; the repairer notes the current, removes the injection leads, closes what was opened and resumes UC11 at step 7 (guide 92, « Régler et monter par paliers », point 5).
-  - 5d. The ceiling of the steps is unknown and the rail is only doubtful: a current limit at 100 mA is a doubt, not a verdict; nothing is desoldered on that reading; the use case ends with the minimal guarantee (guide 03, « Quand s'arrêter »).
   - 5a. The rail leaks rather than shorts: the system gives the leaking-rail method.
   - 5b. The short is between two rails: the system gives that case.
+  - 5c. The injection reaches the rail's nominal voltage, the supply stays out of current limit and nothing heats: no hard short; the repairer notes the current, removes the injection leads, closes what was opened and resumes UC11 at step 7 (guide 92, « Régler et monter par paliers », point 5).
+  - 5d. The ceiling of the steps is unknown and the rail is only doubtful: a current limit at 100 mA is a doubt, not a verdict; nothing is desoldered on that reading; the use case ends with the minimal guarantee (guide 03, « Quand s'arrêter »).
 - **Relationships**: extends UC11 at « Rails unpowered » [a rail reads a short or a doubtful low reading] and at « Power-up » [the supply stays in current limit near 0 V, or a part heats]; also started on its own by a repairer who already knows the rail is shorted.
 - **Needs and NFR**: N5, N8; NFR-4.
 - **Today**: guide 92, reachable from the menu (part 9) and from guide 03.
