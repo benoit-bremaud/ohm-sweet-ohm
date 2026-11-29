@@ -17,7 +17,7 @@ main content of the site. It also states the goal of the portfolio reviewer, for
 is a showcase of the author's work. It covers the scheduled goals in full and shows later goals
 (dashed) so the model leaves room for them. It does not show how the system is built: the web
 front-end and importer split belongs to the component diagrams
-([03-component.md](03-component.md), [03-component-web.md](../troubleshooting/03-component-web.md)).
+([03-component.md](03-component.md), [03-component-web.md](../front/03-component-web.md)).
 
 ## Diagram
 
@@ -81,7 +81,8 @@ flowchart LR
   Learner --> UC11
   Learner --> UC12
   PortfolioReviewer --> UC17
-  UC13 -.->|"«extend» [a rail reads a short to ground] at Rails unpowered"| UC11
+  UC13 -.->|"«extend» [a rail reads a short or a doubtful low reading] at Rails unpowered"| UC11
+  UC13 -.->|"«extend» [the supply stays in current limit near 0 V, or a part heats] at Power-up"| UC11
   UC16 -.->|"«extend» [the fault does not show at the bench] at Fault at the bench"| UC11
   UC18 -.->|"«extend» [the reader wants the guide on paper] at Guide open"| UC12
   Enthusiast --> UC1
@@ -219,34 +220,39 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
 - **Stakeholders and interests**: repairer — a first move and an order of operations, no damage to the board, no injury; author — the method is applied as written and the low-voltage scope is never bypassed.
 - **Precondition**: none.
 - **Trigger**: a device fails and the repairer opens the site with its symptom (dead, short or blown fuse, a part that heats, no voltage).
-- **Minimal guarantee**: the low-voltage scope (50 V DC, 25 V AC, everywhere on the board) and the stop for an out-of-scope device are shown before any measurement; no step asks to power normally a board whose rail reads as a short.
-- **Success guarantee**: the repairer has a confirmed faulty component and the cause of its failure, or a documented stop with the measurements noted.
+- **Minimal guarantee**: the low-voltage scope (50 V DC, 25 V AC, everywhere on the board; a board whose mains supply is built in is out of scope, even unplugged) and the stop for an out-of-scope device are shown before any measurement; no step asks to power normally a board whose rail reads as a short or whose regulator reads near 0 Ω between its input and its output; when the diagnosis stops, the measurements are noted so the board can be resumed or handed over.
+- **Success guarantee**: the repairer has a confirmed faulty component and the cause of its failure.
 - **Main success scenario**:
   1. The repairer states the symptom.
-  2. The system shows the scope and the bench safety rules (guide 00) and asks whether the whole board stays within it.
+  2. The system shows the scope and the bench safety rules (guide 00) and asks whether the whole board stays within it: no built-in mains supply, nothing above 50 V DC or 25 V AC anywhere, no high-voltage marking (160 V, 250 V or 400 V capacitor), unexpected transformer or « high voltage » warning.
   3. The repairer confirms that the board is within the scope.
   4. The system gives the first move and the order of operations for that symptom (guide 03): history and external causes, photographs, inspection, rails unpowered, power-up on a current-limited supply, rails under power, reducing the zone.
-  5. The repairer collects the history, rules out external causes, photographs both faces and inspects the discharged board.
-  6. The repairer measures each rail to ground, unpowered, and compares with the readings the system gives (extension point « Rails unpowered »).
-  7. The repairer powers the board from a current-limited supply and checks each rail under power, input first.
+  5. The repairer collects the history, rules out external causes, photographs both faces, notes the markings and inspects the discharged board.
+  6. The repairer measures each rail to ground, unpowered, in both directions of the probes, and the resistance between the input and the output of each regulator, and compares with the readings the system gives (extension point « Rails unpowered »).
+  7. The repairer powers the board from a current-limited bench supply and checks each rail under power, input first (extension point « Power-up »).
   8. The repairer reproduces the fault at the bench and divides the stage chain, comparing with a healthy board when one exists (extension point « Fault at the bench »).
   9. The system points to the component guide of each suspect, in their order of failure frequency (continues with UC12).
   10. The repairer confirms the faulty component and finds why it failed before replacing it.
 - **Extensions**:
   - 1a. The symptom is not one the system lists: the system offers the method from its first step.
-  - 3a. The board is out of scope, or the repairer does not know: the system says to stop and to hand a mains device to a professional; the use case ends with the minimal guarantee.
-  - 6a. A rail reads a short, or a doubtful low reading that no healthy board or schematic explains: Find a short circuit (UC13); the use case resumes at step 9 with the part found.
-  - 7a. The supply stays in current limit at a voltage near 0 V, or a part heats: the repairer switches off; continues as 6a.
-  - 7b. A rail is too high: the repairer switches off at once; its regulator is the suspect; the use case resumes at step 9.
-  - 7c. A rail is absent or low: the repairer traces it back towards its source (guide 91); the use case resumes at step 9.
-  - 8a. The fault does not show at the bench: Find an intermittent fault (UC16); the use case resumes at step 9.
-  - 10a. Nothing is left to divide and no component is confirmed: the system gives the stop conditions; the repairer notes the measurements to resume later or hand the board over; the use case ends with the minimal guarantee.
-  - 10b. The cause of the failure is not found: the repairer checks the parts upstream and downstream that the component guide names before replacing.
-- **Extension points**: « Rails unpowered » (step 6), « Fault at the bench » (step 8).
-- **Relationships**: extended by UC13 at « Rails unpowered » and by UC16 at « Fault at the bench »; continues with UC12 (navigation, no «include», as between UC2 and UC3).
+  - 3a. The board is out of scope, or the repairer does not know: the system says to stop and to hand the device to a professional; the use case ends with the minimal guarantee.
+  - 5a. The markings show a high voltage (a 160 V, 250 V or 400 V capacitor, an unexpected transformer, a « high voltage » warning): continues as 3a.
+  - 6a. A rail reads below 1 Ω in both directions, or a regulator reads near 0 Ω between its input and its output: the repairer does not power the board normally; Find a short circuit (UC13).
+  - 6b. A rail gives a doubtful low reading that no healthy board or schematic explains, the regulators reading sound between input and output: the limited injection of Find a short circuit (UC13).
+  - 6c. After 6a or 6b, UC13 locates the part: the use case resumes at step 9 with it; UC13 finds no short (the rail holds its nominal voltage): the use case resumes at step 7; UC13 ends on a doubt, not a verdict: continues as 10a.
+  - 7a. The supply stays in current limit at partial voltage and nothing heats: the repairer raises the limit in steps, up to the original adapter's nominal current, and watches again.
+  - 7b. The supply stays in current limit at a voltage near 0 V, or a part heats, or the limit stays reached at the adapter's nominal current: the repairer switches off at once; Find a short circuit (UC13); continues as 6c.
+  - 7c. A rail is too high: the repairer switches off at once (the current limit does not protect against overvoltage); its regulator is the suspect; the use case resumes at step 9.
+  - 7d. A rail is absent or low: the repairer traces it back towards its source (guide 91); the use case resumes at step 9.
+  - 8a. The fault does not show at the bench: Find an intermittent fault (UC16); the use case resumes at step 9 with the part located, or continues as 10a when the fault never shows.
+  - 10a. Nothing is left to divide and no component is confirmed, or a part stays « not proven » with no other suspect: the system gives the stop conditions; the repairer notes the measurements to resume later or hand the board over; the use case ends with the minimal guarantee.
+  - 10b. The cause of the failure is not found: the repairer checks the parts upstream and downstream that the component guide names before replacing; an unsound one becomes the suspect (step 9).
+  - 10c. The repair check fails: another fault is present; the use case resumes at step 9.
+- **Extension points**: « Rails unpowered » (step 6), « Power-up » (step 7), « Fault at the bench » (step 8).
+- **Relationships**: extended by UC13 at « Rails unpowered » and at « Power-up », and by UC16 at « Fault at the bench »; continues with UC12 (navigation, no «include», as between UC2 and UC3).
 - **Needs and NFR**: N1, N2, N7, N8; NFR-4.
 - **Realisation**: [07-activity-diagnose-board.md](../troubleshooting/07-activity-diagnose-board.md) (`ACT-diagnose-board`).
-- **Today**: guide 03 holds the method, its symptom table (step 1), its decision tree and its stop conditions; the site has no entry by symptom: the menu lists the guides by component family (#191).
+- **Today**: guide 03 holds the method, its symptom table (step 1), its decision tree and its stop conditions; the site has no entry by symptom: the menu lists the guides by component family. Entry by symptom: story #207; a menu scannable on a phone: #191.
 
 ### UC12 — Follow a component guide at the bench (content shipped for families 1 to 3; reading support planned, epic #161)
 
@@ -273,7 +279,7 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
 - **Extension points**: « Guide open » (step 1).
 - **Relationships**: extended by UC18 at « Guide open ».
 - **Needs and NFR**: N3, N4, N6, N7, N8, N11; NFR-1, NFR-2, NFR-4.
-- **Today**: every published component guide follows the template (levels 1 to 4, decision tree, cheat sheet, sources); its figures are generated and tested (`scripts/figures`); the guides overflow the screen on a phone and a tablet (UI review 2026-11-28, finding 1, #186).
+- **Today**: every published component guide follows the template (levels 1 to 4, decision tree, cheat sheet, sources); its figures come from the generator (`scripts/figures`, checked by `generate.py --check`), or are illustrations drawn in the style of `joints.svg` and `indices.svg` that pass the illustration tests of `scripts/figures/test_figures.py` (`test_illustrations_are_found`, `test_illustration_is_a_safe_standalone_svg`); the guides overflow the screen on a phone and a tablet (UI review 2026-11-28, finding 1, #186).
 
 ### UC13 — Find a short circuit (content shipped: guide 92)
 
@@ -281,7 +287,7 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
 - **Primary actor**: Repairer.
 - **Stakeholders and interests**: repairer — locate the shorted part without destroying the board or getting burnt; author — injection is described only with a current-limited bench supply.
 - **Precondition**: the board is within the low-voltage scope (UC11 step 3, or guide 00).
-- **Trigger**: a rail reads a short or a doubtful low resistance to ground, or a fuse blows at power-on.
+- **Trigger**: a rail reads a short or a doubtful low resistance to ground, a regulator reads near 0 Ω between its input and its output, the supply stays in current limit at power-up, or a fuse blows at power-on.
 - **Minimal guarantee**: no step powers the board normally while the short stands; injection is given only from a current-limited bench supply, at most at the rail's nominal voltage, every other source removed.
 - **Success guarantee**: the shorted part or defect is located, and the repairer knows what to check before replacing it.
 - **Main success scenario**:
@@ -292,10 +298,12 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
   5. The repairer applies them until one part or one spot holds the fault.
   6. The system gives which part to desolder first and what to check after finding it.
 - **Extensions**:
-  - 3a. The low reading is a junction or a charging capacitor, not a short: the system says so; the repairer resumes UC11 at the power-up.
+  - 3a. The low reading is a junction, a charging capacitor or a load that a healthy board or the schematic explains, not a short: the system says so; the repairer resumes UC11 at step 7 (power-up).
+  - 5c. The injection reaches the rail's nominal voltage, the supply stays out of current limit and nothing heats: no hard short; the repairer notes the current, removes the injection leads, closes what was opened and resumes UC11 at step 7 (guide 92, « Régler et monter par paliers », point 5).
+  - 5d. The ceiling of the steps is unknown and the rail is only doubtful: a current limit at 100 mA is a doubt, not a verdict; nothing is desoldered on that reading; the use case ends with the minimal guarantee (guide 03, « Quand s'arrêter »).
   - 5a. The rail leaks rather than shorts: the system gives the leaking-rail method.
   - 5b. The short is between two rails: the system gives that case.
-- **Relationships**: extends UC11 at « Rails unpowered » [a rail reads a short to ground]; also started on its own by a repairer who already knows the rail is shorted.
+- **Relationships**: extends UC11 at « Rails unpowered » [a rail reads a short or a doubtful low reading] and at « Power-up » [the supply stays in current limit near 0 V, or a part heats]; also started on its own by a repairer who already knows the rail is shorted.
 - **Needs and NFR**: N5, N8; NFR-4.
 - **Today**: guide 92, reachable from the menu (part 9) and from guide 03.
 
@@ -317,7 +325,7 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
   - 1a. The repairer kept the address of the section: the system opens it directly.
   - 3a. The passage is in another guide: the technique index of the menu points to the guide that explains the technique.
 - **Needs and NFR**: N9; NFR-2.
-- **Today**: every guide ends with a bench cheat sheet and the menu has a technique index; a guide has no table of contents and no previous or next link (UI review finding 5, #192).
+- **Today**: every guide ends with a bench cheat sheet and the menu has a technique index; every heading already has an anchor (Astro heading ids, used by the menu links such as `#appareils-de-mesure-et-de-test--84`), not guarded by a test; a guide has no table of contents (to design) and no previous or next link (UI review finding 5, #192).
 
 ### UC15 — Identify a part without a schematic (partly shipped: guide 90 and the « Identifier le composant » section of each guide)
 
@@ -338,7 +346,7 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
   - 3a. The marking is erased or illegible: the system suggests comparing with an identical part on the board or on a board of the same model, and notes that a package that heated is itself a clue.
   - 5a. The family stays unknown: the repairer locates the rails and the regulators (guide 03, step 3) to narrow down the part's role; the use case ends with the minimal guarantee.
 - **Needs and NFR**: N13, N11; NFR-1.
-- **Today**: guide 90 explains how to photograph pins and read an IC marking; each component guide has its identification section; there is no entry by marking.
+- **Today**: guide 90 explains how to photograph pins and read an IC marking; its figures come from the generator (`test_guide_90.py`) and its illustrations `joints.svg` and `indices.svg` pass the illustration tests of `scripts/figures/test_figures.py`; each component guide has its identification section; there is no entry by marking.
 
 ### UC16 — Find an intermittent fault (partly shipped: section of guide 03)
 
@@ -353,7 +361,7 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
   1. The repairer opens the intermittent-fault method.
   2. The system gives the unpowered checks first: continuity between each pin and its track, pressing lightly with an insulating tool.
   3. The repairer runs them.
-  4. The system gives the powered checks on a current-limited supply: tap and flex with an insulating tool, note the dependence on temperature, record the measurement over time.
+  4. The system gives the powered checks on a current-limited supply: tap the board and the parts with an insulating, non-metallic tool, move the connectors and the cables gently without unplugging them, note the dependence on temperature, record the measurement over time.
   5. The repairer provokes the fault and locates it (continues with UC12 for the suspect part).
 - **Extensions**:
   - 5a. The fault never shows: the system gives the stop conditions; the repairer notes the measurements; the use case ends with the minimal guarantee.
@@ -372,7 +380,7 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
 - **Success guarantee**: the reviewer has seen a representative guide or block with its sources, illustrations and safety scope, and has reached the public repository and its conception dossier.
 - **Main success scenario**:
   1. The reviewer opens the site.
-  2. The system presents the author, the two contents (catalogue and guides) and their quality marks: cited sources, generated and tested figures, the safety scope.
+  2. The system presents the author, the two contents (catalogue and guides) and their quality marks: cited sources, figures from the generator and tested illustrations (NFR-1), the safety scope.
   3. The reviewer opens a representative guide or block.
   4. The system gives the way to the public repository, its licences and how the site is built and checked.
 - **Extensions**:
