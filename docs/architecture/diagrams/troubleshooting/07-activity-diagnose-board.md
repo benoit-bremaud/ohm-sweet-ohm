@@ -131,7 +131,7 @@ flowchart TD
   S1 --> R1 --> D1{"visible damage?"}
   D1 -->|"[yes: burnt, swollen, cracked]"| Faulty["verdict = faulty"]
   D1 -->|"[else]"| S2 --> Dm{"measurement the guide gives?"}
-  Dm -->|"[voltage under power, current-limited supply, and no unpowered reading forbids power-up: no rail below 1 Ω, no regulator near 0 Ω input to output, every doubtful reading settled, no rail found too high]"| R2
+  Dm -->|"[voltage under power, current-limited supply, and no fault that forbids power-up is still on the board: no rail below 1 Ω, no regulator near 0 Ω input to output, no current limit or part heating at power-up, no rail found too high, every doubtful reading shown harmless]"| RPow2["Power up through the current-limited supply only"] --> R2
   Dm -->|"[else]"| RP --> R2
   R2 --> D2{"reading in circuit?"}
   D2 -->|"[matches a failure mode]"| Faulty
@@ -141,7 +141,7 @@ flowchart TD
   D3 -->|"[matches a healthy part]"| Good
   D3 -->|"[a basic meter cannot prove it]"| S4 --> Di{"instrument use?"}
   Di -->|"[unpowered]"| R4
-  Di -->|"[under power, and no unpowered reading forbids power-up: no rail below 1 Ω, no regulator near 0 Ω input to output, every doubtful reading settled, no rail found too high]"| RPow --> R4
+  Di -->|"[under power, and no fault that forbids power-up is still on the board: no rail below 1 Ω, no regulator near 0 Ω input to output, no current limit or part heating at power-up, no rail found too high, every doubtful reading shown harmless]"| RPow --> R4
   Di -->|"[else: needs power the flow forbids]"| NotProven
   R4 --> D4{"instrument available and conclusive?"}
   D4 -->|"[yes, faulty]"| Faulty
