@@ -8,7 +8,7 @@ Who reads Ohm Sweet Ohm, what they try to do and where they get stuck, from the 
 - **Online research** (`customer-research`, online mode): 19 forum pages opened on 2026-11-29, 17 usable; E2 (a tutorial link share) and F10 (a joke post) carry no pain and are listed for completeness only; only opened pages are cited.
 - **Not covered**: Reddit (every fetch refused), forum.hardware.fr and electronique-pratique (nothing usable found), element14 (timeout).
 - **Sample bias**: small, mostly French (Futura-Sciences 2012-2025), only 2 threads from the last 12 months; most posters got stuck, but A2 is a general discussion and I3 a proposal for a reference page. 6 of the 17 usable threads are about mains or switch-mode boards (F4, F6, F7, F8, A1, I4), outside the site's low-voltage scope (« out of scope » below); their pains transfer.
-- **Confidence**: one level per pain, by a stated rule: high from 10 threads on at least 5 forums, medium from 5 threads, low below; the audience caveat (hobby forums, not the site's readers) is why no count alone reaches high. Pain IDs stay stable; rows keep their first ranking.
+- **Confidence**: one level per pain, by a stated rule: high from 10 threads on at least 5 forums, medium from 5 threads, low below; no pain reaches high (P1 has 10 threads but on 4 forums); the audience caveat (hobby forums, not the site's readers) also holds. Pain IDs stay stable; rows keep their first ranking.
 - **Learners**: weak outside evidence (I1, I2: 2 data points, under the minimum of 5). **Portfolio reviewers**: no outside evidence, owner's statement only.
 
 ## Owner testimony
@@ -26,7 +26,7 @@ Pains, ranked by the number of usable threads where they appear (out of 17):
 
 | # | Pain | Threads | Sources | Confidence |
 | --- | --- | --- | --- | --- |
-| P1 | No method: a dead board and no idea where to start | 10 | F1, F3, F5, F8, F9, A1, A2, D1, I2, I3 | high (5 forums, unprompted) |
+| P1 | No method: a dead board and no idea where to start | 10 | F1, F3, F5, F8, F9, A1, A2, D1, I2, I3 | medium (4 forums, unprompted; strongest signal) |
 | P2 | Reading a part in circuit: desolder or not, readings that look wrong | 7 | F1, F2, F4, F5, F6, A1, I1 | medium |
 | P3 | No schematic, part not identified (SMD codes, unmarked parts) | 7 | F1, F2, F3, F4, F9, A2, I2 | medium |
 | P4 | Capacitor: cannot tell good from bad with a basic meter | 6 | F2, F4, F5, F6, I1, I2 | medium |
