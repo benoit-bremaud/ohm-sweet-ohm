@@ -239,7 +239,7 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
   - 5a. The markings show a high voltage (a 160 V, 250 V or 400 V capacitor, an unexpected transformer, a « high voltage » warning): continues as 3a.
   - 6a. A rail reads below 1 Ω in both directions: the repairer does not power the board normally; Find a short circuit (UC13).
   - 6b. A rail gives a doubtful low reading that no healthy board or schematic explains, the regulators reading sound between input and output (guide 92, « Avant de chercher »): the limited injection of Find a short circuit (UC13).
-  - 6c. After 6a or 6b (a rail case), UC13 locates the part: the use case resumes at step 9 with it; UC13 finds no short (the rail holds its nominal voltage): the use case resumes at step 7; UC13 ends on a doubt, not a verdict: continues as 10a.
+  - 6c. After 6a or 6b (a rail case), UC13 locates the part: the use case resumes at step 9 with it; UC13 finds no short (the rail holds its nominal voltage): the use case resumes at step 6 (measure again unpowered, regulators included, then power up); UC13 ends on a doubt, not a verdict: continues as 10a.
   - 6d. A regulator reads near 0 Ω between its input and its output, its rails not below 1 Ω to ground: the repairer does not power the board, since its output would receive its input voltage (guide 91, « Hors tension »); the regulator is the suspect; the use case resumes at step 9. When both of its rails read below 1 Ω, the measurement proves nothing: continues as 6a, then the repairer measures the regulator again.
   - 7a. The supply stays in current limit at partial voltage and nothing heats: the repairer raises the limit in steps, up to the original adapter's nominal current, and watches again.
   - 7b. The supply stays in current limit at a voltage near 0 V, or a part heats, or the limit stays reached at the adapter's nominal current: the repairer switches off at once; Find a short circuit (UC13); continues as 6c.
@@ -268,12 +268,13 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
   1. The repairer opens the guide of the part's family (extension point « Guide open »).
   2. The system shows the summary, the safety note, how to identify the part and its failure modes ranked by frequency, each with what it implies elsewhere.
   3. The repairer inspects the part by the senses (level 1).
-  4. The system gives, for each measurement, whether it holds out of circuit (level 2) or in circuit (level 3), whether it is taken unpowered (ohmmeter, beeper, diode, capacitance: board switched off, batteries removed, capacitors discharged and checked with the voltmeter) or as a voltage under power from a current-limited supply (guides 00, 02), the meter mode and range, the expected reading for a healthy part and for each failure mode, and why the meter reacts so.
+  4. The system gives, for each measurement, whether it holds out of circuit (level 2) or in circuit (level 3), whether it is taken unpowered (ohmmeter, beeper, diode, capacitance: board switched off, batteries removed, capacitors discharged and checked with the voltmeter) or as a voltage under power from a current-limited supply when no unpowered reading forbids the power-up (guides 00, 02, 91), the meter mode and range, the expected reading for a healthy part and for each failure mode, and why the meter reacts so.
   5. The repairer switches off and discharges the board before any unpowered measurement or desoldering, measures and compares with the expected readings.
   6. The system gives the decision tree and the bench cheat sheet of the guide.
   7. The repairer reaches a verdict and, before replacing, checks the cause upstream and downstream.
 - **Extensions**:
   - 1a. The guide is not written yet (a menu row without a link): the system says it is planned; the use case ends with the minimal guarantee.
+  - 4a. UC11 forbade the power-up (a rail below 1 Ω, 6a; a doubtful reading not settled, 6b; a regulator near 0 Ω between input and output, 6d; current limit or a part heating at power-up, 7b; a rail too high, 7c): only unpowered and out-of-circuit measurements apply; a fault that only a powered measurement could show stays « not proven ».
   - 5a. The reading in circuit is ambiguous (parallel paths, conducting junctions, charging capacitors): the system explains why and when to lift a leg (guide 02); the use case resumes at step 5 out of circuit.
   - 5b. A basic meter cannot prove the fault: the system says so and names the method or the instrument that can (level 4, instrument pages i1 to i8); the verdict stays « not proven », never « good ».
   - 7a. The part is faulty: the system gives how to replace it; the repairer replaces it and checks the repair (guide 03, step 10).
@@ -299,10 +300,10 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
   5. The repairer applies them until one part or one spot holds the fault.
   6. The system gives which part to desolder first and what to check after finding it.
 - **Extensions**:
-  - 3a. The low reading is a junction, a charging capacitor or a load that a healthy board or the schematic explains, not a short: the system says so; the repairer resumes UC11 at step 7 (power-up).
+  - 3a. The low reading is a junction, a charging capacitor or a load that a healthy board or the schematic explains, not a short: the system says so; the repairer resumes UC11 at step 6 (measure again unpowered, regulators included, then power up).
   - 5a. The rail leaks rather than shorts: the system gives the leaking-rail method.
   - 5b. The short is between two rails: the system gives that case.
-  - 5c. The injection reaches the rail's nominal voltage, the supply stays out of current limit and nothing heats: no hard short; the repairer notes the current, removes the injection leads, closes what was opened and resumes UC11 at step 7 (guide 92, « Régler et monter par paliers », point 5).
+  - 5c. The injection reaches the rail's nominal voltage, the supply stays out of current limit and nothing heats: no hard short; the repairer notes the current, removes the injection leads, closes what was opened and resumes UC11 at step 6 (measure again unpowered, regulators included, then power up) (guide 92, « Régler et monter par paliers », point 5).
   - 5d. The ceiling of the steps is unknown and the rail is only doubtful: a current limit at 100 mA is a doubt, not a verdict; nothing is desoldered on that reading; the use case ends with the minimal guarantee (guide 03, « Quand s'arrêter »).
 - **Relationships**: extends UC11 at « Rails unpowered » [a rail reads a short or a doubtful low reading] and at « Power-up » [the supply stays in current limit near 0 V, or a part heats]; also started on its own by a repairer who already knows the rail is shorted.
 - **Needs and NFR**: N5, N8; NFR-4.

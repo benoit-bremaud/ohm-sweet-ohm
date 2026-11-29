@@ -85,7 +85,7 @@ flowchart TD
   D4 -->|"[no]"| UC16A
   D4 -->|"[yes]"| R7d --> M1
   UC13A -->|"[part located]"| M1
-  UC13A -->|"[no short: the rail holds its nominal voltage]"| R6
+  UC13A -->|"[no short: the rail holds its nominal voltage]"| R5
   UC13A -->|"[doubt, not a verdict]"| S5
   UC16A -->|"[fault located]"| M1
   UC16A -->|"[the fault never shows]"| S5
@@ -115,10 +115,11 @@ flowchart TD
   Start(["start"]) --> S1
   subgraph Repairer ["Repairer"]
     R1["Inspect the part by the senses (level 1)"]
-    RP["Switch off, remove the batteries, discharge the capacitors and check them with the voltmeter (guides 00, 02)"]
+    RP["Switch off, remove the batteries, discharge the capacitors and check them with the voltmeter (guides 00, 02); unpowered and out-of-circuit methods only"]
     R2["Measure the part in circuit (level 3)"]
     RP2["Switch off, remove the batteries, discharge the capacitors and check them with the voltmeter"]
     R3["Lift a leg and measure out of circuit (level 2)"]
+    RPow["Power up through the current-limited supply only"]
     R4["Measure with the named instrument (level 4)"]
   end
   subgraph Site ["Site (apps/web)"]
@@ -130,15 +131,19 @@ flowchart TD
   S1 --> R1 --> D1{"visible damage?"}
   D1 -->|"[yes: burnt, swollen, cracked]"| Faulty["verdict = faulty"]
   D1 -->|"[else]"| S2 --> Dm{"measurement the guide gives?"}
-  Dm -->|"[ohmmeter, beeper, diode or capacitance]"| RP --> R2
-  Dm -->|"[voltage under power, from the current-limited supply only]"| R2
+  Dm -->|"[voltage under power, current-limited supply, and no unpowered reading forbids power-up: no rail below 1 Ω, no regulator near 0 Ω input to output, every doubtful reading settled, no rail found too high]"| R2
+  Dm -->|"[else]"| RP --> R2
   R2 --> D2{"reading in circuit?"}
   D2 -->|"[matches a failure mode]"| Faulty
   D2 -->|"[ambiguous: parallel paths or junctions]"| S3 --> RP2 --> R3 --> D3{"reading out of circuit?"}
   D2 -->|"[matches a healthy part]"| Good["verdict = not faulty"]
   D3 -->|"[matches a failure mode]"| Faulty
   D3 -->|"[matches a healthy part]"| Good
-  D3 -->|"[a basic meter cannot prove it]"| S4 --> R4 --> D4{"instrument available and conclusive?"}
+  D3 -->|"[a basic meter cannot prove it]"| S4 --> Di{"instrument use?"}
+  Di -->|"[unpowered]"| R4
+  Di -->|"[under power, and no unpowered reading forbids power-up: no rail below 1 Ω, no regulator near 0 Ω input to output, every doubtful reading settled, no rail found too high]"| RPow --> R4
+  Di -->|"[else: needs power the flow forbids]"| NotProven
+  R4 --> D4{"instrument available and conclusive?"}
   D4 -->|"[yes, faulty]"| Faulty
   D4 -->|"[yes, healthy]"| Good
   D4 -->|"[else]"| NotProven["verdict = not proven"]
@@ -152,10 +157,11 @@ flowchart TD
 
 - **Two partitions only**: the repairer acts on the board, the site gives the content. The site never measures and holds no state about a diagnosis (no account, no storage), so every site action is « show » or « give ».
 - **Scope first**: the scope check is the first decision and its « yes or unknown » branch ends the activity (guide 00 tree). A board whose mains supply is built in is out of scope even unplugged: its filter capacitor can hold several hundred volts (guide 03, « Sécurité »). A high-voltage marking (160 V, 250 V, 400 V capacitor), an unexpected transformer or a « high voltage » warning also stops the activity; it is often seen only when the markings are noted (guide 03, step 3), hence the second check after R4. Both realise the minimal guarantee of UC11 and NFR-4.
+- **No short found is not a power-up**: when UC13 finds no short, the repairer measures again unpowered, regulators included (guide 91, « Hors tension », point 6: a regulator test proves nothing while both of its rails read below 1 Ω), and the decision on the unpowered readings is taken again.
 - **Unpowered rails follow guide 03, step 5**: a rail below 1 Ω both ways is never powered normally and goes to the short-circuit search; a regulator near 0 Ω between its input and its output is never powered either (its output would receive its input voltage) and becomes the suspect itself, so it can never reach the power-up through the short-circuit search; a doubtful low reading that no healthy board or schematic explains goes to the limited injection of guide 92, once the regulators read sound input to output; kΩ or more, or a rising reading, goes to the power-up. A regulator test proves nothing when both of its rails read below 1 Ω to ground: the short to ground comes first (guide 03, step 5, point 3).
 - **Power-up follows guide 03, step 6**: at partial voltage with nothing heating, the limit is raised in steps up to the original adapter's nominal current first; near 0 V, a part that heats, or a supply still in current limit at that current: switch off, then the short-circuit search. A rail too high under power is switched off at once (the current limit does not protect against overvoltage, guide 03, step 7).
 - **Bench order of the levels**: the guides number the levels 1 to 4 (senses, out of circuit, in circuit, instruments) as an order of explanation. At the bench a soldered part is measured in circuit first (level 3); an ambiguous reading is settled by lifting a leg (level 2, guide 02 and guide 03 step 9). The sub-activity draws that bench order; the level numbers keep the guides' labels.
-- **Unpowered before the meter** (guide 02, « Sécurité »): ohmmeter, beeper, diode and capacitance readings, and lifting a leg, happen with the board switched off, batteries removed, capacitors discharged and checked with the voltmeter; only voltage readings are taken under power, from the current-limited supply.
+- **Unpowered before the meter** (guide 02, « Sécurité »): ohmmeter, beeper, diode and capacitance readings, and lifting a leg, happen with the board switched off, batteries removed, capacitors discharged and checked with the voltmeter; only voltage readings, and an instrument that needs power (oscilloscope on a rail, guide 03 step 7, page i2), are taken under power, from the current-limited supply, and only when no unpowered reading forbids the power-up (guide 91, « Première mise sous tension »). Otherwise the part is judged with unpowered and out-of-circuit methods only, or stays « not proven ».
 - **« Not proven » is not « good »**: the sub-activity returns one of three verdicts, so a basic meter never clears a part it cannot test (capacitors first, need N4). A part « not proven » stays a suspect with its measurements noted; the repairer moves to the next untested suspect, or, when only « not proven » parts remain, reaches the stop conditions (guide 03, « Quand s'arrêter »: an instrument or an information one does not have).
 - **UC13 and UC16 are call behaviour actions** (⋔): their own steps live in their use case text and in guides 92 and 03. UC13 returns with a located part, with no short (the rail holds its nominal voltage: power-up, guide 92 « Régler et monter par paliers » point 5, then guide 03 step 6), or with a doubt that is not a verdict (stop conditions); UC16 returns with a located fault or with none.
 - **Cause before replacement** (need N7): replacement happens only after the cause is found, or after the parts upstream and downstream read sound (wear or a past cause, guide 03 tree); an unsound upstream or downstream part becomes the suspect. A repair check that fails sends the repairer back to the merge: a fault can hide another (guide 03, « Les règles de la méthode »).
