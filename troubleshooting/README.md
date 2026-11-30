@@ -12,7 +12,7 @@ Savoir, à l'établi, si un composant monté sur un PCB est mort ou vivant : des
 
 ## Menu
 
-Du plus simple au plus complexe. Une ligne sans lien est une fiche à venir ; son issue la suit.
+Du plus simple au plus complexe. Une ligne sans lien est une fiche à venir ; son issue la suit. L'ordre de rédaction, les références typiques et l'état de chaque fiche de composant sont dans le [suivi des fiches](suivi-des-fiches.md).
 
 ### 0. Bases (à lire en premier)
 
@@ -46,6 +46,7 @@ Une page par instrument : ce qu'il est, comment le choisir et l'entretenir. Le c
 | [11 Potentiomètre](11_potentiometre/README.md) | fréquent |
 | [12 Thermistance CTN/CTP](12_thermistance/README.md) | occasionnel |
 | [13 Résistance fusible et fusible](13_fusible/README.md) | fréquent |
+| 14 Varistance (MOV) | — |
 
 ### 2. Condensateurs — #86
 
@@ -75,7 +76,7 @@ Une page par instrument : ce qu'il est, comment le choisir et l'entretenir. Le c
 | 42 Diode Zener | — |
 | 43 LED | — |
 | 44 Diode TVS | — |
-| 45 Pont redresseur | — |
+| 45 Pont redresseur (4 bornes) | — |
 | 46 Varicap | — |
 
 ### 5. Transistors — #89
