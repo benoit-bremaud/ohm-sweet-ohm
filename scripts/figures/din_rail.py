@@ -112,7 +112,9 @@ def modular_device(
 def terminal_block(
     x: float, y: float, poles: int, pole_mm: float = 5.2, kind: str = "screw"
 ) -> tuple[str, tuple[Point, ...]]:
-    """Terminal block of `poles` poles, `pole_mm` wide each (5.2 mm: a 2.5 mm² feed-through), top-left corner (x, y).
+    """Terminal block of `poles` poles, top-left corner (x, y).
+
+    `pole_mm` is the width of one pole (5.2 mm by default: a 2.5 mm² feed-through).
 
     `kind` is "screw" (a slotted screw head) or "push-in" (a wire entry and a release slot).
     Returns (svg, one wire entry point per pole, on the top edge).
