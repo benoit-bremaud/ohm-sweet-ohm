@@ -11,6 +11,18 @@ import pytest
 
 import generate
 import guide_01
+from din_rail import (
+    LAMP_COLOURS,
+    MM,
+    MODULE_MM,
+    RAIL_WIDTH_MM,
+    TERMINAL_KINDS,
+    cable_duct,
+    din_psu,
+    modular_device,
+    terminal_block,
+    th35_rail,
+)
 from elements import (
     BAND_COLOURS,
     BAND_WIDTH,
@@ -488,3 +500,138 @@ def test_illustration_is_a_safe_standalone_svg(path: Path) -> None:
         assert forbidden not in content
     # only references to the file's own gradients and clip paths
     assert all(ref.startswith("#") for ref in re.findall(r"url\(([^)]*)\)", content))
+
+
+# --- DIN-rail bricks (din_rail.py) -------------------------------------------------------------
+
+
+def _xml(markup: str) -> ET.Element:
+    return ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg">{markup}</svg>')
+
+
+def test_rail_ends_sit_on_the_short_sides() -> None:
+    markup, left, right = th35_rail(10, 20, 200)
+    _xml(markup)
+    assert left == (10, 20 + RAIL_WIDTH_MM * MM / 2)
+    assert right == (10 + 200 * MM, left[1])
+    assert markup.count('class="bg"') == 200 // 25  # one oblong hole every 25 mm
+
+
+def test_very_long_rail_stays_valid() -> None:
+    markup, left, right = th35_rail(0, 0, 2000)
+    _xml(markup)
+    assert right[0] - left[0] == 2000 * MM
+    assert markup.count('rx="10.4"') == 80  # one oblong hole every 25 mm
+
+
+@pytest.mark.parametrize("length", [0, -5])
+def test_rail_refuses_a_non_positive_length(length: float) -> None:
+    with pytest.raises(ValueError, match="rail length"):
+        th35_rail(0, 0, length)
+
+
+def test_device_has_one_screw_per_module_on_each_row() -> None:
+    markup, terminals = modular_device(0, 0, 3, "C16")
+    _xml(markup)
+    assert len(terminals.top) == len(terminals.bottom) == 3
+    assert terminals.top[1][0] - terminals.top[0][0] == MODULE_MM * MM
+    assert [p[0] for p in terminals.bottom] == [p[0] for p in terminals.top]
+    assert terminals.top[0][1] < terminals.bottom[0][1]
+    centres = {
+        (float(c.get("cx")), float(c.get("cy")))
+        for c in _xml(markup).iter(f"{SVG_NS}circle")
+    }
+    assert set(terminals.top + terminals.bottom) <= centres
+    assert "C16" in markup
+
+
+def test_device_marks_are_optional() -> None:
+    bare, _ = modular_device(0, 0, 1, "X")
+    marked, _ = modular_device(0, 0, 1, "X", toggle=True, lamp="red")
+    assert LAMP_COLOURS["red"] in marked and LAMP_COLOURS["red"] not in bare
+    assert marked.count("<rect") == bare.count("<rect") + 2  # the lever
+
+
+def test_device_lamp_clears_the_lever_on_one_module() -> None:
+    root = _xml(modular_device(0, 0, 1, "X", toggle=True, lamp="red")[0])
+    lamp = next(
+        c for c in root.iter(f"{SVG_NS}circle") if c.get("fill") == LAMP_COLOURS["red"]
+    )
+    lever = next(r for r in root.iter(f"{SVG_NS}rect") if r.get("rx") == "3")
+    assert float(lamp.get("cy")) + float(lamp.get("r")) <= float(lever.get("y"))
+
+
+@pytest.mark.parametrize("modules", [0, -1])
+def test_device_refuses_fewer_than_one_module(modules: int) -> None:
+    with pytest.raises(ValueError, match="modules"):
+        modular_device(0, 0, modules, "X")
+
+
+def test_device_refuses_an_unknown_lamp() -> None:
+    with pytest.raises(ValueError, match="lamp"):
+        modular_device(0, 0, 1, "X", lamp="blue")
+
+
+@pytest.mark.parametrize("kind", TERMINAL_KINDS)
+def test_terminal_block_gives_one_entry_per_pole(kind: str) -> None:
+    markup, points = terminal_block(0, 0, 4, pole_mm=6, kind=kind)
+    _xml(markup)
+    assert len(points) == 4
+    assert points[1][0] - points[0][0] == 6 * MM
+    assert f'data-kind="{kind}"' in markup
+
+
+def test_terminal_block_single_pole() -> None:
+    _, points = terminal_block(0, 0, 1)
+    assert len(points) == 1
+
+
+@pytest.mark.parametrize(
+    ("poles", "pole_mm", "kind", "match"),
+    [
+        (0, 5, "screw", "poles"),
+        (-2, 5, "screw", "poles"),
+        (2, 0, "screw", "pole width"),
+        (2, 5, "clamp", "terminal kind"),
+    ],
+)
+def test_terminal_block_refuses_bad_parameters(
+    poles: int, pole_mm: float, kind: str, match: str
+) -> None:
+    with pytest.raises(ValueError, match=match):
+        terminal_block(0, 0, poles, pole_mm, kind)
+
+
+def test_psu_outputs_follow_the_device_width() -> None:
+    markup, out = din_psu(0, 0, 4, "24 V")
+    _xml(markup)
+    width = 4 * MODULE_MM * MM
+    assert out.line[1] == out.neutral[1] < out.plus[1] == out.minus[1]
+    assert out.line[0] < out.neutral[0] < out.plus[0] < out.minus[0] < width
+    assert out.line[1] < 55 * MM / 2 < out.plus[1]
+
+
+def test_psu_draws_two_modules_and_refuses_one() -> None:
+    _xml(din_psu(0, 0, 2, "X")[0])
+    with pytest.raises(ValueError, match="2 modules"):
+        din_psu(0, 0, 1, "X")
+
+
+def test_duct_slots_scale_with_length() -> None:
+    assert cable_duct(0, 0, 100).count('class="bg"') == 10
+    assert cable_duct(0, 0, 5).count('class="bg"') == 0
+    assert "grid" not in cable_duct(0, 0, 100)  # openings, not dashed outlines
+
+
+@pytest.mark.parametrize(
+    ("length", "height", "match"),
+    [
+        (0, 40, "duct length"),
+        (-1, 40, "duct length"),
+        (50, 0, "duct height"),
+        (50, 6, "duct height"),
+    ],
+)
+def test_duct_refuses_unusable_sizes(length: float, height: float, match: str) -> None:
+    with pytest.raises(ValueError, match=match):
+        cable_duct(0, 0, length, height)
