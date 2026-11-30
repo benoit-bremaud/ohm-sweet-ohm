@@ -182,6 +182,6 @@ def cable_duct(x: float, y: float, length_mm: float, height_mm: float = 40) -> s
     o += f'    <rect class="panel" x="{x}" y="{y}" width="{w:g}" height="{h:g}" rx="3" stroke-width="1.5"/>\n'
     for i in range(int(length_mm // 10)):  # one slot every 10 mm
         sx = x + (i * 10 + 3) * MM
-        o += f'    <rect class="grid" x="{sx:g}" y="{y + 3 * MM:g}" width="{4 * MM}" height="{h - 6 * MM:g}" rx="2"/>\n'
+        o += f'    <rect class="bg" x="{sx:g}" y="{y + 3 * MM:g}" width="{4 * MM}" height="{h - 6 * MM:g}" rx="2"/>\n'
     o += "  </g>\n"
     return o

@@ -618,8 +618,9 @@ def test_psu_draws_two_modules_and_refuses_one() -> None:
 
 
 def test_duct_slots_scale_with_length() -> None:
-    assert cable_duct(0, 0, 100).count('class="grid"') == 10
-    assert cable_duct(0, 0, 5).count('class="grid"') == 0
+    assert cable_duct(0, 0, 100).count('class="bg"') == 10
+    assert cable_duct(0, 0, 5).count('class="bg"') == 0
+    assert "grid" not in cable_duct(0, 0, 100)  # openings, not dashed outlines
 
 
 @pytest.mark.parametrize(
