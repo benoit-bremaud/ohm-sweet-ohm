@@ -513,7 +513,7 @@ def test_rail_ends_sit_on_the_short_sides() -> None:
     markup, left, right = th35_rail(10, 20, 200)
     _xml(markup)
     assert left == (10, 20 + RAIL_WIDTH_MM * MM / 2)
-    assert right[0] - left[0] == 200 * MM
+    assert right == (10 + 200 * MM, left[1])
     assert markup.count('class="bg"') == 200 // 25  # one oblong hole every 25 mm
 
 
@@ -521,6 +521,7 @@ def test_very_long_rail_stays_valid() -> None:
     markup, left, right = th35_rail(0, 0, 2000)
     _xml(markup)
     assert right[0] - left[0] == 2000 * MM
+    assert markup.count('rx="10.4"') == 80  # one oblong hole every 25 mm
 
 
 @pytest.mark.parametrize("length", [0, -5])
@@ -534,6 +535,13 @@ def test_device_has_one_screw_per_module_on_each_row() -> None:
     _xml(markup)
     assert len(terminals.top) == len(terminals.bottom) == 3
     assert terminals.top[1][0] - terminals.top[0][0] == MODULE_MM * MM
+    assert [p[0] for p in terminals.bottom] == [p[0] for p in terminals.top]
+    assert terminals.top[0][1] < terminals.bottom[0][1]
+    centres = {
+        (float(c.get("cx")), float(c.get("cy")))
+        for c in _xml(markup).iter(f"{SVG_NS}circle")
+    }
+    assert set(terminals.top + terminals.bottom) <= centres
     assert "C16" in markup
 
 
@@ -541,7 +549,16 @@ def test_device_marks_are_optional() -> None:
     bare, _ = modular_device(0, 0, 1, "X")
     marked, _ = modular_device(0, 0, 1, "X", toggle=True, lamp="red")
     assert LAMP_COLOURS["red"] in marked and LAMP_COLOURS["red"] not in bare
-    assert len(marked) > len(bare)
+    assert marked.count("<rect") == bare.count("<rect") + 2  # the lever
+
+
+def test_device_lamp_clears_the_lever_on_one_module() -> None:
+    root = _xml(modular_device(0, 0, 1, "X", toggle=True, lamp="red")[0])
+    lamp = next(
+        c for c in root.iter(f"{SVG_NS}circle") if c.get("fill") == LAMP_COLOURS["red"]
+    )
+    lever = next(r for r in root.iter(f"{SVG_NS}rect") if r.get("rx") == "3")
+    assert float(lamp.get("cy")) + float(lamp.get("r")) <= float(lever.get("y"))
 
 
 @pytest.mark.parametrize("modules", [0, -1])
@@ -590,20 +607,30 @@ def test_psu_outputs_follow_the_device_width() -> None:
     _xml(markup)
     width = 4 * MODULE_MM * MM
     assert out.line[1] == out.neutral[1] < out.plus[1] == out.minus[1]
-    assert 0 < out.plus[0] < out.minus[0] < width
+    assert out.line[0] < out.neutral[0] < out.plus[0] < out.minus[0] < width
+    assert out.line[1] < 55 * MM / 2 < out.plus[1]
 
 
-def test_psu_refuses_fewer_than_four_modules() -> None:
-    with pytest.raises(ValueError, match="4 modules"):
-        din_psu(0, 0, 3, "X")
+def test_psu_draws_two_modules_and_refuses_one() -> None:
+    _xml(din_psu(0, 0, 2, "X")[0])
+    with pytest.raises(ValueError, match="2 modules"):
+        din_psu(0, 0, 1, "X")
 
 
 def test_duct_slots_scale_with_length() -> None:
     assert cable_duct(0, 0, 100).count('class="grid"') == 10
-    _xml(cable_duct(0, 0, 5))
+    assert cable_duct(0, 0, 5).count('class="grid"') == 0
 
 
-@pytest.mark.parametrize(("length", "height"), [(0, 40), (50, 0), (-1, 40)])
-def test_duct_refuses_non_positive_sizes(length: float, height: float) -> None:
-    with pytest.raises(ValueError, match="duct"):
+@pytest.mark.parametrize(
+    ("length", "height", "match"),
+    [
+        (0, 40, "duct length"),
+        (-1, 40, "duct length"),
+        (50, 0, "duct height"),
+        (50, 6, "duct height"),
+    ],
+)
+def test_duct_refuses_unusable_sizes(length: float, height: float, match: str) -> None:
+    with pytest.raises(ValueError, match=match):
         cable_duct(0, 0, length, height)
