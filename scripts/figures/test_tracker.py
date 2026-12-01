@@ -48,6 +48,16 @@ def test_every_menu_guide_has_a_row() -> None:
     assert menu <= set(tracker_rows())
 
 
+def test_each_table_goes_from_simple_to_complex() -> None:
+    for table in TRACKER.read_text(encoding="utf-8").split("| Ordre")[1:]:
+        levels = [
+            int(re.match(r"\d+", line.split("|")[2].strip()).group())
+            for line in table.splitlines()[2:]
+            if line.startswith("|")
+        ]
+        assert levels == sorted(levels), f"terminal counts not ascending: {levels}"
+
+
 def test_figure_counts_match_the_svg_files() -> None:
     dirs = guide_dirs()
     for number, (figures, _) in tracker_rows().items():

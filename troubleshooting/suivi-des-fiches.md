@@ -11,20 +11,20 @@ Une seule liste de toutes les fiches de composant (familles 1 à 8) : rédigées
 
 ## Fiches rédigées
 
-Dans l'ordre du menu ; chaque famille a eu sa revue ciblée (`PROJECT_LOG.md`).
+Du plus simple au plus complexe : par nombre de bornes, puis du plus fréquent au plus rare. Chaque famille a eu sa revue ciblée (`PROJECT_LOG.md`).
 
 | Ordre | Bornes | Famille | Fiche | Référence typique | N° | Figures | État | Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| — | 2 | Condensateurs | [22 Condensateur électrolytique aluminium](22_condensateur_electrolytique/README.md) | 470 µF 25 V | 22 | 6 | relue | #86 |
 | — | 2 | Résistifs | [10 Résistance](10_resistance/README.md) | CFR 1/4 W, 0603 | 10 | 7 | relue | #85 |
-| — | 3 | Résistifs | [11 Potentiomètre](11_potentiometre/README.md) | RK09, 3296W | 11 | 4 | relue | #85 |
-| — | 2 | Résistifs | [12 Thermistance CTN/CTP](12_thermistance/README.md) | NTC 10k 3950 | 12 | 4 | relue | #85 |
 | — | 2 | Résistifs | [13 Résistance fusible et fusible](13_fusible/README.md) | 5×20 mm, 1206 | 13 | 4 | relue | #85 |
 | — | 2 | Condensateurs | [20 Condensateur céramique (MLCC)](20_condensateur_ceramique/README.md) | 100 nF X7R 0603 | 20 | 5 | relue | #86 |
-| — | 2 | Condensateurs | [21 Condensateur film](21_condensateur_film/README.md) | MKT 100 nF, X2 | 21 | 4 | relue | #86 |
-| — | 2 | Condensateurs | [22 Condensateur électrolytique aluminium](22_condensateur_electrolytique/README.md) | 470 µF 25 V | 22 | 6 | relue | #86 |
 | — | 2 | Condensateurs | [23 Condensateur tantale](23_condensateur_tantale/README.md) | 10 µF boîtier B | 23 | 4 | relue | #86 |
+| — | 2 | Résistifs | [12 Thermistance CTN/CTP](12_thermistance/README.md) | NTC 10k 3950 | 12 | 4 | relue | #85 |
+| — | 2 | Condensateurs | [21 Condensateur film](21_condensateur_film/README.md) | MKT 100 nF, X2 | 21 | 4 | relue | #86 |
 | — | 2 | Condensateurs | [24 Supercondensateur](24_supercondensateur/README.md) | 1 F 5,5 V | 24 | 4 | relue | #86 |
 | — | 2 | Magnétiques | [30 Inductance](30_inductance/README.md) | CD54 10 µH | 30 | 5 | relue | #87 |
+| — | 3 | Résistifs | [11 Potentiomètre](11_potentiometre/README.md) | RK09, 3296W | 11 | 4 | relue | #85 |
 | — | 4 | Magnétiques | [31 Self de mode commun](31_self_de_mode_commun/README.md) | WE-CNSW 744230900, DLW5BTM | 31 | 3 | relue | #87 |
 | — | 4+ | Magnétiques | [32 Transformateur](32_transformateur/README.md) | PT61018L, 1812TRX | 32 | 4 | relue | #87 |
 | — | 5 | Magnétiques | [33 Relais](33_relais/README.md) | SRD-05VDC-SL-C | 33 | 4 | relue | #87 |
@@ -55,18 +55,18 @@ Dans l'ordre du menu ; chaque famille a eu sa revue ciblée (`PROJECT_LOG.md`).
 
 ## Fiches mises de côté
 
-Composants à panne occasionnelle ou rare, rédigés plus tard. Les numéros 34, 35 et 47 ne sont pas encore au menu ; une issue sous l'épique #79 sera ouverte pour chacun au moment de l'écrire. Les interrupteurs et les connecteurs restent dans la fiche [90](90_inspection_visuelle/README.md) ; le fusible réarmable (PTC) reste dans la fiche [12](12_thermistance/README.md).
+Composants à panne occasionnelle ou rare, rédigés plus tard ; même tri que les fiches rédigées. Les numéros 34, 35 et 47 ne sont pas encore au menu ; une issue sous l'épique #79 sera ouverte pour chacun au moment de l'écrire. Les interrupteurs et les connecteurs restent dans la fiche [90](90_inspection_visuelle/README.md) ; le fusible réarmable (PTC) reste dans la fiche [12](12_thermistance/README.md).
 
 | Ordre | Bornes | Famille | Fiche | Référence typique | N° | Figures | État | Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | — | 2 | Magnétiques | 34 Buzzer | 12085 | 34 | 0 | prévue (occasionnel) | #79 |
+| — | 2 | Diodes | 47 Diac | DB3 | 47 | 0 | prévue (occasionnel) | #79 |
+| — | 2, 4 | CI simples | 63 Quartz et oscillateur | HC-49 16 MHz | 63 | 0 | prévue (occasionnel) | #90 |
 | — | 2 | Magnétiques | 35 Perle de ferrite | BLM18 | 35 | 0 | prévue (rare) | #79 |
 | — | 2 | Diodes | 46 Varicap | BB910 | 46 | 0 | prévue (rare) | #88 |
-| — | 2 | Diodes | 47 Diac | DB3 | 47 | 0 | prévue (occasionnel) | #79 |
 | — | 3 | Transistors | 51 Darlington | TIP122 | 51 | 0 | prévue (occasionnel) | #89 |
-| — | 3 | Transistors | 53 JFET | J201 | 53 | 0 | prévue (rare) | #89 |
 | — | 3 | Transistors | 54 IGBT | IRG4PC50 | 54 | 0 | prévue (occasionnel) | #89 |
-| — | 2, 4 | CI simples | 63 Quartz et oscillateur | HC-49 16 MHz | 63 | 0 | prévue (occasionnel) | #90 |
-| — | 14 | CI numériques | 80 Portes logiques | 74HC00 | 80 | 0 | prévue (occasionnel) | #92 |
+| — | 3 | Transistors | 53 JFET | J201 | 53 | 0 | prévue (rare) | #89 |
 | — | 8 | CI numériques | 81 EEPROM | 24C02 | 81 | 0 | prévue (occasionnel) | #92 |
+| — | 14 | CI numériques | 80 Portes logiques | 74HC00 | 80 | 0 | prévue (occasionnel) | #92 |
 | — | 100+ | CI numériques | 83 Boîtier BGA | — | 83 | 0 | prévue (rare) | #92 |
