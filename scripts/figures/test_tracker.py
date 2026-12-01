@@ -49,7 +49,9 @@ def test_every_menu_guide_has_a_row() -> None:
 
 
 def test_each_table_goes_from_simple_to_complex() -> None:
-    for table in TRACKER.read_text(encoding="utf-8").split("| Ordre")[1:]:
+    tables = TRACKER.read_text(encoding="utf-8").split("| Ordre")[1:]
+    assert len(tables) == 3, f"expected 3 tables, found {len(tables)}"
+    for table in tables:
         levels = [
             int(re.match(r"\d+", line.split("|")[2].strip()).group())
             for line in table.splitlines()[2:]

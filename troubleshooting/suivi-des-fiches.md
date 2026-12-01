@@ -6,8 +6,8 @@ Une seule liste de toutes les fiches de composant (familles 1 à 8) : rédigées
 
 - **Ordre de rédaction** (décision du 2026-11-30, #228) : par nombre de bornes (2 → 3 → 4 → 5 → 8 → 14+), les composants les plus courants d'abord à chaque niveau ; les numéros du menu sont conservés. Pour l'instant, seuls les composants à panne fréquente ou très fréquente.
 - **États** : `prévue` (pas de fiche), `rédigée` (fiche écrite, seulement les arbres de décision `arbre-N.svg`), `illustrée` (au moins une figure en plus des arbres), `relue` (revue ciblée faite, posé à la main).
-- **Références secteur** : 14D471K, BT136 et BT151 sont des composants courants des cartes secteur. La fiche les cite pour les reconnaître, mais ses mesures restent dans le périmètre basse tension du [menu](README.md#comment-lire-ces-fiches).
-- **Figures** : nombre de fichiers `*.svg` du dossier de la fiche. À mettre à jour à chaque figure ajoutée ou retirée : `scripts/figures/test_tracker.py` échoue sinon. Le test vérifie aussi l'état, le numéro de chaque ligne et que chaque fiche du menu a sa ligne.
+- **Références secteur** : certaines références typiques sont des composants de cartes secteur, repérées « secteur, voir règles ». Les fiches les citent pour les reconnaître : leur présence signale une carte secteur, hors périmètre (fiche [00](00_securite/README.md)). Les mesures des fiches portent sur les montages basse tension du [menu](README.md#comment-lire-ces-fiches).
+- **Figures** : nombre de fichiers `*.svg` du dossier de la fiche. À mettre à jour à chaque figure ajoutée ou retirée : `scripts/figures/test_tracker.py` échoue sinon. Le test vérifie aussi l'état, le numéro de chaque ligne, que chaque fiche du menu a sa ligne et que le nombre de bornes ne diminue jamais dans un tableau.
 
 ## Fiches rédigées
 
@@ -21,7 +21,7 @@ Du plus simple au plus complexe : par nombre de bornes, puis du plus fréquent a
 | — | 2 | Condensateurs | [20 Condensateur céramique (MLCC)](20_condensateur_ceramique/README.md) | 100 nF X7R 0603 | 20 | 5 | relue | #86 |
 | — | 2 | Condensateurs | [23 Condensateur tantale](23_condensateur_tantale/README.md) | 10 µF boîtier B | 23 | 4 | relue | #86 |
 | — | 2 | Résistifs | [12 Thermistance CTN/CTP](12_thermistance/README.md) | NTC 10k 3950 | 12 | 4 | relue | #85 |
-| — | 2 | Condensateurs | [21 Condensateur film](21_condensateur_film/README.md) | MKT 100 nF, X2 | 21 | 4 | relue | #86 |
+| — | 2 | Condensateurs | [21 Condensateur film](21_condensateur_film/README.md) | MKT 100 nF, X2 (secteur, voir règles) | 21 | 4 | relue | #86 |
 | — | 2 | Condensateurs | [24 Supercondensateur](24_supercondensateur/README.md) | 1 F 5,5 V | 24 | 4 | relue | #86 |
 | — | 2 | Magnétiques | [30 Inductance](30_inductance/README.md) | CD54 10 µH | 30 | 5 | relue | #87 |
 | — | 3 | Résistifs | [11 Potentiomètre](11_potentiometre/README.md) | RK09, 3296W | 11 | 4 | relue | #85 |
