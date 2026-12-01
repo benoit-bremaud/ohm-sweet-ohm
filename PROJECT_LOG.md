@@ -402,3 +402,15 @@ Chronological operational logbook. Release history lives in `CHANGELOG.md` (from
 - **cross-spawn refresh unblocks every push** (branch `fix/231-bump-cross-spawn`, closes #231) — `pnpm audit --audit-level high` failed on the critical GHSA-ghv9-86vm-4v8m (cross-spawn <7.1.0, via eslint and foreground-child), so the pre-push hook refused every push. Every parent already asks for `^7.0.6`: the lockfile was only stale. `pnpm update cross-spawn fast-uri -r --depth Infinity` moves cross-spawn 7.0.6 → 7.1.2 and fast-uri 3.1.8 → 3.1.9 (four moderate/low advisories); lockfile only, no override, no eslint bump.
   - **Decision** (owner, MCDA 480/500): lockfile refresh over a `pnpm.overrides` entry (370) or an eslint bump (130, same range, no effect).
   - **Found, not fixed** (no in-range fix): smol-toml (markdownlint-cli2 0.23.3 pins 1.8.0, fixed from 0.24.0), katex (micromark-extension-math `^0.16`, fix in 0.18.2), glob (archiver-utils asks for `^10`, fix in 13.0.7) and minimatch (eslint `^10.2.5` and glob 10's 9.x, fix in 11.0.1), astro 7.4.5 in `apps/web` (fix in 7.4.7, a runtime bump).
+- **Component guide tracker** (PR #236 merged `093492a`, closes #228). `troubleshooting/suivi-des-fiches.md` has three tables: the 13 written guides (all `relue`), the 19 planned guides in the writing order decided on 2026-11-30, and 11 set-aside guides. Each table is sorted by terminal count, then by failure frequency. `scripts/figures/test_tracker.py` keeps it true: row format, names, links to the right folder, a row for every menu entry and folder, figure counts from the `*.svg` files, status against the folder, ascending terminals. The menu links to it, adds 14 Varistance and marks 45 as 4 terminals.
+  - **Decisions** (owner):
+    - Tracker next to the guides, in French (MCDA 460, against 330 for `docs/architecture/design/`).
+    - Menu adds 14 and keeps 45 in family 4 (470).
+    - Level 5 keeps the LM2596 alone (470).
+    - Mains references (14D471K, BT136/BT151, X2) are kept, marked « secteur, voir règles », with a stop rule pointing to guide 00 (420, a close call).
+    - Guide 15 is dropped: guide 12 covers PPTC (440).
+    - Every table runs from simple to complex.
+  - **Review**: three adversarial rounds, 0 Must left. The 31/32 references were mains parts, the parser skipped rows silently, and `arbre-N` counted as figures; all fixed. Codex asked for a link check on each written row, fixed in `4133bca`. `just gate` is attested on `4133bca`; the `rehearse` step was skipped (no workflow changed).
+  - **Follow-ups**:
+    - The second sort key (failure frequency) is not tested.
+    - Issues opened the same day: #229 (component presentation template, pilot on guide 10), #230 (Ohm mascot), #231 (merged).
