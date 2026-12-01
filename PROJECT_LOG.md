@@ -396,3 +396,9 @@ Chronological operational logbook. Release history lives in `CHANGELOG.md` (from
 ## 2026-11-30
 
 - **Generic DIN-rail figure bricks** (PR #226 merged `13a4e7e`, closes #225) — `scripts/figures/din_rail.py`: TH35 rail, modular device (N × 18 mm), screw / push-in terminal block, DIN-mount power supply, cable duct; same style and API as `elements.py`, vendor-neutral, no guide uses them yet. Adversarial review: 6 Should and 5 Nice in round 1, ten of the eleven applied (the flange item stays open), gate open in round 2; one Codex comment (duct slots drawn as dashed outlines) fixed in `8623fc3`. `just gate` attested on `8623fc3` with the `rehearse` step skipped (no workflow changed). Found, not fixed: flange fold lines at 2.5 mm are unverified against EN 60715.
+
+## 2026-12-01
+
+- **cross-spawn refresh unblocks every push** (branch `fix/231-bump-cross-spawn`, closes #231) — `pnpm audit --audit-level high` failed on the critical GHSA-ghv9-86vm-4v8m (cross-spawn <7.1.0, via eslint and foreground-child), so the pre-push hook refused every push. Every parent already asks for `^7.0.6`: the lockfile was only stale. `pnpm update cross-spawn fast-uri -r --depth Infinity` moves cross-spawn 7.0.6 → 7.1.2 and fast-uri 3.1.8 → 3.1.9 (four moderate/low advisories); lockfile only, no override, no eslint bump.
+  - **Decision** (owner, MCDA 480/500): lockfile refresh over a `pnpm.overrides` entry (370) or an eslint bump (130, same range, no effect).
+  - **Found, not fixed** (no in-range fix): smol-toml (markdownlint-cli2 0.23.3 pins 1.8.0, fixed from 0.24.0), katex (micromark-extension-math `^0.16`, fix in 0.18.2), glob (archiver-utils asks for `^10`, fix in 13.0.7) and minimatch (eslint `^10.2.5` and glob 10's 9.x, fix in 11.0.1), astro 7.4.5 in `apps/web` (fix in 7.4.7, a runtime bump).
