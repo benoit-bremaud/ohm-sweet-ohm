@@ -6,6 +6,7 @@ Une seule liste de toutes les fiches de composant (familles 1 à 8) : rédigées
 
 - **Ordre de rédaction** (décision du 2026-11-30, #228) : par nombre de bornes (2 → 3 → 4 → 5 → 8 → 14+), les composants les plus courants d'abord à chaque niveau ; les numéros du menu sont conservés. Pour l'instant, seuls les composants à panne fréquente ou très fréquente.
 - **États** : `prévue` (pas de fiche), `rédigée` (fiche écrite, seulement les arbres de décision `arbre-N.svg`), `illustrée` (au moins une figure en plus des arbres), `relue` (revue ciblée faite, posé à la main).
+- **Références secteur** : 14D471K, BT136 et BT151 sont des composants courants des cartes secteur. La fiche les cite pour les reconnaître, mais ses mesures restent dans le périmètre basse tension du [menu](README.md#comment-lire-ces-fiches).
 - **Figures** : nombre de fichiers `*.svg` du dossier de la fiche. À mettre à jour à chaque figure ajoutée ou retirée : `scripts/figures/test_tracker.py` échoue sinon. Le test vérifie aussi l'état, le numéro de chaque ligne et que chaque fiche du menu a sa ligne.
 
 ## Fiches rédigées
@@ -37,15 +38,15 @@ Dans l'ordre du menu ; chaque famille a eu sa revue ciblée (`PROJECT_LOG.md`).
 | 3 | 2 | Diodes | 41 Diode Schottky | 1N5819, SS34 | 41 | 0 | prévue | #88 |
 | 4 | 2 | Diodes | 42 Diode Zener | BZX55C5V1 | 42 | 0 | prévue | #88 |
 | 5 | 2 | Diodes | 44 Diode TVS | SMBJ5.0A, P6KE | 44 | 0 | prévue | #88 |
-| 6 | 2 | Résistifs | 14 Varistance (MOV) | 14D471K | 14 | 0 | prévue | #79 |
+| 6 | 2 | Résistifs | 14 Varistance (MOV) | 14D471K (secteur, voir règles) | 14 | 0 | prévue | #79 |
 | 7 | 3 | Transistors | 50 Transistor bipolaire NPN/PNP | BC547/BC557, 2N2222 | 50 | 0 | prévue | #89 |
 | 8 | 3 | Transistors | 52 MOSFET canal N/P | IRLZ44N, AO3400/AO3401 | 52 | 0 | prévue | #89 |
 | 9 | 3 | CI simples | 61 Régulateur linéaire | 7805, AMS1117 | 61 | 0 | prévue | #90 |
 | 10 | 3 | CI simples | 62 Référence TL431 | TL431 | 62 | 0 | prévue | #90 |
-| 11 | 3 | Transistors | 55 Thyristor et triac | BT136, BT151 | 55 | 0 | prévue | #89 |
+| 11 | 3 | Transistors | 55 Thyristor et triac | BT136, BT151 (secteur, voir règles) | 55 | 0 | prévue | #89 |
 | 12 | 4 | Diodes | 45 Pont redresseur | DB107, GBU406 | 45 | 0 | prévue | #88 |
 | 13 | 4 | CI simples | 60 Optocoupleur | PC817 | 60 | 0 | prévue | #90 |
-| 14 | 5 | CI analogiques | 72 Régulateur à découpage | LM2596, MP1584 | 72 | 0 | prévue | #91 |
+| 14 | 5 | CI analogiques | 72 Régulateur à découpage | LM2596 | 72 | 0 | prévue | #91 |
 | 15 | 8 | CI analogiques | 70 Amplificateur opérationnel | LM358 | 70 | 0 | prévue | #91 |
 | 16 | 8 | CI analogiques | 71 Comparateur | LM393 | 71 | 0 | prévue | #91 |
 | 17 | 8 | CI simples | 64 NE555 | NE555 | 64 | 0 | prévue | #90 |
@@ -54,11 +55,10 @@ Dans l'ordre du menu ; chaque famille a eu sa revue ciblée (`PROJECT_LOG.md`).
 
 ## Fiches mises de côté
 
-Composants à panne occasionnelle ou rare, rédigés plus tard. Les numéros 15, 34, 35 et 47 ne sont pas encore au menu ; une issue sous l'épique #79 sera ouverte pour chacun au moment de l'écrire. Les interrupteurs et les connecteurs restent dans la fiche [90](90_inspection_visuelle/README.md).
+Composants à panne occasionnelle ou rare, rédigés plus tard. Les numéros 34, 35 et 47 ne sont pas encore au menu ; une issue sous l'épique #79 sera ouverte pour chacun au moment de l'écrire. Les interrupteurs et les connecteurs restent dans la fiche [90](90_inspection_visuelle/README.md) ; le fusible réarmable (PTC) reste dans la fiche [12](12_thermistance/README.md).
 
 | Ordre | Bornes | Famille | Fiche | Référence typique | N° | Figures | État | Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| — | 2 | Résistifs | 15 Fusible réarmable (PTC) | MF-R050 | 15 | 0 | prévue (occasionnel) | #79 |
 | — | 2 | Magnétiques | 34 Buzzer | 12085 | 34 | 0 | prévue (occasionnel) | #79 |
 | — | 2 | Magnétiques | 35 Perle de ferrite | BLM18 | 35 | 0 | prévue (rare) | #79 |
 | — | 2 | Diodes | 46 Varicap | BB910 | 46 | 0 | prévue (rare) | #88 |
