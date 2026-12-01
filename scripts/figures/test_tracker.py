@@ -13,9 +13,9 @@ GUIDE_DIR = re.compile(r"^[1-8]\d_")
 LINK = re.compile(r"\]\((\d\d)_[^/]+/README\.md\)")
 
 
-def tracker_rows() -> dict[str, tuple[int, str]]:
+def tracker_rows() -> dict[str, tuple[int, str, str]]:
     """Map each menu number to its (figure count, status); refuse malformed rows."""
-    rows: dict[str, tuple[int, str]] = {}
+    rows: dict[str, tuple[int, str, str]] = {}
     for line in TRACKER.read_text(encoding="utf-8").splitlines():
         if not line.startswith("|") or line.startswith(("| Ordre", "| ---")):
             continue
@@ -27,7 +27,7 @@ def tracker_rows() -> dict[str, tuple[int, str]]:
         for target in LINK.findall(guide):
             assert target == number, f"link to guide {target}: {line}"
         assert number not in rows, f"guide {number} listed twice"
-        rows[number] = (int(cells[6]), cells[7])
+        rows[number] = (int(cells[6]), cells[7], guide)
     return rows
 
 
@@ -62,7 +62,7 @@ def test_each_table_goes_from_simple_to_complex() -> None:
 
 def test_figure_counts_match_the_svg_files() -> None:
     dirs = guide_dirs()
-    for number, (figures, _) in tracker_rows().items():
+    for number, (figures, _, _) in tracker_rows().items():
         actual = len(list(dirs[number].glob("*.svg"))) if number in dirs else 0
         assert figures == actual, (
             f"guide {number}: tracker says {figures} figures, folder has {actual}"
@@ -71,7 +71,7 @@ def test_figure_counts_match_the_svg_files() -> None:
 
 def test_status_matches_the_folder() -> None:
     dirs = guide_dirs()
-    for number, (_, status) in tracker_rows().items():
+    for number, (_, status, _) in tracker_rows().items():
         if number not in dirs:
             assert status.startswith("prévue"), (
                 f"guide {number} has no folder: {status}"
@@ -82,3 +82,15 @@ def test_status_matches_the_folder() -> None:
         ]
         expected = {"illustrée", "relue"} if figures else {"rédigée", "relue"}
         assert status in expected, f"guide {number} is {status}, expected {expected}"
+
+
+def test_every_written_guide_links_to_its_folder() -> None:
+    dirs = guide_dirs()
+    for number, (_, _, guide) in tracker_rows().items():
+        links = re.findall(r"\]\(([^)]*)\)", guide)
+        if number in dirs:
+            assert links == [f"{dirs[number].name}/README.md"], (
+                f"guide {number}: {guide}"
+            )
+        else:
+            assert not links, f"guide {number} has no folder but links: {guide}"
