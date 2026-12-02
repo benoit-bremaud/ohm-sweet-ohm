@@ -163,8 +163,8 @@ def fig_timeline() -> str:
         b += text(x, y + 47, head, "fg", 12, "middle", 700)
         b += text(x, y + 63, sub, "mut", 12, "middle")
     b += _sym_h(50, 110, 130, 0.8)
-    b += f'  <circle class="wire" cx="195" cy="128" r="22"/>\n  <path class="wire" d="M185 140 V120 H205 V140 M195 106 V114"/>\n'
-    b += f'  <rect x="288" y="112" width="44" height="34" rx="3" fill="#57534e"/>\n  <path d="M292 120 H328 M292 129 H328 M292 138 H328" stroke="#a8a29e" stroke-width="2"/>\n'
+    b += '  <circle class="wire" cx="195" cy="128" r="22"/>\n  <path class="wire" d="M185 140 V120 H205 V140 M195 106 V114"/>\n'
+    b += '  <rect x="288" y="112" width="44" height="34" rx="3" fill="#57534e"/>\n  <path d="M292 120 H328 M292 129 H328 M292 138 H328" stroke="#a8a29e" stroke-width="2"/>\n'
     b += text(425, 136, "P | N", "blue", 16, "middle", 700)
     b += f'  <path {LEG} d="M500 128 H580"/>\n' + _axial(510, 570, 128, 30)
     b += f'  <path {LEG} d="M620 128 H690"/>\n' + _axial(632, 678, 128, 20)
@@ -229,7 +229,9 @@ def fig_cut() -> str:
         b += f'  <rect x="{xs}" y="162" width="14" height="104" fill="#cbd5e1" opacity="0.8"/>\n'
     b += text(x0 + w / 2, 306, "La couche N épaisse et peu dopée", "mut", 12, "middle")
     b += text(x0 + w / 2, 322, "tient les 1000 V en inverse.", "mut", 12, "middle")
-    b += text(24, 382, "Pas à l'échelle : la puce mesure environ 1 mm de côté.", "mut", 12)
+    b += text(
+        24, 382, "Pas à l'échelle : la puce mesure environ 1 mm de côté.", "mut", 12
+    )
     return svg(
         760,
         400,
@@ -250,7 +252,7 @@ def fig_uses() -> str:
     )
     b += text(24, 100, "Redresser (simple alternance)", size=15, weight=700)
     top, bot = 140, 300
-    b += f'  <circle class="wire" cx="60" cy="220" r="22"/>\n  <path class="wire" d="M48 220 q6 -10 12 0 t12 0"/>\n'
+    b += '  <circle class="wire" cx="60" cy="220" r="22"/>\n  <path class="wire" d="M48 220 q6 -10 12 0 t12 0"/>\n'
     b += f'  <path class="wire" d="M60 198 V{top} H100 M60 242 V{bot} H330"/>\n'
     b += text(52, 270, "12 V ~", "fg", 13, "end", 700)
     b += _sym_h(100, 200, top)
@@ -264,7 +266,13 @@ def fig_uses() -> str:
     b += i_arrow(330, 168, "I")
     b += u_arrow(372, 260, 180, "Us", "start")
     b += text(30, 330, "D1 ne laisse passer que les alternances positives ;", "mut", 12)
-    b += text(30, 346, "C comble les creux. Us ≈ 12 × 1,41 − 0,8 ≈ 16 V à vide.", "mut", 12)
+    b += text(
+        30,
+        346,
+        "C comble les creux. Us ≈ 12 × 1,41 − 0,8 ≈ 16 V à faible charge.",
+        "mut",
+        12,
+    )
     b += '  <path class="grid" d="M420 84 V360"/>\n'
     b += text(440, 100, "Roue libre sur un relais", size=15, weight=700)
     x, xd = 520, 600
@@ -276,15 +284,16 @@ def fig_uses() -> str:
     b += text(xd + 20, 200, "D1", "fg", 13, weight=700)
     b += f'  <circle class="blkf" cx="{x}" cy="140" r="4"/><circle class="blkf" cx="{x}" cy="250" r="4"/>\n'
     b += f'  <path class="wire" d="M{x} 250 V272"/>\n'
-    b += f'  <rect class="wire" x="{x - 22}" y="272" width="44" height="30"/>\n'
-    b += text(x, 292, "T", "fg", 13, "middle", 700)
-    b += text(x + 30, 292, "transistor bloqué", "mut", 12)
+    b += f'  <path class="wire" d="M{x - 12} 276 V304 M{x - 12} 282 L{x} 272 M{x - 12} 298 L{x} 308 M{x - 36} 290 H{x - 12}"/>\n'
+    b += f'  <path class="blkf" d="M{x} 308 L{x - 9} 305 L{x - 4} 299 Z"/>\n'
+    b += text(x - 40, 284, "T", "fg", 13, "end", 700)
+    b += text(x + 14, 296, "transistor bloqué", "mut", 12)
     b += _ground(x, 320)
-    b += f'  <path class="wire" d="M{x} 302 V308"/>\n'
     b += i_arrow(x, 154, "I")
-    b += i_arrow(xd, 226, "", up=True)
-    b += text(xd + 20, 230, "I", "blue", 12, weight=700)
-    b += text(440, 346, "À la coupure, le courant de la bobine tourne dans D1", "mut", 12)
+    b += i_arrow(xd, 226, "I", up=True, side="right")
+    b += text(
+        440, 346, "À la coupure, le courant de la bobine tourne dans D1", "mut", 12
+    )
     b += text(440, 362, "au lieu de créer une surtension qui tuerait T.", "mut", 12)
     b += text(24, 392, ARROWS, "mut", 12)
     return svg(
@@ -294,7 +303,7 @@ def fig_uses() -> str:
         "Convention française : le courant est une petite flèche bleue sur le fil, la tension une flèche orange à côté du composant, pointée vers sa borne positive. "
         "À gauche, un redresseur simple alternance : une source de 12 V alternatifs alimente la diode D1, suivie d'un condensateur de filtrage C et d'une résistance de charge R ; "
         "le courant I descend dans R ; la tension Us aux bornes de R a sa pointe vers le haut. D1 ne laisse passer que les alternances positives, C comble les creux ; "
-        "à vide, Us vaut environ 12 × 1,41 moins 0,8, soit 16 V. "
+        "à faible charge, Us vaut environ 12 × 1,41 moins 0,8, soit 16 V. "
         "À droite, une diode de roue libre D1 en parallèle sur la bobine d'un relais alimenté en +12 V et commandé par un transistor T, cathode côté +12 V. "
         "À la coupure du transistor, le courant I de la bobine continue de circuler : il descend dans la bobine et remonte par D1, au lieu de créer une surtension qui détruirait T.",
         b,

@@ -718,12 +718,15 @@ def screen(
     return o
 
 
-def i_arrow(x: float, y: float, label: str, up: bool = False) -> str:
-    """Current: small blue arrowhead on a vertical wire, pointing down (or up), label on the left."""
+def i_arrow(
+    x: float, y: float, label: str, up: bool = False, side: str = "left"
+) -> str:
+    """Current: small blue arrowhead on a vertical wire, pointing down (or up), label beside it (IEC 60375)."""
     d = -1 if up else 1
+    tx, anchor = (x - 12, "end") if side == "left" else (x + 12, "start")
     return (
         f'  <path class="blue" d="M{x - 6} {y - 6 * d} H{x + 6} L{x} {y + 5 * d} Z"/>\n'
-        + text(x - 12, y + 4, label, "blue", 12, "end", 700)
+        + text(tx, y + 4, label, "blue", 12, anchor, 700)
     )
 
 
