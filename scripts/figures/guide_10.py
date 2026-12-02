@@ -719,14 +719,14 @@ def fig_cut() -> str:
     b += f'  <path {LEG} d="M40 {y} H104 M336 {y} H410"/>\n'
     b += f'  <rect x="96" y="{y - 46}" width="248" height="92" rx="34" fill="none" stroke="{TAN[1]}" stroke-width="2" stroke-dasharray="6 5"/>\n'
     b += f'  <rect x="120" y="{y - 25}" width="200" height="50" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.5"/>\n'
-    b += f'  <rect x="147" y="{y - 23}" width="146" height="46" fill="#334155"/>\n'
+    b += f'  <rect x="135" y="{y - 23}" width="170" height="46" fill="#334155"/>\n'
     for i in range(8):
         x = 148 + 19 * i
         b += f'  <path d="M{x} {y + 23} L{x + 12} {y - 23}" stroke="#f5f5f4" stroke-width="4"/>\n'
     for x in (100, 305):
         b += f'  <rect x="{x}" y="{y - 34}" width="35" height="68" rx="4" fill="#9ca3af" stroke="#6b7280" stroke-width="1.5"/>\n'
     b += _callout(112, y - 34, 60, 136, "Calotte métallique")
-    b += _callout(141, y + 12, 235, 120, "Bâtonnet de céramique", "middle")
+    b += _callout(154, y, 235, 120, "Bâtonnet de céramique", "middle")
     b += _callout(330, y - 44, 345, 136, "Vernis (coupé ici)")
     b += _callout(165, y + 10, 140, 290, "Couche résistive", "middle")
     b += _callout(264, y + 20, 290, 290, "Rainure en spirale", "middle")
@@ -841,7 +841,7 @@ def fig_uses() -> str:
         "R vaut (5 V moins 2 V) divisé par 10 mA, soit 300 Ω, arrondi à 330 Ω, la valeur normalisée au-dessus dans la série E12. "
         "Sans R, rien ne limite le courant et la DEL grille. "
         "À droite, un pont diviseur : R1 de 10 kΩ et R2 de 3,3 kΩ en série entre +12 V et la masse ; la tension de sortie Us, aux bornes de R2, "
-        "vaut 12 × 3,3 / 13,3, soit environ 3,0 V, tant que l'entrée branchée sur Vs ne tire presque aucun courant.",
+        "vaut 12 × 3,3 / 13,3, soit environ 3,0 V, tant que l'entrée branchée sur Us ne tire presque aucun courant.",
         b,
     )
 

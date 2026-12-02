@@ -369,7 +369,7 @@ Sources principales, au niveau de la vulgarisation.
 
 - Wikipédia, *Georg Simon Ohm* : publication de la loi en 1827, médaille Copley en 1841. <https://fr.wikipedia.org/wiki/Georg_Simon_Ohm>
 - Wikipédia, *Résistance (composant)* : technologies, fabrication, symboles. <https://fr.wikipedia.org/wiki/R%C3%A9sistance_(composant)>
-- Wikipedia, *Resistor* : historique des technologies, couche épaisse répandue dans les années 1970, ajustage laser. <https://en.wikipedia.org/wiki/Resistor>
+- Wikipedia, *Resistor* : historique des technologies, couche épaisse apparue dans les années 1970, ajustage laser. <https://en.wikipedia.org/wiki/Resistor>
 - Wikipedia, *Electronic color code* : code des couleurs normalisé par la Radio Manufacturers Association dans les années 1920, aujourd'hui CEI 60062. <https://en.wikipedia.org/wiki/Electronic_color_code>
 - Wikipedia, *Siemens (unit)* : le mho proposé par Lord Kelvin, remplacé par le siemens en 1971. <https://en.wikipedia.org/wiki/Siemens_(unit)>
 

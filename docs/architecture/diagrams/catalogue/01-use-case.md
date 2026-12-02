@@ -274,7 +274,7 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
   7. The repairer reaches a verdict and, before replacing, checks the cause upstream and downstream.
 - **Extensions**:
   - 1a. The guide is not written yet (a menu row without a link): the system says it is planned; the use case ends with the minimal guarantee.
-  - 2a. The learner reads the presentation of the part first (sections 1 to 5: what it is, history, how it works, how it is made, uses, quiz); the repairer follows the link of the summary straight to troubleshooting (section 6). The use case resumes at step 2.
+  - 2a. The reader is a learner: they read the presentation of the part (sections 1 to 5 and the quiz) before troubleshooting. The use case resumes at step 3.
   - 4a. UC11 forbade the power-up (a rail below 1 Ω, 6a; a doubtful reading not shown harmless, 6b; a regulator near 0 Ω between input and output, 6d; current limit or a part heating at power-up, 7b; a rail too high, 7c): only unpowered and out-of-circuit measurements apply; a fault that only a powered measurement could show stays « not proven ».
   - 5a. The reading in circuit is ambiguous (parallel paths, conducting junctions, charging capacitors): the system explains why and when to lift a leg (guide 02); the use case resumes at step 5 out of circuit.
   - 5b. A basic meter cannot prove the fault: the system says so and names the method or the instrument that can (level 4, instrument pages i1 to i8); the verdict stays « not proven », never « good ».
