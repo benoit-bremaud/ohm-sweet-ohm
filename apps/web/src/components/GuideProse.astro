@@ -66,6 +66,13 @@
     background: var(--hazard-bg);
   }
 
+  /* Asides carry the presentation boxes: one anecdote, one analogy per guide (#229). */
+  .prose :global(aside) {
+    padding: var(--space-3) var(--space-4);
+    border-inline-start: var(--rule-strong) solid var(--copper);
+    background: var(--copper-tint);
+  }
+
   .prose :global(img) {
     display: block;
     max-width: 100%;

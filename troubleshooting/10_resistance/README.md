@@ -1,14 +1,98 @@
 # 10 Résistance
 
-Savoir si une résistance soudée sur une carte est saine, coupée ou dérivée, retrouver sa valeur quand elle a brûlé, et trouver ce qui l'a tuée avant de la remplacer.
+Le composant le plus courant d'une carte : ce qu'il est, d'où il vient, comment il marche et comment on le fabrique, puis comment savoir s'il est sain, coupé ou dérivé, et trouver ce qui l'a tué avant de le remplacer.
 
 ## En bref
 
-Une résistance ne tombe presque jamais en panne seule : elle **s'ouvre** ou **dérive vers le haut**, le plus souvent parce qu'un autre composant, en aval, lui a fait dissiper trop de puissance. Elle ne se met pratiquement jamais en court-circuit. La mesure qui tranche est l'ohmmètre, hors tension : une lecture stabilisée **au-dessus** de la valeur marquée plus la tolérance la condamne, même en circuit (fiche [02](../02_pieges_en_circuit/README.md)). Une résistance brûlée est un **symptôme** : chercher le court-circuit en aval avant de la remplacer.
+Une résistance freine le passage du courant et transforme l'énergie freinée en chaleur. On en compte des dizaines, parfois des centaines, sur chaque carte. Elle tombe rarement en panne d'elle-même : quand elle grille, c'est presque toujours qu'un autre composant l'a surchargée.
+
+[→ Aller directement au dépannage](#6-dépanner)
 
 > **Sécurité** : mesures hors tension → carte débranchée, piles retirées, condensateurs déchargés et vérifiés au voltmètre ; mesures sous tension → alimentation limitée en courant, 50 V continu (25 V alternatif) au plus partout sur la carte (fiche [00](../00_securite/README.md)). Une résistance de puissance ou une résistance en surcharge peut dépasser 100 °C et reste chaude plusieurs minutes après la coupure : ne pas la toucher pour « voir si elle chauffe ».
 
-## Identifier le composant
+## 1 Présentation
+
+Une résistance est un composant à deux pattes, sans sens de branchement, dont la seule fonction est de s'opposer au passage du courant. Cette opposition se mesure en ohms (Ω) ; c'est la **valeur** de la résistance, marquée sur son corps par des anneaux de couleur ou un code imprimé. Deux autres caractéristiques comptent autant : la **puissance** qu'elle peut dissiper sans surchauffer, liée à sa taille, et sa **tolérance**, l'écart admis autour de la valeur marquée.
+
+![Symbole de la résistance (rectangle en norme CEI, zigzag en norme ANSI) et six boîtiers courants : couche carbone, couche métallique, puissance en boîtier céramique, CMS 0805, CMS 0402 et réseau SIP](symbole-et-boitiers.svg)
+
+## 2 Un peu d'histoire
+
+En 1827, le physicien allemand Georg Ohm publie la loi qui porte son nom : le courant qui traverse un conducteur est proportionnel à la tension appliquée. Mal reçue à l'époque, elle ne lui vaut la reconnaissance qu'en 1841, avec la médaille Copley de la Royal Society. En 1881, le premier congrès international des électriciens, à Paris, fait de l'ohm une unité officielle.
+
+Les premières résistances industrielles, au carbone aggloméré, équipent les postes de radio des années 1920 ; c'est aussi l'époque où les fabricants américains normalisent le code des couleurs, toujours en usage. Viennent ensuite les couches de carbone, puis les couches métalliques, plus stables et plus précises, et enfin les résistances CMS à couche épaisse, répandues à partir des années 1970 avec le montage en surface. À chaque génération, la résistance devient plus petite, plus précise et moins chère.
+
+![Frise chronologique : 1827 loi d'Ohm, 1881 l'ohm unité internationale, années 1920 carbone aggloméré et code couleur, années 1950 couche de carbone, années 1960 couche métallique, années 1980 CMS à couche épaisse](frise.svg)
+
+<aside>
+
+**Le saviez-vous ?** L'inverse de la résistance, la conductance, s'est longtemps mesuré en « mho », ohm écrit à l'envers, un nom proposé par Lord Kelvin. Le Système international l'a remplacé en 1971 par le siemens, mais le mho survit dans de vieux manuels.
+
+</aside>
+
+## 3 Comment ça marche
+
+Un courant électrique, ce sont des électrons qui se déplacent dans un matériau. Dans un bon conducteur comme le cuivre, ils passent presque sans obstacle ; dans le matériau d'une résistance, ils se heurtent sans cesse aux atomes et perdent de l'énergie, qui devient de la chaleur. Plus la tension appliquée est forte, plus le courant est grand : c'est la loi d'Ohm, **U = R × I**.
+
+<aside>
+
+**Analogie** : imaginez de l'eau dans un tuyau. La tension est la pression, le courant est le débit, la résistance est un rétrécissement du tuyau. Plus le rétrécissement est étroit, moins l'eau passe pour une même pression, et l'eau qui force le passage s'échauffe par frottement.
+
+</aside>
+
+<details>
+<summary>Pour aller plus loin : la physique</summary>
+
+- **Ce qui fixe la valeur** : R = ρ × L / S. La résistance croît avec la longueur L du trajet et diminue avec sa section S ; ρ, la résistivité, dépend du matériau (environ 1,7 × 10⁻⁸ Ω·m pour le cuivre, une soixantaine de fois plus pour le nickel-chrome des couches métalliques). Pour obtenir une forte valeur, on allonge le trajet et on amincit la couche.
+- **La chaleur** : la puissance dissipée vaut P = R × I² = U² / R (effet Joule). C'est elle qui limite la résistance : au-delà de sa puissance nominale, elle chauffe, dérive puis s'ouvre.
+- **La température** : la valeur varie un peu avec la température, en ppm/°C (millionièmes par degré). Une couche de carbone perd quelques centaines de ppm/°C ; une couche métallique ne bouge que d'environ 50 ppm/°C, d'où son usage en mesure.
+
+</details>
+
+## 4 Comment on la fabrique
+
+Toutes les résistances courantes suivent la même idée : une fine couche de matériau résistif déposée sur de la céramique, ajustée à la valeur voulue, puis protégée.
+
+![Vue en coupe : à gauche, une résistance traversante avec son bâtonnet de céramique, sa couche résistive rainurée en spirale, ses calottes, ses pattes et son vernis ; à droite, une résistance CMS avec son substrat en alumine, sa couche résistive, son vernis et ses terminaisons en argent, nickel et étain](coupe.svg)
+
+<details>
+<summary>Pour aller plus loin : les procédés</summary>
+
+- **Résistance traversante à couche** : on dépose du carbone (en décomposant un hydrocarbure à haute température) ou un alliage nickel-chrome (sous vide) sur un bâtonnet de céramique. Des calottes métalliques sont serrées aux deux bouts ; une meule ou un laser creuse ensuite une rainure en spirale dans la couche, qui allonge le trajet du courant jusqu'à atteindre la valeur voulue. On soude les pattes, on vernit, on peint les anneaux.
+- **Résistance CMS à couche épaisse** : une pâte à base d'oxyde de ruthénium est sérigraphiée sur une plaque d'alumine, puis cuite vers 850 °C. Un laser entaille la couche pour ajuster la valeur, un vernis de verre ou d'époxy la recouvre, et la plaque est découpée en milliers de pavés. Les terminaisons superposent argent, nickel (barrière) et étain (soudabilité) ; c'est cet argent qui noircit dans les atmosphères soufrées (voir [Sulfuration des CMS](#sulfuration-des-cms)).
+- **Résistance bobinée** : un fil résistif enroulé sur un support céramique, pour les fortes puissances et les faibles valeurs.
+
+</details>
+
+## 5 À quoi elle sert
+
+Sur une carte, une résistance a presque toujours l'un de ces rôles :
+
+- **Limiter un courant** : une DEL (diode électroluminescente) alimentée sans résistance grille en une fraction de seconde. La résistance en série fixe le courant.
+- **Diviser une tension** : deux résistances en série donnent une tension intermédiaire, par exemple pour qu'un microcontrôleur mesure une tension trop élevée pour lui.
+- **Fixer un niveau logique** : une résistance de tirage (*pull-up*) ramène une ligne à un niveau défini quand rien ne la commande, comme le bouton d'un appareil au repos.
+
+D'autres usages en découlent : mesurer un courant par la chute de tension dans un shunt, régler un temps avec un condensateur, décharger un condensateur après la coupure.
+
+![Deux montages : une résistance de 330 Ω limite à 10 mA le courant d'une DEL rouge sous 5 V ; un pont diviseur de 10 kΩ et 3,3 kΩ abaisse 12 V à environ 3 V](deux-montages.svg)
+
+<details>
+<summary>Quiz : 3 questions avant de dépanner</summary>
+
+1. Une résistance marquée 10 kΩ à ± 5 % mesure 10,4 kΩ hors circuit. Est-elle saine ?
+   <details><summary>Réponse</summary>Oui : sa plage admise va de 9,5 à 10,5 kΩ.</details>
+2. Quelle est la panne la plus fréquente d'une résistance : court-circuit, coupure ou dérive ?
+   <details><summary>Réponse</summary>La coupure, puis la dérive vers le haut ; le court-circuit est rare.</details>
+3. Une résistance a brûlé. Pourquoi ne pas la remplacer tout de suite ?
+   <details><summary>Réponse</summary>Parce qu'elle est le plus souvent la victime : un composant en aval l'a surchargée. Sans le trouver, la neuve brûlera aussi.</details>
+
+</details>
+
+## 6 Dépanner
+
+Une résistance ne tombe presque jamais en panne seule : elle **s'ouvre** ou **dérive vers le haut**, le plus souvent parce qu'un autre composant, en aval, lui a fait dissiper trop de puissance. Elle ne se met pratiquement jamais en court-circuit. La mesure qui tranche est l'ohmmètre, hors tension : une lecture stabilisée **au-dessus** de la valeur marquée plus la tolérance la condamne, même en circuit (fiche [02](../02_pieges_en_circuit/README.md)). Une résistance brûlée est un **symptôme** : chercher le court-circuit en aval avant de la remplacer.
+
+### Identifier le composant
 
 | Type | Aspect | Où on le trouve |
 | --- | --- | --- |
@@ -21,7 +105,7 @@ Une résistance ne tombe presque jamais en panne seule : elle **s'ouvre** ou **d
 | Cavalier 0 Ω | CMS marqué « 0 » ou « 000 », ou corps beige à un seul anneau noir | pont entre deux pistes, option de câblage |
 | Résistance fusible | ressemble à une résistance ordinaire, souvent de faible valeur à l'entrée d'un rail | fiche 13 |
 
-### Lire la valeur
+#### Lire la valeur
 
 ![Lecture d'une résistance à 4 anneaux (marron, noir, orange, or : 10 kΩ à 5 %) et à 5 anneaux (jaune, violet, noir, rouge, marron : 47 kΩ à 1 %), tableau des chiffres par couleur, et marquages CMS 103, 4702, 4R7, 01C et 0](lire-la-valeur.svg)
 
@@ -31,20 +115,20 @@ Une résistance ne tombe presque jamais en panne seule : elle **s'ouvre** ou **d
 - **CMS au code EIA-96** (séries à 1 % en boîtier 0603) : deux chiffres désignent une valeur dans une table de 96 valeurs (01 = 100, 02 = 102… 96 = 976), suivis d'une lettre multiplicatrice (A = × 1, B = × 10, C = × 100, D = × 1 000 ; X = × 0,1, Y = × 0,01). 01C = 100 × 100 = 10 kΩ. Ne pas le lire comme un code à 3 chiffres.
 - **Boîtier 0402 et plus petit** : le plus souvent sans marquage. Valeur par le schéma, une carte saine ou la mesure.
 
-### Retrouver la valeur d'une résistance carbonisée
+#### Retrouver la valeur d'une résistance carbonisée
 
 Du plus sûr au moins sûr :
 
 1. **Le schéma** ou le manuel de service de l'appareil.
 2. **Une résistance jumelle** : même position sur un canal identique de la carte (voie gauche et voie droite, phases d'un convertisseur) ou sur une carte saine.
 3. **Les anneaux encore lisibles** : même partiels, croisés avec les séries E12 et E24, ils éliminent la plupart des candidates.
-4. **La fiche technique du circuit voisin** : le schéma d'application d'un régulateur, d'un contrôleur ou d'un pilote de LED donne la valeur ou la formule (pont diviseur de contre-réaction, shunt de mesure de courant, résistance de grille).
-5. **Le calcul** : résistance série d'une LED = (tension du rail − tension de la LED) / courant voulu ; pont diviseur à partir de la tension de sortie attendue.
+4. **La fiche technique du circuit voisin** : le schéma d'application d'un régulateur, d'un contrôleur ou d'un pilote de DEL donne la valeur ou la formule (pont diviseur de contre-réaction, shunt de mesure de courant, résistance de grille).
+5. **Le calcul** : résistance série d'une DEL = (tension du rail − tension de la DEL) / courant voulu ; pont diviseur à partir de la tension de sortie attendue.
 6. **En dernier recours**, sur une résistance à couche coupée en un point : gratter le vernis au niveau de la coupure, mesurer de chaque patte jusqu'au bord de la coupure et additionner les deux lectures. La valeur obtenue est approchée, par défaut ; prendre la valeur normalisée immédiatement supérieure et la confirmer par l'un des moyens précédents.
 
 Relever aussi la **taille** du corps avant de le jeter : elle donne la puissance de la pièce de remplacement.
 
-## Modes de défaillance
+### Modes de défaillance
 
 Classés du plus fréquent au plus rare (consensus des réparateurs et notes de fabricants, voir Sources). Les répartitions publiées pour les résistances à couche donnent le circuit ouvert en tête, la dérive juste derrière et le court-circuit très loin (environ 5 %).
 
@@ -60,7 +144,7 @@ Classés du plus fréquent au plus rare (consensus des réparateurs et notes de 
 
 Une résistance **en court-circuit** ou de valeur plus faible que la nominale est exceptionnelle (dépôt conducteur ou pont de soudure entre ses terminaisons ; résistance au carbone aggloméré très ancienne, qui dérive parfois vers le bas ; résistance à couche en début de surcharge, dont la valeur baisse avant de remonter puis de s'ouvrir). Une lecture trop basse en circuit vient presque toujours d'un chemin parallèle (fiche [02](../02_pieges_en_circuit/README.md)).
 
-## Niveau 1 — Inspection par les sens
+### Niveau 1 — Inspection par les sens
 
 ![Cinq vues sur une carte : résistance saine, brunie, carbonisée, CMS fissurée, soudure saine et soudure fissurée, avec le verdict de chacune](indices-visuels.svg)
 
@@ -69,11 +153,11 @@ Une résistance **en court-circuit** ou de valeur plus faible que la nominale es
 - **Une résistance d'aspect neuf peut être ouverte** : les fortes valeurs dérivées et les CMS fissurées ne montrent souvent rien. L'aspect oriente, la mesure tranche.
 - **Une résistance brunie n'est pas forcément morte** : elle a travaillé chaude. La mesurer, et chercher pourquoi elle chauffe.
 
-### Repérer une résistance qui chauffe
+#### Repérer une résistance qui chauffe
 
 Carte sur alimentation limitée en courant (fiche [00](../00_securite/README.md)) : caméra thermique, goutte d'alcool isopropylique qui s'évapore plus vite sur le composant chaud, ou dos du doigt **approché** sans contact. Chaud ne veut pas dire défectueux : une résistance de puissance est faite pour travailler chaude (les fiches techniques admettent couramment 155 °C au point le plus chaud). Pour juger, mesurer la tension *U* à ses bornes et calculer *P = U² / R* : au-delà de la moitié de sa puissance nominale en permanence, elle vieillit vite ; au-delà de sa puissance nominale, elle est en surcharge et la cause est ailleurs.
 
-### Soudures fissurées et pannes intermittentes
+#### Soudures fissurées et pannes intermittentes
 
 Une résistance qui chauffe fatigue ses soudures : un **anneau sombre** se forme autour de la patte, parfois visible seulement à la loupe, en éclairage rasant. Indices : panne qui apparaît à chaud ou disparaît en tapotant la carte.
 
@@ -81,7 +165,7 @@ Une résistance qui chauffe fatigue ses soudures : un **anneau sombre** se forme
 - Sous tension, alimentation limitée : voltmètre entre la patte et la piste qui part de sa pastille ; plus de quelques mV, ou nettement plus que sur l'autre patte ou sur une carte saine, signale un contact résistant.
 - Réparation : retirer l'ancienne soudure, en remettre de la neuve. Refaire d'office les soudures des autres composants chauds de la zone.
 
-## Niveau 2 — Mesure hors circuit
+### Niveau 2 — Mesure hors circuit
 
 Résistance sortie de la carte, ou une patte levée (fiche [02](../02_pieges_en_circuit/README.md), « Quand lever une patte »).
 
@@ -104,20 +188,20 @@ Résistance sortie de la carte, ou une patte levée (fiche [02](../02_pieges_en_
 - **Dès quelques dizaines de kΩ**, et plus tôt encore sur une résistance à 1 %, ne tenir qu'une pointe avec les doigts : le corps, quelques centaines de kΩ à quelques MΩ d'une main à l'autre, se met en parallèle et fait lire trop bas. Poser le composant sur un support isolant propre, ou utiliser des pinces.
 - **Au-dessus de 10 MΩ**, une trace de flux ou d'humidité sur le corps suffit à fausser la lecture : nettoyer à l'alcool isopropylique et laisser sécher.
 
-### Vérifier son multimètre avant de condamner une résistance
+#### Vérifier son multimètre avant de condamner une résistance
 
 - Pointes en court-circuit : 0,1 à 0,5 Ω. Davantage : cordon abîmé ou fiche oxydée.
 - Mesurer une résistance neuve de valeur connue, à 1 % ou mieux, proche de celle qu'on contrôle. Garder une 100 Ω, une 10 kΩ et une 1 MΩ à 1 % dans la trousse.
 - Pile faible : beaucoup d'appareils lisent faux avant d'afficher le témoin de pile. Une lecture surprenante sur toutes les résistances désigne l'appareil.
 - Dans le doute, comparer avec une résistance identique d'un canal sain ou d'une carte saine : même appareil, même calibre.
 
-### Résistances de puissance, réseaux et cavaliers 0 Ω
+#### Résistances de puissance, réseaux et cavaliers 0 Ω
 
 - **Bobinée ou en boîtier céramique** : valeur faible, donc cordons à retrancher. Elle s'ouvre (fil coupé à la sertissure) plus qu'elle ne dérive. Ses soudures sont les premières suspectes. Elle doit rester dégagée de la carte de quelques millimètres.
 - **Réseau SIP à point commun** : la broche 1, repérée par un point, est commune à toutes les résistances ; mesurer entre la broche 1 et chacune des autres, toutes les lectures doivent être égales. **Réseau à résistances isolées** : mesurer par paires de broches (1–2, 3–4…). **Réseau CMS** : isolé (chaque résistance relie deux terminaisons face à face) ou à point commun (une terminaison partagée par toutes) ; identifier la topologie sur le schéma, le marquage ou la fiche technique avant de choisir les paires, sinon une lecture OL ou en série condamne un réseau sain. Une seule résistance ouverte suffit à bloquer une ligne de bus.
 - **Cavalier 0 Ω** : il doit lire la même chose que les pointes en court-circuit, à quelques dixièmes d'ohm près, la résistance de contact variant d'un appui à l'autre (les fabricants garantissent 20 à 50 mΩ au plus, pour 1 à 3,5 A selon le boîtier) ; un cavalier défectueux lit nettement plus, ou OL. Un cavalier ouvert a servi de fusible : chercher la surintensité en aval.
 
-## Niveau 3 — Mesure en circuit
+### Niveau 3 — Mesure en circuit
 
 La règle de la fiche [02](../02_pieges_en_circuit/README.md) s'applique telle quelle, et la résistance est le composant pour lequel elle rend le plus de services : comme une résistance tombe en panne **vers le haut** (ouverte ou dérivée) et que les chemins parallèles ne peuvent que **faire baisser** la lecture, la mesure en circuit condamne la plupart des résistances défectueuses sans rien dessouder.
 
@@ -134,7 +218,7 @@ Conditions : carte hors tension, nœuds déchargés (quelques mV au plus au volt
 
 Une lecture qui **monte** lentement est un condensateur qui se charge : attendre. Une résistance de forte valeur (100 kΩ et plus) à côté d'un condensateur de forte capacité peut demander plusieurs minutes ; lever une patte va plus vite.
 
-### Du symptôme à la résistance suspecte
+#### Du symptôme à la résistance suspecte
 
 | Symptôme | Résistance à contrôler en premier | Pourquoi |
 | --- | --- | --- |
@@ -144,12 +228,12 @@ Une lecture qui **monte** lentement est un condensateur qui se charge : attendre
 | Limitation de courant qui déclenche trop tôt, ou plus du tout | shunt de mesure de courant | dérivé vers le haut, fissuré, ou soudure résistante |
 | MOSFET remplacé qui chauffe ou ne commute pas | résistance de grille, shunt de source | souvent détruits avec le MOSFET |
 | Entrée logique flottante, bouton capricieux, bus I²C muet | résistance de tirage (*pull-up*), réseau de résistances | ouverte : la ligne n'est plus ramenée à un niveau défini |
-| LED éteinte, LED elle-même saine | résistance série | ouverte |
+| DEL éteinte, DEL elle-même saine | résistance série | ouverte |
 | Gain ou décalage faux sur une seule voie | résistances de contre-réaction de l'amplificateur | comparer avec la voie saine |
 | Température fausse sur une seule voie de sonde | résistance de référence de la voie (souvent 1 kΩ à 0,1 %) | dérivée : son écart passe dans la lecture, au signe près (fiche [94](../94_voie_temperature/README.md)) |
 | Panne qui vient à chaud, part au choc | soudures des résistances de puissance, CMS près d'une vis ou d'un connecteur | soudure ou corps fissuré |
 
-### Sous tension : la chute de tension donne le courant
+#### Sous tension : la chute de tension donne le courant
 
 Carte sur alimentation limitée en courant, sélecteur sur **V continu**, pointes sur les deux pattes de la résistance (fiche [02](../02_pieges_en_circuit/README.md), « Mesurer la chute de tension sous tension »).
 
@@ -164,7 +248,7 @@ Carte sur alimentation limitée en courant, sélecteur sur **V continu**, pointe
 
 Le courant vaut *I = U / R* et la puissance dissipée *P = U × I* : à comparer à la puissance nominale de la résistance. Si elle est dépassée, comme sur la figure, couper la sortie dès la lecture faite. Régler la limite de l'alimentation juste au-dessus du courant attendu (fiche [00](../00_securite/README.md)) : le voyant CC signale alors le défaut avant toute mesure. Sur la figure, la limite a été remontée par paliers pour localiser le défaut (fiche 00, « Lire ») : on s'arrête au premier palier où un composant chauffe, on fait la lecture, on coupe la sortie, et on ne monte pas plus haut.
 
-### Brûlée : chercher le court-circuit en aval
+#### Brûlée : chercher le court-circuit en aval
 
 Une résistance ne brûle pas d'elle-même. Avant de la remplacer :
 
@@ -175,9 +259,9 @@ Une résistance ne brûle pas d'elle-même. Avant de la remplacer :
 
 Remplacer la résistance sans avoir trouvé la cause, c'est la brûler une seconde fois ; la remplacer par une plus puissante, c'est déplacer la destruction vers une piste ou un autre composant.
 
-## Niveau 4 — Méthodes avancées
+### Niveau 4 — Méthodes avancées
 
-### Mesure 4 fils (Kelvin) des faibles valeurs
+#### Mesure 4 fils (Kelvin) des faibles valeurs
 
 Sous 1 Ω (shunts, résistances de puissance, cavaliers), la résistance des cordons et des contacts dépasse celle du composant. La mesure 4 fils sépare le circuit qui **porte le courant** de celui qui **mesure la tension**. Sans milliohmmètre, une alimentation de laboratoire et le multimètre suffisent :
 
@@ -191,11 +275,11 @@ Sous 1 Ω (shunts, résistances de puissance, cavaliers), la résistance des cor
 
 Choisir le courant pour rester sous la puissance de la pièce (*P = R × I²*) : 1 A dans 0,1 Ω dissipe 0,1 W ; pour un shunt CMS de 10 mΩ, 1 A donne 10 mV et 10 mW. La précision est celle de l'ampèremètre de l'alimentation : la vérifier une fois avec le multimètre en série, cordon rouge dans la douille 10 A, puis remettre le cordon en VΩ avant toute mesure de tension (fiche [01](../01_multimetre/README.md)). Un pont RLC (page i5) ou un milliohmmètre fait la même mesure directement.
 
-### Sulfuration des CMS
+#### Sulfuration des CMS
 
 Les résistances CMS à couche épaisse ont une électrode interne en argent. Dans une atmosphère soufrée (joints et gaines en caoutchouc, air industriel, certaines huiles), le soufre traverse la jonction entre le vernis et la terminaison et transforme l'argent en sulfure, isolant : la valeur monte sur des mois, puis la résistance s'ouvre. Rien n'est visible à l'œil nu ; au microscope, des cristaux sombres au bord d'une terminaison. Si plusieurs CMS d'une même carte lisent trop haut sans trace de surchauffe, y penser, et remplacer par des résistances **anti-soufre** (mention *anti-sulfur* du fabricant).
 
-### Résistance de précision qui dérive : comparer aux jumelles
+#### Résistance de précision qui dérive : comparer aux jumelles
 
 Une résistance de référence (0,1 %, film mince) qui a dérivé de quelques pour cent se lit encore « 1 kΩ » à l'œil, mais fausse toute la voie : 7 % sur la référence d'une PT1000 valent environ 18 °C, trop chaud ou trop froid selon le montage. Causes habituelles : échauffement prolongé, humidité sous tension (corrosion de la couche, surtout sous un vernis fissuré), atmosphère soufrée, décharge électrostatique. Rien ne se voit : on la trouve en mesurant **la même résistance sur les voies jumelles** de la carte, hors tension, dans les deux sens. Celle qui s'écarte des autres est la suspecte, même si sa valeur paraît plausible.
 
@@ -203,11 +287,11 @@ Une résistance de référence (0,1 %, film mince) qui a dérivé de quelques po
 
 Avant de remplacer : relever la valeur et la tolérance sur le marquage des jumelles, et chercher la cause de la dérive (chaleur, humidité, vernis fissuré), sinon la neuve dérivera aussi. Remplacer par la même valeur, la même tolérance et le même coefficient de température (film mince, 25 ppm/°C ou mieux), puis relire la voie et sa jumelle.
 
-### Caméra thermique
+#### Caméra thermique
 
 Elle montre en quelques secondes la résistance en surcharge, et surtout le composant en court-circuit qui la surcharge (page i8 et fiche [92](../92_court_circuit/README.md)).
 
-## Arbre de décision
+### Arbre de décision
 
 ```mermaid
 flowchart TD
@@ -234,7 +318,7 @@ flowchart TD
   R -- en dessous --> S[Exceptionnel : revoir la lecture des anneaux, les doigts, le calibre ; remplacer si confirmé]
 ```
 
-## Remplacer le composant
+### Remplacer le composant
 
 | Critère | Règle |
 | --- | --- |
@@ -249,7 +333,7 @@ flowchart TD
 
 Avant de remettre sous tension : la cause est trouvée et réparée ; la résistance de puissance est montée à quelques millimètres de la carte ; l'alimentation est limitée en courant ; la première mesure est la chute de tension aux bornes de la résistance neuve.
 
-## Aide-mémoire d'établi
+### Aide-mémoire d'établi
 
 - Lire la valeur attendue **avant** de mesurer : anneaux, code CMS (103 = 10 kΩ, 4R7 = 4,7 Ω, 01C = 10 kΩ en EIA-96), schéma.
 - Une résistance tombe en panne vers le haut : ouverte ou dérivée. Presque jamais en court-circuit.
@@ -262,7 +346,7 @@ Avant de remettre sous tension : la cause est trouvée et réparée ; la résist
 - Remplacement : même valeur, puissance et boîtier au moins égaux ; fusible = fusible.
 - Première mise sous tension sur alimentation limitée, chute de tension contrôlée.
 
-## Mini-glossaire
+### Mini-glossaire
 
 Les notions de cours (loi d'Ohm, puissance, associations série et parallèle) seront détaillées dans la fiche de cours de la résistance (issue #59).
 
@@ -278,6 +362,18 @@ Les notions de cours (loi d'Ohm, puissance, associations série et parallèle) s
 ## Sources
 
 Les faits ci-dessous sont reformulés ; les fréquences de panne sont un classement qualitatif, pas une statistique.
+
+### Présentation
+
+Sources principales, au niveau de la vulgarisation.
+
+- Wikipédia, *Georg Simon Ohm* : publication de la loi en 1827, médaille Copley en 1841. <https://fr.wikipedia.org/wiki/Georg_Simon_Ohm>
+- Wikipédia, *Résistance (composant)* : technologies, fabrication, symboles. <https://fr.wikipedia.org/wiki/R%C3%A9sistance_(composant)>
+- Wikipedia, *Resistor* : historique des technologies, couche épaisse répandue dans les années 1970, ajustage laser. <https://en.wikipedia.org/wiki/Resistor>
+- Wikipedia, *Electronic color code* : code des couleurs normalisé par la Radio Manufacturers Association dans les années 1920, aujourd'hui CEI 60062. <https://en.wikipedia.org/wiki/Electronic_color_code>
+- Wikipedia, *Siemens (unit)* : le mho proposé par Lord Kelvin, remplacé par le siemens en 1971. <https://en.wikipedia.org/wiki/Siemens_(unit)>
+
+### Dépannage
 
 - KOA, *Sulfuration of Resistors*, note technique KDST_TN-013 : l'argent de l'électrode interne des résistances CMS à couche épaisse réagit avec le soufre et forme un sulfure isolant, jusqu'au circuit ouvert. <https://koaspeer.com/pdfs/technical_notes/Sulfuration_of_resistors_EN.pdf>
 - Vishay, *D/CRCW e3 Standard Thick Film Chip Resistors*, document 20035 : puissance et tension limite par boîtier (0402 à 1206), température de couche maximale de 155 °C, puissance nominale donnée à 70 °C, cavaliers 0 Ω de 20 mΩ au plus et leur courant maximal. <https://www.vishay.com/docs/20035/dcrcwe3.pdf>
