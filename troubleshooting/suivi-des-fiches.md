@@ -24,6 +24,7 @@ Du plus simple au plus complexe : par nombre de bornes, puis du plus fréquent a
 | — | 2 | Condensateurs | [21 Condensateur film](21_condensateur_film/README.md) | MKT 100 nF ; X2 (secteur, voir règles) | 21 | 4 | relue | #86 |
 | — | 2 | Condensateurs | [24 Supercondensateur](24_supercondensateur/README.md) | 1 F 5,5 V | 24 | 4 | relue | #86 |
 | — | 2 | Magnétiques | [30 Inductance](30_inductance/README.md) | CD54 10 µH | 30 | 5 | relue | #87 |
+| — | 2 | Diodes | [40 Diode de redressement](40_diode_redressement/README.md) | 1N4007, M7 | 40 | 7 | illustrée | #88 |
 | — | 3 | Résistifs | [11 Potentiomètre](11_potentiometre/README.md) | RK09, 3296W | 11 | 4 | relue | #85 |
 | — | 4 | Magnétiques | [31 Self de mode commun](31_self_de_mode_commun/README.md) | WE-CNSW 744230900, DLW5BTM | 31 | 3 | relue | #87 |
 | — | 4+ | Magnétiques | [32 Transformateur](32_transformateur/README.md) | PT61018L, 1812TRX | 32 | 4 | relue | #87 |
@@ -33,7 +34,6 @@ Du plus simple au plus complexe : par nombre de bornes, puis du plus fréquent a
 
 | Ordre | Bornes | Famille | Fiche | Référence typique | N° | Figures | État | Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2 | Diodes | 40 Diode de redressement | 1N4007 | 40 | 0 | prévue | #88 |
 | 2 | 2 | Diodes | 43 LED | 5 mm, 0805 | 43 | 0 | prévue | #88 |
 | 3 | 2 | Diodes | 41 Diode Schottky | 1N5819, SS34 | 41 | 0 | prévue | #88 |
 | 4 | 2 | Diodes | 42 Diode Zener | BZX55C5V1 | 42 | 0 | prévue | #88 |

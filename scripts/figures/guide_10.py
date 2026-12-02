@@ -15,6 +15,7 @@ from elements import (
     box,
     chip,
     clip,
+    i_arrow,
     lead,
     meter,
     power_resistor,
@@ -24,6 +25,7 @@ from elements import (
     side_hookup,
     svg,
     text,
+    u_arrow,
 )
 
 YA, YB = NODE_A[1], NODE_B[1]
@@ -576,23 +578,6 @@ def _callout(
     )
 
 
-def _i_arrow(x: float, y: float, label: str) -> str:
-    """Current: small blue arrowhead on a vertical wire, pointing down, label on the left (IEC 60375)."""
-    return (
-        f'  <path class="blue" d="M{x - 6} {y - 6} H{x + 6} L{x} {y + 5} Z"/>\n'
-        + text(x - 12, y + 4, label, "blue", 12, "end", 700)
-    )
-
-
-def _u_arrow(x: float, y1: float, y2: float, label: str, anchor: str = "end") -> str:
-    """Voltage: amber arrow beside the part, from y1 to its tip at y2 (the + end), label beside it."""
-    d = 1 if y2 > y1 else -1
-    o = f'  <path class="fa" stroke-width="2" d="M{x} {y1} V{y2 - 7 * d}"/>\n'
-    o += f'  <path class="amber" d="M{x - 5} {y2 - 9 * d} H{x + 5} L{x} {y2} Z"/>\n'
-    dx = -8 if anchor == "end" else 8
-    return o + text(x + dx, (y1 + y2) / 2 + 4, label, "amber", 12, anchor, 700)
-
-
 def fig_symbol() -> str:
     b = _heading(
         "La résistance : son symbole et ses boîtiers courants",
@@ -775,9 +760,9 @@ def fig_uses() -> str:
     b += _led_v(x, 222, 290)
     b += text(x + 38, 266, "DEL", "fg", 13, weight=700)
     b += _ground(x, 312)
-    b += _i_arrow(x, 139, "I")
-    b += _u_arrow(x - 26, 198, 152, "3 V")
-    b += _u_arrow(x - 26, 268, 244, "2 V")
+    b += i_arrow(x, 139, "I")
+    b += u_arrow(x - 26, 198, 152, "3 V")
+    b += u_arrow(x - 26, 268, 244, "2 V")
     for i, (line, cls, w) in enumerate(
         (
             ("R = (5 V − 2 V) / 10 mA = 300 Ω", "blue", 700),
@@ -807,7 +792,7 @@ def fig_uses() -> str:
     b += _ground(x, 312)
     b += f'  <path class="blue" d="M{x - 6} 133 H{x + 6} L{x} 144 Z"/>\n'
     b += text(x + 12, 143, "I", "blue", 12, weight=700)
-    b += _u_arrow(x + 30, 280, 224, "Us", "start")
+    b += u_arrow(x + 30, 280, 224, "Us", "start")
     for i, (line, cls, w) in enumerate(
         (
             ("Us = 12 V × 3,3 / 13,3", "blue", 700),
