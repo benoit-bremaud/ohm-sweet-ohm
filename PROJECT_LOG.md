@@ -414,3 +414,10 @@ Chronological operational logbook. Release history lives in `CHANGELOG.md` (from
   - **Follow-ups**:
     - The second sort key (failure frequency) is not tested.
     - Issues opened the same day: #229 (component presentation template, pilot on guide 10), #230 (Ohm mascot), #231 (merged).
+
+## 2026-12-02
+
+- **Component presentation before troubleshooting** (PR #242 merged `4af9c7c`, closes #229). `troubleshooting/gabarit.md` now opens with writing rules, then En bref with a skip link, sections 1 Présentation to 5 À quoi il sert, a quiz, then 6 Dépanner (the former template, headings one level down) and Sources split into Présentation and Dépannage. Guide 10 is the pilot: four new figures in `scripts/figures/guide_10.py` (symbol and packages, timeline, cross-section, two basic circuits). `GuideProse.astro` styles `aside` in copper; markdownlint allows `details`, `summary`, `aside` only.
+  - **Decisions** (owner): troubleshooting headings demoted under « 6 Dépanner » (option A); figures follow IEC 60617, current arrow on the wire, voltage arrow beside the part, tip toward + (French convention, legend under the figure); « DEL », never « LED », in French text.
+  - **Review**: two adversarial rounds, all Must fixed; Codex asked to limit the construction claim to film resistors, fixed in `7f577ac`. `just gate` attested on `7f577ac`; the `rehearse` step was skipped (no workflow changed).
+  - **Follow-ups**: #241 (retrofit the 12 other guides, manufacturer source for the thick-film process), #230 (mascot).
