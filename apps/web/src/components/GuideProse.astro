@@ -66,6 +66,13 @@
     background: var(--hazard-bg);
   }
 
+  /* Asides carry the presentation boxes: one anecdote, one analogy per guide (#229). */
+  .prose :global(aside) {
+    padding: var(--space-3) var(--space-4);
+    border-inline-start: var(--rule-strong) solid var(--copper);
+    background: var(--copper-tint);
+  }
+
   .prose :global(img) {
     display: block;
     max-width: 100%;
@@ -78,12 +85,18 @@
     border-radius: var(--radius-sheet);
   }
 
-  /* Text version of a decision tree, folded under its image. */
+  /* Folded blocks: decision-tree text, « Pour aller plus loin », quiz. */
   .prose :global(details) {
     padding: var(--space-2) var(--space-4);
     border: 1px solid var(--rule);
     border-radius: var(--radius-sheet);
     font-size: var(--size-label);
+  }
+
+  /* A quiz answer folds inside its question: no second frame. */
+  .prose :global(details details) {
+    padding-inline: 0;
+    border: 0;
   }
 
   .prose :global(summary) {

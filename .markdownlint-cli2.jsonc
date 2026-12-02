@@ -2,6 +2,8 @@
   // Long lines are allowed: tables and Cockburn specifications read better unwrapped.
   "config": {
     "MD013": false,
+    // Component guides read in layers: details/summary fold the depth, aside holds the presentation boxes (#229).
+    "MD033": { "allowed_elements": ["details", "summary", "aside"] },
   },
   "globs": ["**/*.md"],
   "ignores": ["**/node_modules/**"],

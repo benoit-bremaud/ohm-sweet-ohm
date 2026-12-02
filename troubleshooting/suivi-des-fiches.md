@@ -16,7 +16,7 @@ Du plus simple au plus complexe : par nombre de bornes, puis du plus fréquent a
 | Ordre | Bornes | Famille | Fiche | Référence typique | N° | Figures | État | Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | — | 2 | Condensateurs | [22 Condensateur électrolytique aluminium](22_condensateur_electrolytique/README.md) | 470 µF 25 V | 22 | 6 | relue | #86 |
-| — | 2 | Résistifs | [10 Résistance](10_resistance/README.md) | CFR 1/4 W, 0603 | 10 | 7 | relue | #85 |
+| — | 2 | Résistifs | [10 Résistance](10_resistance/README.md) | CFR 1/4 W, 0603 | 10 | 11 | relue | #85 |
 | — | 2 | Résistifs | [13 Résistance fusible et fusible](13_fusible/README.md) | 5×20 mm, 1206 | 13 | 4 | relue | #85 |
 | — | 2 | Condensateurs | [20 Condensateur céramique (MLCC)](20_condensateur_ceramique/README.md) | 100 nF X7R 0603 | 20 | 5 | relue | #86 |
 | — | 2 | Condensateurs | [23 Condensateur tantale](23_condensateur_tantale/README.md) | 10 µF boîtier B | 23 | 4 | relue | #86 |
