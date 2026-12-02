@@ -8,11 +8,11 @@ Les schémas Mermaid sont dessinés pour le site par `just trees` dans `arbre-N.
 
 ## Règles d'écriture
 
-- **Deux parties** : d'abord présenter le composant (sections 1 à 5 et le quiz), puis le dépanner (section 6). La présentation tient en 1 à 2 écrans et suit un fil chronologique ; elle s'adresse à tous, du curieux débutant au réparateur aguerri.
+- **Deux parties** : d'abord présenter le composant (sections 1 à 5 et le quiz), puis le dépanner (section 6). La présentation tient en 1 à 2 écrans de texte, hors figures et blocs repliés, et suit un fil chronologique ; elle s'adresse à tous, du curieux débutant au réparateur aguerri.
 - **Lecture par couches** : chaque section ouvre sur une phrase simple ; les détails vont dans un bloc `<details>` « Pour aller plus loin », replié par défaut.
 - **Ton** : « vous » neutre, phrases courtes, rigueur de vulgarisation.
 - **Une fois chacun, au plus** : une anecdote (« Le saviez-vous ? ») et une analogie, chacune dans un bloc `<aside>` (cadre cuivre ; la citation `>` reste réservée à la sécurité), et un quiz, placés dans le récit.
-- **Figures** : symbole et boîtiers, frise, coupe, schéma d'application, dans le style des figures existantes et conformes aux normes de représentation (symboles CEI 60617 ; courant par une petite flèche sur le fil, tension par une flèche à côté du composant, pointe vers la borne +).
+- **Figures** : symbole et boîtiers, frise, coupe, schéma d'application, dans le style des figures existantes et conformes aux normes de représentation (symboles CEI 60617 ; courant par une petite flèche sur le fil, tension par une flèche à côté du composant, pointe vers la borne +, convention française ; une ligne de légende le rappelle sous la figure).
 
 <!-- Mascotte Ohm : emplacements à définir par l'issue #230. -->
 

@@ -518,6 +518,7 @@ def fig_kelvin() -> str:
         b,
     )
 
+
 # ------------------------------------------------- presentation figures (#229)
 THIN = 'class="wire" stroke-width="1.5"'
 
@@ -564,18 +565,22 @@ def _led_v(x: float, y1: float, y2: float) -> str:
     return o
 
 
-def _callout(px: float, py: float, tx: float, ty: float, label: str, anchor: str = "start") -> str:
+def _callout(
+    px: float, py: float, tx: float, ty: float, label: str, anchor: str = "start"
+) -> str:
     """Thin leader line from the point (px, py) to a label at (tx, ty)."""
     end = ty - 15 if ty > py else ty + 4
-    return f'  <path {THIN} d="M{px} {py} L{tx} {end}"/>\n  <circle class="blkf" cx="{px}" cy="{py}" r="3"/>\n' + text(
-        tx, ty, label, "fg", 12, anchor, 700
+    return (
+        f'  <path {THIN} d="M{px} {py} L{tx} {end}"/>\n  <circle class="blkf" cx="{px}" cy="{py}" r="3"/>\n'
+        + text(tx, ty, label, "fg", 12, anchor, 700)
     )
 
 
 def _i_arrow(x: float, y: float, label: str) -> str:
     """Current: small blue arrowhead on a vertical wire, pointing down, label on the left (IEC 60375)."""
-    return f'  <path class="blue" d="M{x - 6} {y - 6} H{x + 6} L{x} {y + 5} Z"/>\n' + text(
-        x - 12, y + 4, label, "blue", 12, "end", 700
+    return (
+        f'  <path class="blue" d="M{x - 6} {y - 6} H{x + 6} L{x} {y + 5} Z"/>\n'
+        + text(x - 12, y + 4, label, "blue", 12, "end", 700)
     )
 
 
@@ -596,7 +601,7 @@ def fig_symbol() -> str:
     b += text(24, 100, "Symbole sur un schéma", size=15, weight=700)
     b += _sym_h(40, 260, 150)
     b += text(270, 155, "R1", "fg", 13, weight=700)
-    b += text(40, 184, "Norme CEI (Europe) : un rectangle", "mut", 12)
+    b += text(40, 184, "Norme CEI (internationale) : un rectangle", "mut", 12)
     b += _zigzag(40, 260, 230)
     b += text(270, 235, "R1", "fg", 13, weight=700)
     b += text(40, 264, "Norme ANSI (Amérique) : un zigzag", "mut", 12)
@@ -615,11 +620,17 @@ def fig_symbol() -> str:
         (540, "Couche métallique", "± 1 %"),
         (680, "Puissance (« ciment »)", "5 W et plus"),
     ):
-        b += text(cx, y + 36, head, "fg", 12, "middle", 700) + text(cx, y + 52, sub, "mut", 12, "middle")
+        b += text(cx, y + 36, head, "fg", 12, "middle", 700) + text(
+            cx, y + 52, sub, "mut", 12, "middle"
+        )
     y = 250
     b += chip(390, y, "103", 64, 32)
     b += chip(500, y, "", 26, 14)
-    b += f'  <path {LEG} d="' + "".join(f"M{579 + 16 * i} {y + 12} V{y + 34} " for i in range(9)) + '"/>\n'
+    b += (
+        f'  <path {LEG} d="'
+        + "".join(f"M{579 + 16 * i} {y + 12} V{y + 34} " for i in range(9))
+        + '"/>\n'
+    )
     b += f'  <rect x="566" y="{y - 18}" width="154" height="32" rx="4" fill="#20242b"/>\n'
     b += f'  <circle cx="579" cy="{y - 8}" r="3" fill="#ffffff"/>\n'
     b += f'  <text x="650" y="{y + 3}" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">4609X-101-103</text>\n'
@@ -628,12 +639,14 @@ def fig_symbol() -> str:
         (500, "CMS 0402", "sans marquage"),
         (643, "Réseau SIP", "8 résistances, point commun"),
     ):
-        b += text(cx, y + 56, head, "fg", 12, "middle", 700) + text(cx, y + 72, sub, "mut", 12, "middle")
+        b += text(cx, y + 56, head, "fg", 12, "middle", 700) + text(
+            cx, y + 72, sub, "mut", 12, "middle"
+        )
     return svg(
         760,
         340,
         "Symbole de la résistance et boîtiers courants",
-        "À gauche, les deux symboles d'une résistance sur un schéma : un rectangle selon la norme CEI utilisée en Europe, un zigzag selon la norme ANSI utilisée en Amérique, "
+        "À gauche, les deux symboles d'une résistance sur un schéma : un rectangle selon la norme CEI internationale, un zigzag selon la norme ANSI utilisée en Amérique, "
         "avec le repère R1 ; « R1 10k » se lit 10 kΩ. "
         "À droite, six boîtiers courants : résistance à couche de carbone à corps beige et 4 anneaux, 1/4 W et 5 % ; résistance à couche métallique à corps bleu et 5 anneaux, 1 % ; "
         "résistance de puissance en boîtier céramique blanc marquée 5W 0R47 J ; résistance CMS 0805 de 2 mm sur 1,25 mm marquée 103 ; minuscule CMS 0402 sans marquage ; "
@@ -645,7 +658,7 @@ def fig_symbol() -> str:
 def fig_timeline() -> str:
     b = _heading(
         "Deux siècles de résistances",
-        "De la loi d'Ohm aux CMS : chaque génération est plus petite, plus précise et moins chère",
+        "De la loi d'Ohm aux CMS : chaque génération est plus petite et moins chère",
     )
     y = 180
     b += f'  <path class="wire" d="M36 {y} H724 m-10 -7 l10 7 l-10 7"/>\n'
@@ -664,18 +677,31 @@ def fig_timeline() -> str:
         b += text(x, y + 63, sub, "mut", 12, "middle")
     b += text(80, 134, "U = R × I", "blue", 16, "middle", 700)
     b += text(195, 144, "Ω", "fg", 40, "middle", 700)
-    b += res_h(270, 350, 128, 26, bands("brown", "black", "orange", "silver"), ("#7b5a3a", "#4a3422"))
+    b += res_h(
+        270,
+        350,
+        128,
+        26,
+        bands("brown", "black", "orange", "silver"),
+        ("#7b5a3a", "#4a3422"),
+    )
     b += res_h(385, 465, 128, 26)
-    b += res_h(500, 580, 128, 26, bands("brown", "black", "black", "red", "brown"), BLUE)
+    b += res_h(
+        500, 580, 128, 26, bands("brown", "black", "black", "red", "brown"), BLUE
+    )
     b += chip(655, 128, "103", 60, 30)
     b += text(
-        36, 290, "Dates des technologies : ordre de grandeur, chacune s'est répandue sur une ou deux décennies.", "mut", 12
+        36,
+        290,
+        "Dates des technologies : ordre de grandeur, chacune s'est répandue sur une ou deux décennies.",
+        "mut",
+        12,
     )
     return svg(
         760,
         312,
         "Frise chronologique de la résistance, de 1827 aux CMS",
-        "Une flèche du temps porte six étapes. 1827 : Georg Ohm publie la loi U = R × I. "
+        "Une flèche du temps porte six étapes. 1827 : Georg Ohm publie la loi qui porte son nom, notée aujourd'hui U = R × I. "
         "1881 : l'ohm devient une unité internationale. Années 1920 : résistances au carbone aggloméré, à corps brun, et code couleur. "
         "Années 1950 : résistances à couche de carbone. Années 1960 : résistances à couche métallique, précises à 1 %. "
         "Années 1980 : résistances CMS à couche épaisse. Les dates des technologies sont des ordres de grandeur.",
@@ -693,14 +719,14 @@ def fig_cut() -> str:
     b += f'  <path {LEG} d="M40 {y} H104 M336 {y} H410"/>\n'
     b += f'  <rect x="96" y="{y - 46}" width="248" height="92" rx="34" fill="none" stroke="{TAN[1]}" stroke-width="2" stroke-dasharray="6 5"/>\n'
     b += f'  <rect x="120" y="{y - 25}" width="200" height="50" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.5"/>\n'
-    b += f'  <rect x="135" y="{y - 23}" width="170" height="46" fill="#334155"/>\n'
+    b += f'  <rect x="147" y="{y - 23}" width="146" height="46" fill="#334155"/>\n'
     for i in range(8):
         x = 148 + 19 * i
         b += f'  <path d="M{x} {y + 23} L{x + 12} {y - 23}" stroke="#f5f5f4" stroke-width="4"/>\n'
     for x in (100, 305):
         b += f'  <rect x="{x}" y="{y - 34}" width="35" height="68" rx="4" fill="#9ca3af" stroke="#6b7280" stroke-width="1.5"/>\n'
     b += _callout(112, y - 34, 60, 136, "Calotte métallique")
-    b += _callout(211, y - 6, 235, 120, "Bâtonnet de céramique", "middle")
+    b += _callout(141, y + 12, 235, 120, "Bâtonnet de céramique", "middle")
     b += _callout(330, y - 44, 345, 136, "Vernis (coupé ici)")
     b += _callout(165, y + 10, 140, 290, "Couche résistive", "middle")
     b += _callout(264, y + 20, 290, 290, "Rainure en spirale", "middle")
@@ -728,8 +754,8 @@ def fig_cut() -> str:
         "Vue en coupe d'une résistance à couche traversante et d'une résistance CMS",
         "À gauche, une résistance à couche traversante ouverte : un bâtonnet de céramique blanc porte une couche résistive sombre, "
         "creusée d'une rainure en spirale qui allonge le trajet du courant et ajuste la valeur ; deux calottes métalliques serrent les extrémités et portent les pattes ; "
-        "un vernis, représenté en pointillés, enveloppe le tout et porte les anneaux. "
-        "À droite, la coupe d'une résistance CMS : un substrat en alumine porte une couche résistive brune, ajustée au laser à la valeur voulue, "
+        "un vernis, représenté en pointillés, enveloppe le tout. "
+        "À droite, la coupe d'une résistance CMS : un substrat en alumine porte une couche résistive brune, ajustée à la valeur voulue, "
         "recouverte d'un vernis de verre ou d'époxy noir ; à chaque bout, des terminaisons en trois couches, argent, nickel et étain, enveloppent le substrat. "
         "Pas à l'échelle : une CMS 0603 mesure 1,6 mm sur 0,8 mm.",
         b,
@@ -762,7 +788,14 @@ def fig_uses() -> str:
             ("courant : la DEL grille.", "no", 700),
         )
     ):
-        b += text(170, 160 + 20 * i + (14 if i > 2 else 0), line, cls, 13 if i == 0 else 12, weight=w)
+        b += text(
+            170,
+            160 + 20 * i + (14 if i > 2 else 0),
+            line,
+            cls,
+            13 if i == 0 else 12,
+            weight=w,
+        )
     b += '  <path class="grid" d="M400 84 V330"/>\n'
     b += text(420, 100, "Diviser une tension", size=15, weight=700)
     x = 470
@@ -774,26 +807,40 @@ def fig_uses() -> str:
     b += _ground(x, 312)
     b += f'  <path class="blue" d="M{x - 6} 133 H{x + 6} L{x} 144 Z"/>\n'
     b += text(x + 12, 143, "I", "blue", 12, weight=700)
-    b += _u_arrow(x + 30, 280, 224, "Vs", "start")
+    b += _u_arrow(x + 30, 280, 224, "Us", "start")
     for i, (line, cls, w) in enumerate(
         (
-            ("Vs = 12 V × 3,3 / 13,3", "blue", 700),
+            ("Us = 12 V × 3,3 / 13,3", "blue", 700),
             ("≈ 3,0 V", "blue", 700),
             ("Abaisse une tension pour", "mut", None),
             ("l'entrée d'un microcontrôleur,", "mut", None),
             ("qui ne tire presque rien.", "mut", None),
         )
     ):
-        b += text(560, 160 + 20 * i + (14 if i > 1 else 0), line, cls, 13 if i < 2 else 12, weight=w)
+        b += text(
+            560,
+            160 + 20 * i + (14 if i > 1 else 0),
+            line,
+            cls,
+            13 if i < 2 else 12,
+            weight=w,
+        )
+    b += text(
+        24,
+        360,
+        "Courant : flèche bleue sur le fil. Tension : flèche orange à côté du composant, pointée vers la borne + (convention française).",
+        "mut",
+        12,
+    )
     return svg(
         760,
-        340,
+        376,
         "Deux montages de base : limiter le courant d'une DEL et diviser une tension",
-        "Convention : le courant est une petite flèche bleue sur le fil, la tension une flèche orange à côté du composant, pointée vers sa borne positive. "
+        "Convention française : le courant est une petite flèche bleue sur le fil, la tension une flèche orange à côté du composant, pointée vers sa borne positive. "
         "À gauche, une résistance R en série avec une DEL rouge entre +5 V et la masse ; le courant I descend à travers elles ; 3 V aux bornes de R, 2 V aux bornes de la DEL. "
         "R vaut (5 V moins 2 V) divisé par 10 mA, soit 300 Ω, arrondi à 330 Ω, la valeur normalisée au-dessus dans la série E12. "
         "Sans R, rien ne limite le courant et la DEL grille. "
-        "À droite, un pont diviseur : R1 de 10 kΩ et R2 de 3,3 kΩ en série entre +12 V et la masse ; la tension de sortie Vs, aux bornes de R2, "
+        "À droite, un pont diviseur : R1 de 10 kΩ et R2 de 3,3 kΩ en série entre +12 V et la masse ; la tension de sortie Us, aux bornes de R2, "
         "vaut 12 × 3,3 / 13,3, soit environ 3,0 V, tant que l'entrée branchée sur Vs ne tire presque aucun courant.",
         b,
     )

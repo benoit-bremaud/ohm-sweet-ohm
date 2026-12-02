@@ -1,6 +1,6 @@
 # 10 Résistance
 
-Le composant le plus courant d'une carte : ce qu'il est, d'où il vient, comment il marche et comment on le fabrique, puis comment savoir s'il est sain, coupé ou dérivé, et trouver ce qui l'a tué avant de le remplacer.
+L'un des composants les plus courants d'une carte : ce qu'il est, d'où il vient, comment il marche et comment on le fabrique, puis comment savoir s'il est sain, coupé ou dérivé, et trouver ce qui l'a tué avant de le remplacer.
 
 ## En bref
 
@@ -20,13 +20,13 @@ Une résistance est un composant à deux pattes, sans sens de branchement, dont 
 
 En 1827, le physicien allemand Georg Ohm publie la loi qui porte son nom : le courant qui traverse un conducteur est proportionnel à la tension appliquée. Mal reçue à l'époque, elle ne lui vaut la reconnaissance qu'en 1841, avec la médaille Copley de la Royal Society. En 1881, le premier congrès international des électriciens, à Paris, fait de l'ohm une unité officielle.
 
-Les premières résistances industrielles, au carbone aggloméré, équipent les postes de radio des années 1920 ; c'est aussi l'époque où les fabricants américains normalisent le code des couleurs, toujours en usage. Viennent ensuite les couches de carbone, puis les couches métalliques, plus stables et plus précises, et enfin les résistances CMS à couche épaisse, répandues à partir des années 1970 avec le montage en surface. À chaque génération, la résistance devient plus petite, plus précise et moins chère.
+Les premières résistances industrielles, au carbone aggloméré, équipent les postes de radio des années 1920 ; c'est aussi l'époque où les fabricants américains normalisent le code des couleurs, toujours en usage. Viennent ensuite les couches de carbone, puis les couches métalliques, plus stables et plus précises, et enfin les résistances CMS à couche épaisse, nées dans les années 1970 et répandues avec le montage en surface dans les années 1980. À chaque génération, la résistance devient plus petite et moins chère ; la précision, elle, culmine avec la couche métallique.
 
 ![Frise chronologique : 1827 loi d'Ohm, 1881 l'ohm unité internationale, années 1920 carbone aggloméré et code couleur, années 1950 couche de carbone, années 1960 couche métallique, années 1980 CMS à couche épaisse](frise.svg)
 
 <aside>
 
-**Le saviez-vous ?** L'inverse de la résistance, la conductance, s'est longtemps mesuré en « mho », ohm écrit à l'envers, un nom proposé par Lord Kelvin. Le Système international l'a remplacé en 1971 par le siemens, mais le mho survit dans de vieux manuels.
+**Le saviez-vous ?** L'inverse de la résistance, la conductance, s'est longtemps mesuré en « mho », ohm écrit à l'envers, un nom proposé en 1883 par William Thomson, futur Lord Kelvin. En 1971, le Système international a adopté le siemens, mais le mho survit dans de vieux manuels.
 
 </aside>
 
@@ -74,7 +74,7 @@ Sur une carte, une résistance a presque toujours l'un de ces rôles :
 
 D'autres usages en découlent : mesurer un courant par la chute de tension dans un shunt, régler un temps avec un condensateur, décharger un condensateur après la coupure.
 
-![Deux montages : une résistance de 330 Ω limite à 10 mA le courant d'une DEL rouge sous 5 V ; un pont diviseur de 10 kΩ et 3,3 kΩ abaisse 12 V à environ 3 V](deux-montages.svg)
+![Deux montages : une résistance de 330 Ω limite à environ 9 mA le courant d'une DEL rouge sous 5 V (calcul à 10 mA, 330 Ω étant la valeur normalisée au-dessus) ; un pont diviseur de 10 kΩ et 3,3 kΩ abaisse 12 V à environ 3 V](deux-montages.svg)
 
 <details>
 <summary>Quiz : 3 questions avant de dépanner</summary>
@@ -348,7 +348,7 @@ Avant de remettre sous tension : la cause est trouvée et réparée ; la résist
 
 ### Mini-glossaire
 
-Les notions de cours (loi d'Ohm, puissance, associations série et parallèle) seront détaillées dans la fiche de cours de la résistance (issue #59).
+Les notions de cours (loi d'Ohm, puissance, associations série et parallèle) sont résumées en section 3 et seront détaillées dans la fiche de cours de la résistance (issue #59).
 
 - **Tolérance** : écart admis entre la valeur réelle et la valeur marquée, en pour cent.
 - **Séries E12, E24, E96** : listes de valeurs normalisées par décade (12, 24 ou 96 valeurs) ; une résistance de 5 % vient de la série E24, une 1 % de la série E96.
