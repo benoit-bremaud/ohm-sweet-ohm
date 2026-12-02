@@ -51,7 +51,7 @@ Un courant électrique, ce sont des électrons qui se déplacent dans un matéri
 
 ## 4 Comment on la fabrique
 
-Toutes les résistances courantes suivent la même idée : une fine couche de matériau résistif déposée sur de la céramique, ajustée à la valeur voulue, puis protégée.
+La plupart des résistances d'aujourd'hui, dites « à couche », suivent la même idée : une couche de matériau résistif déposée sur de la céramique, ajustée à la valeur voulue, puis protégée.
 
 ![Vue en coupe : à gauche, une résistance traversante avec son bâtonnet de céramique, sa couche résistive rainurée en spirale, ses calottes, ses pattes et son vernis ; à droite, une résistance CMS avec son substrat en alumine, sa couche résistive, son vernis et ses terminaisons en argent, nickel et étain](coupe.svg)
 
@@ -60,7 +60,7 @@ Toutes les résistances courantes suivent la même idée : une fine couche de ma
 
 - **Résistance traversante à couche** : on dépose du carbone (en décomposant un hydrocarbure à haute température) ou un alliage nickel-chrome (sous vide) sur un bâtonnet de céramique. Des calottes métalliques sont serrées aux deux bouts ; une meule ou un laser creuse ensuite une rainure en spirale dans la couche, qui allonge le trajet du courant jusqu'à atteindre la valeur voulue. On soude les pattes, on vernit, on peint les anneaux.
 - **Résistance CMS à couche épaisse** : une pâte à base d'oxyde de ruthénium est sérigraphiée sur une plaque d'alumine, puis cuite vers 850 °C. Un laser entaille la couche pour ajuster la valeur, un vernis de verre ou d'époxy la recouvre, et la plaque est découpée en milliers de pavés. Les terminaisons superposent argent, nickel (barrière) et étain (soudabilité) ; c'est cet argent qui noircit dans les atmosphères soufrées (voir [Sulfuration des CMS](#sulfuration-des-cms)).
-- **Résistance bobinée** : un fil résistif enroulé sur un support céramique, pour les fortes puissances et les faibles valeurs.
+- **Résistance bobinée** : un fil résistif enroulé sur un support céramique, pour les fortes puissances et les faibles valeurs. Les anciennes résistances au carbone aggloméré, un bâtonnet massif de poudre de carbone et de liant, se trouvent encore sur les cartes anciennes.
 
 </details>
 
