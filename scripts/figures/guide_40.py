@@ -207,7 +207,7 @@ def fig_cut() -> str:
     b += f'  <path d="M220 {y - 22} V{y + 22}" stroke="#93c5fd" stroke-width="2" stroke-dasharray="3 3"/>\n'
     b += _callout(220, y - 22, 220, 126, "Puce de silicium (jonction PN)", "middle")
     b += _callout(196, y + 20, 150, 300, "Têtes de clou en cuivre", "middle")
-    b += _callout(236, y + 26, 290, 320, "Verre de passivation", "middle")
+    b += _callout(236, y + 26, 290, 320, "Passivation (verre ou résine)", "middle")
     b += _callout(132, y - 40, 60, 144, "Corps en époxy moulé")
     b += _callout(290, y - 46, 345, 144, "Bague = cathode")
     b += '  <path class="grid" d="M440 84 V360"/>\n'
@@ -237,9 +237,9 @@ def fig_cut() -> str:
         400,
         "Vue en coupe d'une diode 1N4007 en boîtier DO-41 et de sa puce",
         "À gauche, une diode 1N4007 en boîtier DO-41 ouverte : chaque patte en cuivre se termine par une tête de clou qui serre une petite puce de silicium à jonction PN ; "
-        "un verre de passivation entoure la puce ; un corps en époxy moulé, en pointillés, enveloppe le tout ; une bague repère la cathode. "
+        "une passivation, en verre ou en résine, entoure la puce ; un corps en époxy moulé, en pointillés, enveloppe le tout ; une bague repère la cathode. "
         "À droite, la coupe de la puce, de haut en bas : métal de l'anode, silicium P+, une épaisse couche de silicium N peu dopé, silicium N+, métal de la cathode ; "
-        "la jonction est entre P+ et N ; le verre protège les flancs. La couche N épaisse et peu dopée tient les 1000 V en inverse. "
+        "la jonction est entre P+ et N ; la passivation protège les flancs. La couche N épaisse et peu dopée tient les 1000 V en inverse. "
         "Pas à l'échelle : la puce mesure environ 1 mm de côté.",
         b,
     )

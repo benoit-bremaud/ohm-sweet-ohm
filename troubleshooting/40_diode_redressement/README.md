@@ -12,7 +12,7 @@ Une diode de redressement laisse passer le courant dans un seul sens. Elle trans
 
 ## 1 Présentation
 
-Une diode est un composant à deux pattes **polarisé** : l'**anode** (A) et la **cathode** (K), repérée par une bague. Le courant passe de l'anode vers la cathode dès que la tension dépasse un petit seuil, environ 0,6 V pour une diode au silicium ; dans l'autre sens, il est bloqué. Quatre grandeurs la décrivent : la **tension inverse maximale** qu'elle supporte en bloquant (1000 V pour une 1N4007), le **courant moyen direct** (1 A), la **chute de tension directe** (environ 0,8 à 1 V à 1 A) et le **courant de surcharge**, une pointe non répétitive qu'elle encaisse par exemple à chaque mise sous tension (30 A pendant 8,3 ms).
+Une diode est un composant à deux pattes **polarisé** : l'**anode** (A) et la **cathode** (K), repérée par une bague. Le courant passe de l'anode vers la cathode dès que la tension dépasse un petit seuil, environ 0,6 V pour une diode au silicium ; dans l'autre sens, il est bloqué. Quatre grandeurs la décrivent : la **tension inverse maximale** qu'elle supporte en bloquant (1000 V pour une 1N4007), le **courant moyen direct** (1 A), la **chute de tension directe** (environ 0,8 à 1 V à 1 A) et le **courant de surcharge**, une pointe non répétitive, pas à chaque alternance, comme la charge du condensateur de filtrage à la mise sous tension (30 A sur une demi-sinusoïde de 8,3 ms, condition de la fiche technique).
 
 ![Symbole de la diode, un triangle pointé vers une barre, de l'anode A vers la cathode K, et trois boîtiers : 1N4007 en DO-41, 1N5408 en DO-201AD et M7 en CMS SMA, la bague ou le trait repérant la cathode](symbole-et-boitiers.svg)
 
@@ -56,7 +56,7 @@ Une diode au silicium réunit deux zones : une zone **P**, où manquent des éle
 
 Une 1N4007, c'est une petite puce de silicium d'environ 1 mm de côté, serrée entre deux pattes en cuivre et noyée dans de l'époxy.
 
-![Vue en coupe : à gauche, la 1N4007 en boîtier DO-41 avec sa puce de silicium entre deux têtes de clou en cuivre, son verre de passivation, son corps en époxy et sa bague de cathode ; à droite, la puce en coupe, métal d'anode, silicium P+, silicium N peu dopé, silicium N+, métal de cathode](coupe.svg)
+![Vue en coupe : à gauche, la 1N4007 en boîtier DO-41 avec sa puce de silicium entre deux têtes de clou en cuivre, sa passivation, son corps en époxy et sa bague de cathode ; à droite, la puce en coupe, métal d'anode, silicium P+, silicium N peu dopé, silicium N+, métal de cathode](coupe.svg)
 
 <details>
 <summary>Pour aller plus loin : les procédés</summary>
@@ -152,8 +152,8 @@ Carte hors tension et déchargée, même méthode qu'au niveau 2. Les chemins pa
 
 | Lecture en circuit | Verdict |
 | --- | --- |
-| 0,5 à 0,7 V en direct, OL ou valeur haute en inverse | probablement saine |
-| Proche de 0 dans les deux sens | court-circuit probable ; un enroulement de transformateur ou de relais en parallèle lit aussi presque 0 : lever une patte avant de condamner |
+| 0,5 à 0,7 V en direct (0,45 V pour une 3 A), OL ou valeur haute en inverse | probablement saine |
+| Proche de 0 dans les deux sens | court-circuit probable ; un enroulement de transformateur (quelques ohms) en parallèle lit aussi presque 0 : lever une patte avant de condamner |
 | Même valeur dans les deux sens, ni 0 ni OL | une résistance en parallèle : rien de prouvé, lever une patte |
 | OL dans les deux sens | ouverte, aucun chemin parallèle |
 
@@ -192,7 +192,7 @@ Carte sur alimentation limitée en courant, voltmètre en **V continu** aux born
 
 Diode hors circuit, ou une patte levée (niveau 2). Le mode diode n'injecte qu'environ 2 à 3 V : une diode qui fuit seulement sous sa tension de travail lit OL. Pour la voir, alimentation de laboratoire à 24 V, limite de courant à 10 mA, une résistance de 100 kΩ en série avec la diode **en sens inverse** (cathode vers le +). Voltmètre en V continu aux bornes de la résistance : *I = U / 100 kΩ*.
 
-- Saine : moins de 0,5 V lus, soit moins de 5 µA (valeur maximale de la fiche technique à 25 °C), souvent quelques mV.
+- Saine : moins de 0,5 V lus, soit moins de 5 µA (valeur maximale de la fiche technique à 25 °C), souvent moins de 1 mV.
 - Chauffer doucement la diode au sèche-cheveux : la fuite augmente, mais une diode saine reste sous quelques dizaines de µA. Une fuite qui s'emballe la condamne.
 - Rester sous 50 V : au-delà, hors périmètre (fiche [00](../00_securite/README.md)).
 
@@ -206,7 +206,7 @@ Elle montre la diode qui chauffe anormalement, en fuite ou en surcharge, et le c
 flowchart TD
   A[Diode suspecte, carte hors tension et déchargée] --> B[Repérer la cathode, lire le marquage]
   B --> C{Mode diode en circuit, dans les deux sens}
-  C -- 0,5 à 0,7 V puis OL ou valeur haute --> D{Panne intermittente ou seulement sous tension ?}
+  C -- 0,45 à 0,7 V puis OL ou valeur haute --> D{Panne intermittente ou seulement sous tension ?}
   D -- non --> E[Diode probablement saine : chercher ailleurs]
   D -- oui --> F[Soudures, chute directe sous tension, fuite inverse]
   C -- presque 0 dans les deux sens --> G[Lever une patte et remesurer]
@@ -214,7 +214,7 @@ flowchart TD
   H -- oui --> I[Court-circuit : chercher la cause, fusible et résistance série]
   I --> J[Remplacer, remise sous tension sur alimentation limitée]
   H -- non --> L{Lecture hors circuit, tableau du niveau 2}
-  L -- 0,5 à 0,7 V puis OL --> E
+  L -- 0,45 à 0,7 V puis OL --> E
   L -- OL dans les deux sens --> K
   L -- valeur ni 0 ni OL en inverse --> M[Fuite franche : remplacer, chercher la cause]
   M --> J
@@ -228,7 +228,7 @@ flowchart TD
 | Critère | Règle |
 | --- | --- |
 | Tension inverse | identique ou supérieure : une 1N4007 remplace toute la série 1N4001 à 1N4006 |
-| Courant | identique ou supérieur ; une diode de 3 A se remplace par une 1N5408, qui ne rentre pas dans les trous d'une 1N4007 |
+| Courant | identique ou supérieur ; pour 3 A : 1N5408 ; ses pattes plus grosses ne rentrent pas dans les trous d'une 1N4007 |
 | Vitesse | une diode rapide (UF, FR, BYV) se remplace par une diode rapide ; **jamais** par une 1N4007 dans une alimentation à découpage, elle y chaufferait et mourrait |
 | Schottky | pas de 1N4007 à la place d'une Schottky (trop lente, chute plus forte) ; une Schottky à la place d'une 1N4007 seulement si sa tension inverse et sa fuite conviennent (fiche 41) |
 | Sens | bague du côté de la barre de la sérigraphie |
@@ -239,7 +239,7 @@ Avant de remettre sous tension : la cause est trouvée, le fusible et la résist
 ### Aide-mémoire d'établi
 
 - Repérer la cathode (bague) avant de mesurer.
-- Mode diode, deux sens : 0,5 à 0,7 V puis OL = saine ; presque 0 dans les deux sens = court-circuit ; OL dans les deux sens = ouverte.
+- Mode diode, deux sens : 0,5 à 0,7 V (0,45 V pour une 3 A) puis OL = saine ; presque 0 dans les deux sens = court-circuit ; OL dans les deux sens = ouverte.
 - En circuit : une lecture basse n'accuse rien tant qu'une patte n'est pas levée.
 - Panne typique : court-circuit. Chercher pourquoi : surtension, roue libre absente, condensateur en court-circuit.
 - Fusible fondu près d'une diode : contrôler la diode, et l'inverse.
