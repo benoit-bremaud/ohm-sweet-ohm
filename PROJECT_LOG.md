@@ -421,3 +421,9 @@ Chronological operational logbook. Release history lives in `CHANGELOG.md` (from
   - **Decisions** (owner): troubleshooting headings demoted under « 6 Dépanner » (option A); figures follow IEC 60617, current arrow on the wire, voltage arrow beside the part, tip toward + (French convention, legend under the figure); « DEL », never « LED », in French text.
   - **Review**: two adversarial rounds, all Must fixed; Codex asked to limit the construction claim to film resistors, fixed in `7f577ac`. `just gate` attested on `7f577ac`; the `rehearse` step was skipped (no workflow changed).
   - **Follow-ups**: #241 (retrofit the 12 other guides, manufacturer source for the thick-film process), #230 (mascot).
+
+## 2026-12-03
+
+- **Guide 40, rectifier diode** (PR #244 merged `eb49f6a`, refs #88). First diode guide on the extended template: presentation of the 1N4007 (symbol and packages, timeline from Braun 1874, DO-41 cut, half-wave rectifier and relay freewheel), then troubleshooting (diode mode both ways, in-circuit traps, forward drop, reverse leakage at 24 V through 100 kΩ, decision tree, replacement rules). Six generated figures in `scripts/figures/guide_40.py`; `i_arrow` and `u_arrow` moved to `elements.py` (second user, guide 10 output unchanged). Tracker row 40 → illustrée.
+  - **Review**: targeted adversarial review per the epic #79 derogation, two rounds; 4 Must fixed in `20baaba` (healthy band 0,5–0,7 V as in guide 01, lifted-leg branch of the tree, Schottky rule, ruff), round 2 notes fixed in `d0f57a1`. `just gate` attested on `d0f57a1`; `rehearse` skipped (no workflow changed).
+  - **Next**: guide 43 LED, then 41 Schottky and 42 Zener, under #88.
