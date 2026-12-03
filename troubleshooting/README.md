@@ -71,7 +71,7 @@ Une page par instrument : ce qu'il est, comment le choisir et l'entretenir. Le c
 
 | Fiche | Fréquence de panne |
 | --- | --- |
-| 40 Diode de redressement | — |
+| [40 Diode de redressement](40_diode_redressement/README.md) | fréquent |
 | 41 Diode Schottky | — |
 | 42 Diode Zener | — |
 | 43 LED | — |

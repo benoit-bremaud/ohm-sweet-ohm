@@ -716,3 +716,24 @@ def screen(
     d = " L".join(f"{x + dx * px:.1f} {y + h - dy * py:.1f}" for px, py in trace)
     o += f'  <path d="M{d}" stroke="{colour}" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>\n'
     return o
+
+
+def i_arrow(
+    x: float, y: float, label: str, up: bool = False, side: str = "left"
+) -> str:
+    """Current: small blue arrowhead on a vertical wire, pointing down (or up), label beside it (IEC 60375)."""
+    d = -1 if up else 1
+    tx, anchor = (x - 12, "end") if side == "left" else (x + 12, "start")
+    return (
+        f'  <path class="blue" d="M{x - 6} {y - 6 * d} H{x + 6} L{x} {y + 5 * d} Z"/>\n'
+        + text(tx, y + 4, label, "blue", 12, anchor, 700)
+    )
+
+
+def u_arrow(x: float, y1: float, y2: float, label: str, anchor: str = "end") -> str:
+    """Voltage: amber arrow beside the part, from y1 to its tip at y2 (the + end), label beside it."""
+    d = 1 if y2 > y1 else -1
+    o = f'  <path class="fa" stroke-width="2" d="M{x} {y1} V{y2 - 7 * d}"/>\n'
+    o += f'  <path class="amber" d="M{x - 5} {y2 - 9 * d} H{x + 5} L{x} {y2} Z"/>\n'
+    dx = -8 if anchor == "end" else 8
+    return o + text(x + dx, (y1 + y2) / 2 + 4, label, "amber", 12, anchor, 700)

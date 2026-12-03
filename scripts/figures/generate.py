@@ -27,6 +27,7 @@ import guide_30
 import guide_31
 import guide_32
 import guide_33
+import guide_40
 import guide_90
 import guide_93
 import guide_94
@@ -53,6 +54,7 @@ GUIDES = {
     "31_self_de_mode_commun": guide_31.FIGURES,
     "32_transformateur": guide_32.FIGURES,
     "33_relais": guide_33.FIGURES,
+    "40_diode_redressement": guide_40.FIGURES,
     "90_inspection_visuelle": guide_90.FIGURES,
     "93_tracage_signal": guide_93.FIGURES,
     "94_voie_temperature": guide_94.FIGURES,

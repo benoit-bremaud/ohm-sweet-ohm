@@ -20,6 +20,7 @@ Du plus simple au plus complexe : par nombre de bornes, puis du plus fréquent a
 | — | 2 | Résistifs | [13 Résistance fusible et fusible](13_fusible/README.md) | 5×20 mm, 1206 | 13 | 4 | relue | #85 |
 | — | 2 | Condensateurs | [20 Condensateur céramique (MLCC)](20_condensateur_ceramique/README.md) | 100 nF X7R 0603 | 20 | 5 | relue | #86 |
 | — | 2 | Condensateurs | [23 Condensateur tantale](23_condensateur_tantale/README.md) | 10 µF boîtier B | 23 | 4 | relue | #86 |
+| — | 2 | Diodes | [40 Diode de redressement](40_diode_redressement/README.md) | 1N4007, M7 | 40 | 7 | illustrée | #88 |
 | — | 2 | Résistifs | [12 Thermistance CTN/CTP](12_thermistance/README.md) | NTC 10k 3950 | 12 | 4 | relue | #85 |
 | — | 2 | Condensateurs | [21 Condensateur film](21_condensateur_film/README.md) | MKT 100 nF ; X2 (secteur, voir règles) | 21 | 4 | relue | #86 |
 | — | 2 | Condensateurs | [24 Supercondensateur](24_supercondensateur/README.md) | 1 F 5,5 V | 24 | 4 | relue | #86 |
@@ -33,7 +34,6 @@ Du plus simple au plus complexe : par nombre de bornes, puis du plus fréquent a
 
 | Ordre | Bornes | Famille | Fiche | Référence typique | N° | Figures | État | Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2 | Diodes | 40 Diode de redressement | 1N4007 | 40 | 0 | prévue | #88 |
 | 2 | 2 | Diodes | 43 LED | 5 mm, 0805 | 43 | 0 | prévue | #88 |
 | 3 | 2 | Diodes | 41 Diode Schottky | 1N5819, SS34 | 41 | 0 | prévue | #88 |
 | 4 | 2 | Diodes | 42 Diode Zener | BZX55C5V1 | 42 | 0 | prévue | #88 |
