@@ -399,6 +399,7 @@ Chronological operational logbook. Release history lives in `CHANGELOG.md` (from
   - **Found on the boards**: the 390 px figure is illegible (labels at 5–6 px), so narrow screens need a portrait figure layout; figures use system-ui while the page uses IBM Plex.
   - **Penpot gotchas**: boards take no per-side stroke (drawn as thin rectangles); stroke colours with alpha are rejected; absolute children inside a flex board need page coordinates; reorder flex children with `insertChild`, not `setParentIndex`.
   - **Build bricks filed** (sub-issues of #161, project 61): #218 migrate the Figma sources to Penpot (the Penpot project was found empty: the migration was never done), #219 design system, #220 site mock-ups, #221 tokens and full-width guide layout, #222 reading strip, #223 portrait figures, #224 French frame and string catalogue.
+  - **Catch-up on 2026-12-03** (owner asked for an audit of what landed since): the two-part guide template (#229), the drawing standards of 2026-12-02 and the mascot (#230) are folded in: guide components with a new `--accent-tint` (replaces `--copper-tint`), the mascot's places, figure types for #223. Owner, MCDA 430/500: keep the blue accent although the figures draw current in a near blue, links always underlined (over another accent hue, 410, which leads if one meaning per colour weighs 50; and another current colour, 300). The board sample draws no dashed `.flow` line, so the boards stay as drawn; scope comments on #220, #221, #223, #230.
 
 ## 2026-11-30
 
