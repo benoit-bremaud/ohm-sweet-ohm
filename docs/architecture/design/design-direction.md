@@ -256,7 +256,7 @@ The dot grid and double frame of PR #32 go; the figure palette of `elements.py` 
 
 ### Blue on the page, blue in the figures
 
-The accent `#1d4ed8` and the current arrows of the figures (`#2563eb`) are nearly the same blue in light, and the same `#60a5fa` in dark. Today the figures also use blue for highlighted labels, years and formulas, not only for current (34 figures). Owner, 2026-12-03: **option A**, keep the blue accent.
+The accent `#1d4ed8` and the current arrows of the figures (`#2563eb`) are nearly the same blue in light, and the same `#60a5fa` in dark. Today the figures also use blue for highlighted labels, years and formulas, not only for current (33 figures). Owner, 2026-12-03: **option A**, keep the blue accent.
 
 | Criterion | Weight | A keep the blue accent | B another accent hue (teal `#0f766e`) | C another colour for current |
 | --- | --- | --- | --- | --- |
