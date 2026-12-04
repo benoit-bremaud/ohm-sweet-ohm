@@ -388,7 +388,7 @@ The guides are French content (`CLAUDE.md`, Language); the specifications name t
   3. The reviewer opens a representative guide or block.
   4. The system gives the way to the public repository, its licences and how the site is built and checked.
 - **Extensions**:
-  - 2a. The reviewer does not read French: the system says which content is in English (the block pages, the repository); the language of the frame is settled in the i18n part of #181.
+  - 2a. The reviewer does not read French: the system says which content is in English (the block pages, the repository); the frame follows the page language (French first, decision L1 in [design-direction.md](../../design/design-direction.md#language-and-formats)).
 - **Needs and NFR**: N12, N11; NFR-1, NFR-3.
 - **Today**: `/` redirects (302) to the guides menu until the home page of #161; the frame states the licences but links neither to the repository nor to the author.
 

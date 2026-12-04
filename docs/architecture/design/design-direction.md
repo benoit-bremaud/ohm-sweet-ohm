@@ -1,6 +1,6 @@
 # Design direction, motion and language
 
-Three candidate directions for the redesign of Ohm Sweet Ohm, the motion rules and the language strategy (issue #181, epic #161); the owner picks one direction from the Penpot mood boards, then the build bricks are filed.
+The design direction of the Ohm Sweet Ohm redesign (issue #181, epic #161): four directions drawn as Penpot mood boards, the owner's choice of D with French first, the motion rules, the language strategy and the build bricks #218 to #224.
 
 ## Inputs
 
@@ -18,7 +18,7 @@ Three candidate directions for the redesign of Ohm Sweet Ohm, the motion rules a
 
 | Surface | Mode | Why |
 | --- | --- | --- |
-| Guide (`/depannage/<guide>`) | Read, secondary Operate | the presentation (sections 1 to 5, quiz) is read in full by the learner (UC13, extension 2a); « 6 Dépanner » is jumped into at the bench, probes in hand (N9) |
+| Guide (`/depannage/<guide>`) | Read, secondary Operate | the presentation (sections 1 to 5, quiz) is read in full by the learner (UC12, extension 2a); « 6 Dépanner » is jumped into at the bench, probes in hand (N9) |
 | Guide menu (`/depannage/`) | Operate | scanned to find the right guide by symptom or family (N2) |
 | Block page (`/blocks/<slug>`) | Read | a schematic and its specifications |
 | Home (new, replaces the `302`) | Experience, secondary Read | the work leads; the site is also the author's portfolio piece (N12) |
@@ -63,19 +63,19 @@ At 1440 px, the sheet uses the full width in three columns; the text keeps its 6
 ```
 
 - **768 px**: two columns (text and toc); the guide nav moves to the menu button.
-- **Figures** may span the text column and the right rail at 1440 px (wide decision trees, finding 7 of the audit).
-- **Print**: one column, no nav, cheat sheet at the end (NFR-2); folds print open, quiz answers included.
+- **Figures** may span the text column and the right rail at 1440 px (wide decision trees, finding 7 of the audit; landscape measurement figures by analogy).
+- **Print**: one column, no nav, cheat sheet at the end (NFR-2); folds print open, quiz answers included (a closed `<details>` does not render its content: a `beforeprint` script opens them, or `::details-content` where supported; to prove in #221).
 - **Cheat sheet**: the right rail carries the guide's « Aide-mémoire d'établi » section, so the bench thresholds stay in view while « 6 Dépanner » scrolls.
 
 ## Guide components (two-part template)
 
 | Component | Source | Look in D |
 | --- | --- | --- |
-| Safety box | `>` quotation, reserved to safety | `--hazard` on `--hazard-bg`, 3 px rule on the inline start, the mascot's warning pose at its head |
-| Anecdote, analogy | `<aside>`, once each per guide | `--accent-tint` ground, 3 px `--accent` rule on the inline start (replaces the copper box), the mascot's explaining pose at its head |
+| Safety box | `>` quotation, reserved to safety | `--hazard` on `--hazard-bg`, `--rule-strong` (2 px) on the inline start, the mascot's warning pose at its head |
+| Anecdote, analogy | `<aside>`, once each per guide | `--accent-tint` ground, `--rule-strong` (2 px) `--accent` rule on the inline start (replaces the copper box; the accent stays a rule and a pale tint, never text), the mascot's explaining pose at its head |
 | « Pour aller plus loin » | `<details>` folded by default | `--rule` border, `--ink-muted` summary with a chevron; one look for every fold (tree text, toc and cheat sheet on phone) |
-| Quiz | `<details>`, one answer fold per question inside it | the question fold looks like any fold; the answers fold without a second frame |
-| Reading strip | step of « 6 Dépanner » with a measurement | `--lcd` ground, `--lcd-ink` in IBM Plex Mono, `--meter` frame |
+| Quiz | `<details>`, one answer fold per question inside it | the question fold looks like any fold, the mascot's explaining pose at its head; the answers fold without a second frame |
+| Reading strip | step of « 6 Dépanner » with a measurement | `--lcd` ground, `--lcd-ink` in IBM Plex Mono, `--meter` frame (decorative: the text carries the reading, so the frame needs no 3:1) |
 
 The three boxes stay apart by shape and colour, never by colour alone: hazard red with the warning pose, accent tint with the explaining pose, the LCD strip in mono type.
 
@@ -155,23 +155,24 @@ Drawn in Penpot (`oso-system`, page « Mood boards »), exported here; same cont
 | A. Bench sheet | [a-bench-sheet-1440.png](mood-boards/a-bench-sheet-1440.png) | [a-bench-sheet-390.png](mood-boards/a-bench-sheet-390.png) |
 | B. Workshop | [b-workshop-1440.png](mood-boards/b-workshop-1440.png) | [b-workshop-390.png](mood-boards/b-workshop-390.png) |
 | C. Instrument panel | [c-instrument-panel-1440.png](mood-boards/c-instrument-panel-1440.png) | [c-instrument-panel-390.png](mood-boards/c-instrument-panel-390.png) |
+| D. Bench sheet with the instrument strip (chosen) | [d-bench-sheet-instrument-strip-1440.png](mood-boards/d-bench-sheet-instrument-strip-1440.png) | [d-bench-sheet-instrument-strip-390.png](mood-boards/d-bench-sheet-instrument-strip-390.png) |
 
 What the boards show:
 
 - **Full width**: at 1440 px the guide nav, the 65-character text column and the toc with the cheat sheet use the whole sheet; nothing is left empty.
-- **Illustrations**: the generated in-circuit measurement figure of guide 10 is imported unchanged; it sits naturally in A and D (same palette), on a white mat in B and C. It draws no current line, so it already meets the drawing standards of 2026-12-02.
-- **Illustrations at 390 px**: the landscape figure shrinks to about half its size and its labels fall to 5–6 px, unreadable on a phone (audit finding 7). Whatever the direction, the figures need a portrait layout for narrow screens (meter above, circuit below), generated by `scripts/figures`, in the same style: a build brick of its own (#223), decided per figure type:
+- **Illustrations**: the generated in-circuit measurement figure of guide 10 is imported unchanged; it sits naturally in A and D (same palette), on a white mat in B and C. It draws no dashed `.flow` line; it still uses blue for highlighted labels (« R1 · 100 kΩ », « mesurée »), which the colour rule below moves to ink in the guide retrofit (#241).
+- **Illustrations at 390 px**: the landscape figure shrinks to about half its size and its labels fall to 5–6 px, unreadable on a phone (audit finding 7 by analogy). Whatever the direction, the figures need a portrait layout for narrow screens (meter above, circuit below), generated by `scripts/figures`, in the same style: a build brick of its own (#223), decided per figure type:
 
   | Figure type (guides 10 and 40) | At 390 px |
   | --- | --- |
   | Measurement (in circuit, out of circuit, diode mode, voltage drop, four-wire) | portrait: meter above, circuit below |
   | Two set-ups side by side | portrait: the two set-ups stacked |
   | Timeline | portrait: vertical timeline |
-  | Cross-section, symbol and packages, visual clues, value reading | scaled; labels checked at 12 px or more, else portrait |
+  | Cross-section, symbol and packages, visual clues, value reading | portrait as well: their 12-unit labels in a 760-wide figure render at about 5.6 px on a phone; scaling passes only with labels of 26 units or more |
   | Decision tree | kept wide in a horizontal scroll box; the text version under it is the phone reading |
 
 - **Figure type**: figures use `system-ui`, the page IBM Plex; moving the figures to the chosen family is a refinement the style allows.
-- **Reading strip**: discreet in A and B, the strongest element in C.
+- **Reading strip**: discreet in A and B, the strongest element in C and D.
 
 ## Motion
 
@@ -182,18 +183,22 @@ Frequency rule first: guides are read and jumped into many times; nothing there 
 | Link, button, table row hover | colour only, gated by `(hover: hover) and (pointer: fine)` | `--duration-feedback` 120 ms, `--ease-out` |
 | Press | `scale(0.97)` on buttons only | 120 ms |
 | Toc active section | instant (scroll-linked, seen constantly) | none |
-| Fold (`details`: toc, cheat sheet, tree text, « Pour aller plus loin », quiz) | height reveal with `grid-template-rows: 0fr → 1fr`, opacity | `--duration-enter` 280 ms max |
+| Fold (`details`: toc, cheat sheet, tree text, « Pour aller plus loin », quiz) | height reveal with `grid-template-rows: 0fr → 1fr`, opacity, on `::details-content` where supported, instant elsewhere (to prove in #221) | `--duration-enter` 280 ms max |
 | Mobile menu | slide from its button, `translate` + opacity, interruptible transition | 220 ms |
-| Home first load | the one signature moment: the reading strip types its value once | 280 ms, no loop |
+| Home first load | the one signature moment: the reading strip types its value once; under reduced motion the value shows at once | 280 ms, no loop |
+| Block page first load | the bands enter once, staggered (in place) | `--duration-enter`, `--stagger`; reduced motion keeps the fade |
 | Theme change, anchor jump | none (`scroll-behavior: auto` under reduced motion) | |
 
-- **Reduced motion**: gentler, not zero: keep colour and opacity, drop travel and scale (`--enter-distance: 0px`, already in place); no loop anywhere.
-- **Figures**: static. The dashed current lines that run in a loop (`.flow`) are dropped by the drawing standards of 2026-12-02; the figures that still carry them are redrawn in the guide retrofit (#241). Until then they stop under reduced motion.
+- **Reduced motion**: gentler, not zero: keep colour and opacity, drop travel and scale (`--enter-distance: 0px`, already in place); no loop anywhere. The 120 ms hover colour change stays.
+- **Figures**: static. The dashed current lines that run in a loop (`.flow`) are dropped by the drawing standards of 2026-12-02. Twelve committed figures still use `.flow` (outside the decision trees), all stopped under reduced motion:
+  - component guides, redrawn in #241: guide 10, voltage drop and four-wire measurement;
+  - guides 00, 01, 02 and i2, added to the scope of #241: capacitor discharge (00), ohmmeter, DC and AC voltmeter, current mode, diode mode (01), parallel paths and voltage drop (02), ground clip (i2);
+  - the anatomy figure of guide i1, whose `.flow` is a looping halo on the selector, not a current: it becomes a static ring.
 - **Never**: `transition: all`, `ease-in`, animated `height`, motion on scroll-spy updates.
 
 ## Language and formats
 
-- **Site language** (decided, L1, see Decision): French first (the guides, the main content, are French since 2026-11-16); the frame, the menu, the home page and the 404 move to French. The block pages and the catalogue data stay English until a translation is decided: each page keeps its own correct `lang`, and English passages inside French pages carry `lang="en"` (WCAG 3.1.2).
+- **Site language** (decided, L1, see Decision): French first (the guides, the main content, are French since 2026-11-16); the frame, the menu, the home page and the 404 move to French. The block pages and the catalogue data stay English until a translation is decided: each page keeps its own correct `lang`, and English passages inside French pages carry `lang="en"` (WCAG 3.1.2). The frame follows the page language, as `Page.astro` does today: a block page (`lang="en"`) gets its frame from `en.json`, every other page from `fr.json`.
 - **English version**: none now (YAGNI); the URL scheme reserves subdirectories (`/en/…`) if one is added, with reciprocal `hreflang`, self-canonicals and an autonym switcher (`Français / English`, no flag). The « FR | EN » slot in the wireframes stays empty until then.
 - **Strings**: the frame strings leave the `CHROME` table of `Page.astro` for one catalogue per locale (`apps/web/src/i18n/fr.json`, `en.json`), stable semantic keys (`frame.skip`, `nav.guides`), whole sentences with placeholders, a test that fails on a missing key.
 - **Formats**: French conventions in French pages: decimal comma (`4,7 kΩ`), a narrow no-break space before the unit and before `;:!?`, ISO dates in data, `Intl.NumberFormat('fr')` where code formats a number; SI prefixes and unit symbols unchanged (`kΩ`, `µF`, `mA`).
@@ -213,7 +218,7 @@ Direction MCDA (scores 0–5, totals out of 500):
 | Build cost and longevity | 15 | 5 | 3 (one more family) | 3 (dates fast) | 4 |
 | **Total** | 100 | 440 | 370 | 395 | **445** |
 
-Sensitivity: with distinctiveness at 35 and readability at 15, A and C tie at 410 and D stays first at 425.
+Sensitivity: with distinctiveness at 35 and readability at 15, A and C tie at 410 and D stays first at 430. D's lead over A rests on distinctiveness outweighing build cost: with build cost at 20 and distinctiveness at 15, A leads (450 against 445).
 
 Language MCDA:
 
@@ -239,7 +244,8 @@ Boards of D: [1440 px](mood-boards/d-bench-sheet-instrument-strip-1440.png), [39
 | `--ink-muted` | `#5f6b7a` | `#9aa7b4` | secondary text |
 | `--rule` | `#d5dbe3` | `#30363d` | borders, table rules |
 | `--accent` | `#1d4ed8` | `#60a5fa` | links, active item (replaces `--copper`) |
-| `--accent-tint` | `#e8eefc` | `#16223a` | anecdote and analogy boxes (replaces `--copper-tint`); ink 12.7 / 13.4, muted ink 4.7 / 6.5, accent 5.8 / 6.2 |
+| `--accent-ink` | `#ffffff` | `#0d1117` | text on the accent: selection, skip link, schematic cartouche (replaces `--copper-ink`); 6.7 / 7.4 |
+| `--accent-tint` | `#e8eefc` | `#16223a` | anecdote and analogy boxes (replaces `--copper-tint` there only; table headers, table row hover and formulas take the neutral figure panel `#f3f5f8` / `#1c232c`, so blue stays for links); ink 12.7 / 13.4, muted ink 4.7 / 6.5, accent 5.8 / 6.2 |
 | `--hazard`, `--hazard-bg` | `#b91c1c`, `#fdecec` | `#f87171`, `#2d1517` | safety box |
 | `--lcd`, `--lcd-ink` | `#c9d6b0`, `#1a2016` | `#3a4a2e`, `#e8ecdf` | reading strip |
 | `--meter` | `#f2a900` | `#f2a900` | reading strip frame (fill or 2 px border, never text) |
@@ -249,29 +255,29 @@ The dot grid and double frame of PR #32 go; the figure palette of `elements.py` 
 
 ### Blue on the page, blue in the figures
 
-The accent `#1d4ed8` and the current arrows of the figures (`#2563eb`) are nearly the same blue. Owner, 2026-12-03: **option A**, keep the blue accent.
+The accent `#1d4ed8` and the current arrows of the figures (`#2563eb`) are nearly the same blue in light, and the same `#60a5fa` in dark. Today the figures also use blue for highlighted labels, years and formulas, not only for current (34 figures). Owner, 2026-12-03: **option A**, keep the blue accent.
 
 | Criterion | Weight | A keep the blue accent | B another accent hue (teal `#0f766e`) | C another colour for current |
 | --- | --- | --- | --- | --- |
 | One meaning per colour | 35 | 3 (underline separates links; the hue is shared) | 5 | 5 |
-| Continuity with D and the figures | 25 | 5 | 3 (D boards redrawn) | 1 (breaks the drawing standard, about 50 figures) |
+| Continuity with D and the figures | 25 | 5 | 3 (D boards redrawn) | 3 (current is drawn in blue in 10 figures; the colour is a house choice, not IEC) |
 | Contrast | 20 | 5 | 5 | 4 |
-| Effort | 20 | 5 | 3 | 1 |
-| **Total** | 100 | **430** | 410 | 300 |
+| Effort | 20 | 5 | 3 | 3 |
+| **Total** | 100 | **430** | 410 | 390 |
 
-Sensitivity: with one meaning per colour at 50 (then 20, 15, 15), B leads (430 against 400).
+Sensitivity: with one meaning per colour at 50 (then 20, 15, 15), B leads (430 against 400). Scores corrected on 2026-12-03 after review (C was 300 with « about 50 figures »); A stays first. The dark accent equal to the current blue was not stated when the owner chose: A is already scored as sharing the hue.
 
 Rules that keep the two blues apart:
 
 - on the page, blue means a link or the active item; links stay underlined, so blue is never the only cue;
-- in a figure, blue means current and amber means voltage (the house colours of the drawing standards);
-- the figure frame, the reading strip and the boxes carry no blue: the strip uses `--lcd` and `--meter`, the boxes use `--hazard` or `--accent-tint` with a rule.
+- in a figure, blue means current and amber means voltage (the house colours of the drawing standards); from the guide retrofit (#241) on, highlighted labels, years and formulas move from blue to ink or bold;
+- the figure frame and the reading strip carry no blue (the strip uses `--lcd` and `--meter`); the anecdote and analogy box carries the accent only as its rule and pale tint, never as text.
 
 ### Mascot
 
 « Ohm », a small Omega (#230), is drawn in the figure style; this direction reserves its places:
 
-- **Boxes**: explaining pose at the head of the anecdote and analogy boxes; warning pose at the head of the safety box. 24 px at 390 px, 32 px from 768 px; decorative (`alt=""`), the box keeps its text title.
+- **Boxes**: explaining pose at the head of the anecdote and analogy boxes and of the quiz; warning pose at the head of the safety box. 24 px at 390 px, 32 px from 768 px; decorative (`alt=""`), the box keeps its text title.
 - **Identity**: wordmark beside the mascot in the header; favicon from the neutral pose, legible at 16 px.
 - **Figures**: may point at a detail inside a cross-section or a schematic, never on a measurement path or over a reading.
 - **Not**: on every step, in the reading strip, or animated.
