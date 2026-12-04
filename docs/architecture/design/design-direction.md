@@ -77,7 +77,7 @@ At 1440 px, the sheet uses the full width in three columns; the text keeps its 6
 | Quiz | `<details>`, one answer fold per question inside it | the question fold looks like any fold, the mascot's explaining pose at its head; the answers fold without a second frame |
 | Reading strip | step of « 6 Dépanner » with a measurement | `--lcd` ground, `--lcd-ink` in IBM Plex Mono, `--meter` frame (decorative: the text carries the reading, so the frame needs no 3:1) |
 
-The three boxes stay apart by shape and colour, never by colour alone: hazard red with the warning pose, the anecdote and analogy box in accent tint, the quiz as a fold, the LCD strip in mono type.
+The boxes stay apart by shape and colour, never by colour alone: hazard red with the warning pose, the anecdote and analogy box in accent tint, the quiz as a fold, the LCD strip in mono type.
 
 ## Directions
 
@@ -246,7 +246,7 @@ Boards of D: [1440 px](mood-boards/d-bench-sheet-instrument-strip-1440.png), [39
 | `--accent` | `#1d4ed8` | `#60a5fa` | links, active item (replaces `--copper`) |
 | `--accent-ink` | `#ffffff` | `#0d1117` | text on the accent: selection, skip link, schematic cartouche (replaces `--copper-ink`); 6.7 / 7.4 |
 | `--accent-tint` | `#e8eefc` | `#16223a` | anecdote and analogy boxes (replaces `--copper-tint` there only, so blue stays for links); ink 12.7 / 13.4, muted ink 4.7 / 6.5, link 5.8 / 6.2 |
-| `--panel` | `#f3f5f8` | `#1c232c` | table headers, table row hover, formulas (the other `--copper-tint` uses; the light value is the figure panel, the dark one sits a step above `--sheet`); ink 13.5 / 13.4, muted ink 5.0 / 6.5 |
+| `--panel` | `#f3f5f8` | `#1c232c` | table headers, table row hover, formulas (the other `--copper-tint` uses; the light value is the figure panel, the dark one sits a step above `--sheet`); ink 13.5 / 13.4, muted ink 5.0 / 6.5, link 6.1 / 6.2 |
 | `--hazard`, `--hazard-bg` | `#b91c1c`, `#fdecec` | `#f87171`, `#2d1517` | safety box |
 | `--lcd`, `--lcd-ink` | `#c9d6b0`, `#1a2016` | `#3a4a2e`, `#e8ecdf` | reading strip |
 | `--meter` | `#f2a900` | `#f2a900` | reading strip frame (fill or 2 px border, never text) |
