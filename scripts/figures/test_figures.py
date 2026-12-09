@@ -473,7 +473,9 @@ def test_every_illustration_has_its_penpot_board() -> None:
     assert sorted(listed) == ILLUSTRATIONS
 
 
-@pytest.mark.parametrize("entry", MANIFEST["illustrations"], ids=lambda e: Path(e["svg"]).stem)
+@pytest.mark.parametrize(
+    "entry", MANIFEST["illustrations"], ids=lambda e: Path(e["svg"]).stem
+)
 def test_manifest_entry_names_a_penpot_board(entry: dict[str, str]) -> None:
     assert set(entry) == {"svg", "file", "fileId", "page", "board", "boardId"}
     assert entry["file"] == "oso-illustrations"
