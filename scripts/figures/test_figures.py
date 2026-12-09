@@ -473,6 +473,13 @@ def test_every_illustration_has_its_penpot_board() -> None:
     assert sorted(listed) == ILLUSTRATIONS
 
 
+def test_manifest_names_one_project_file_and_distinct_boards() -> None:
+    entries = MANIFEST["illustrations"]
+    assert re.fullmatch(UUID, MANIFEST["project"])
+    assert len({entry["fileId"] for entry in entries}) == 1
+    assert len({entry["boardId"] for entry in entries}) == len(entries)
+
+
 @pytest.mark.parametrize(
     "entry", MANIFEST["illustrations"], ids=lambda e: Path(e["svg"]).stem
 )
@@ -482,7 +489,6 @@ def test_manifest_entry_names_a_penpot_board(entry: dict[str, str]) -> None:
     assert re.fullmatch(UUID, entry["fileId"])
     assert re.fullmatch(UUID, entry["boardId"])
     assert entry["page"] and entry["board"]
-    assert re.fullmatch(UUID, MANIFEST["project"])
 
 
 # Static drawing elements only: no script, animation, link, image or foreign content.
