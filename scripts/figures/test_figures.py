@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
@@ -445,7 +446,7 @@ def test_contact_test_circuit_shows_its_source_resistor_and_current() -> None:
     assert guide_33.TEST_VOLTS <= 50
 
 
-# Illustrations drawn in Figma and committed as exports: no generator to compare with, so check
+# Illustrations drawn in Penpot and committed as exports: no generator to compare with, so check
 # they are safe to serve (nothing fetched or executed). Mermaid trees are checked by the web tests.
 GENERATED = {param.values[0] for param in FIGURES}
 ILLUSTRATIONS = sorted(
@@ -453,11 +454,41 @@ ILLUSTRATIONS = sorted(
     for path in generate.ROOT.glob("*/*.svg")
     if path not in GENERATED and not re.fullmatch(r"arbre-\d+\.svg", path.name)
 )
+REPO = generate.ROOT.parent
+MANIFEST = json.loads(
+    (REPO / "docs/architecture/design/penpot-manifest.json").read_text(encoding="utf-8")
+)
+UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 
 
 def test_illustrations_are_found() -> None:
     names = {path.name for path in ILLUSTRATIONS}
     assert {"joints.svg", "indices.svg"} <= names
+
+
+def test_every_illustration_has_its_penpot_board() -> None:
+    """The manifest and the committed illustrations list the same files, both ways."""
+    listed = [REPO / entry["svg"] for entry in MANIFEST["illustrations"]]
+    assert len(listed) == len(set(listed))
+    assert sorted(listed) == ILLUSTRATIONS
+
+
+def test_manifest_names_one_project_file_and_distinct_boards() -> None:
+    entries = MANIFEST["illustrations"]
+    assert re.fullmatch(UUID, MANIFEST["project"])
+    assert len({entry["fileId"] for entry in entries}) == 1
+    assert len({entry["boardId"] for entry in entries}) == len(entries)
+
+
+@pytest.mark.parametrize(
+    "entry", MANIFEST["illustrations"], ids=lambda e: Path(e["svg"]).stem
+)
+def test_manifest_entry_names_a_penpot_board(entry: dict[str, str]) -> None:
+    assert set(entry) == {"svg", "file", "fileId", "page", "board", "boardId"}
+    assert entry["file"] == "oso-illustrations"
+    assert re.fullmatch(UUID, entry["fileId"])
+    assert re.fullmatch(UUID, entry["boardId"])
+    assert entry["page"] and entry["board"]
 
 
 # Static drawing elements only: no script, animation, link, image or foreign content.

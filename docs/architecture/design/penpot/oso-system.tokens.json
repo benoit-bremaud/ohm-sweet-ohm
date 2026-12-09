@@ -1,0 +1,251 @@
+{
+  "color\/light": {
+    "color": {
+      "ink": {
+        "$value": "#15202b",
+        "$type": "color",
+        "$description": ""
+      },
+      "rule": {
+        "$value": "#cfd5dc",
+        "$type": "color",
+        "$description": ""
+      },
+      "paper": {
+        "$value": "#f7f8fa",
+        "$type": "color",
+        "$description": ""
+      },
+      "grid": {
+        "$value": "#dfe3e8",
+        "$type": "color",
+        "$description": ""
+      },
+      "copper": {
+        "$value": "#9a5a1e",
+        "$type": "color",
+        "$description": ""
+      },
+      "hazard-bg": {
+        "$value": "#fbe9e7",
+        "$type": "color",
+        "$description": ""
+      },
+      "figure-mat": {
+        "$value": "#ffffff",
+        "$type": "color",
+        "$description": ""
+      },
+      "sheet": {
+        "$value": "#ffffff",
+        "$type": "color",
+        "$description": ""
+      },
+      "copper-tint": {
+        "$value": "#f6ece2",
+        "$type": "color",
+        "$description": ""
+      },
+      "hazard": {
+        "$value": "#8a1c1c",
+        "$type": "color",
+        "$description": ""
+      },
+      "copper-ink": {
+        "$value": "#ffffff",
+        "$type": "color",
+        "$description": ""
+      },
+      "ink-muted": {
+        "$value": "#4f5b67",
+        "$type": "color",
+        "$description": ""
+      }
+    }
+  },
+  "color\/dark": {
+    "color": {
+      "ink": {
+        "$value": "#e8edf2",
+        "$type": "color",
+        "$description": ""
+      },
+      "rule": {
+        "$value": "#33404c",
+        "$type": "color",
+        "$description": ""
+      },
+      "paper": {
+        "$value": "#10161c",
+        "$type": "color",
+        "$description": ""
+      },
+      "grid": {
+        "$value": "#1f2830",
+        "$type": "color",
+        "$description": ""
+      },
+      "copper": {
+        "$value": "#d79a5a",
+        "$type": "color",
+        "$description": ""
+      },
+      "hazard-bg": {
+        "$value": "#3a1a16",
+        "$type": "color",
+        "$description": ""
+      },
+      "figure-mat": {
+        "$value": "#ffffff",
+        "$type": "color",
+        "$description": ""
+      },
+      "sheet": {
+        "$value": "#171f27",
+        "$type": "color",
+        "$description": ""
+      },
+      "copper-tint": {
+        "$value": "#2a2119",
+        "$type": "color",
+        "$description": ""
+      },
+      "hazard": {
+        "$value": "#ffb4a8",
+        "$type": "color",
+        "$description": ""
+      },
+      "copper-ink": {
+        "$value": "#10161c",
+        "$type": "color",
+        "$description": ""
+      },
+      "ink-muted": {
+        "$value": "#a4afba",
+        "$type": "color",
+        "$description": ""
+      }
+    }
+  },
+  "size": {
+    "space": {
+      "1": {
+        "$value": "4",
+        "$type": "spacing",
+        "$description": ""
+      },
+      "2": {
+        "$value": "8",
+        "$type": "spacing",
+        "$description": ""
+      },
+      "3": {
+        "$value": "12",
+        "$type": "spacing",
+        "$description": ""
+      },
+      "4": {
+        "$value": "16",
+        "$type": "spacing",
+        "$description": ""
+      },
+      "6": {
+        "$value": "24",
+        "$type": "spacing",
+        "$description": ""
+      },
+      "8": {
+        "$value": "32",
+        "$type": "spacing",
+        "$description": ""
+      },
+      "12": {
+        "$value": "48",
+        "$type": "spacing",
+        "$description": ""
+      }
+    },
+    "size": {
+      "title": {
+        "$value": "20",
+        "$type": "fontSizes",
+        "$description": ""
+      },
+      "body": {
+        "$value": "16",
+        "$type": "fontSizes",
+        "$description": ""
+      },
+      "label": {
+        "$value": "15",
+        "$type": "fontSizes",
+        "$description": ""
+      },
+      "caption": {
+        "$value": "13",
+        "$type": "fontSizes",
+        "$description": ""
+      }
+    },
+    "radius": {
+      "sheet": {
+        "$value": "2",
+        "$type": "borderRadius",
+        "$description": ""
+      }
+    },
+    "rule": {
+      "strong": {
+        "$value": "2",
+        "$type": "borderWidth",
+        "$description": ""
+      }
+    },
+    "layout": {
+      "grid-step": {
+        "$value": "24",
+        "$type": "sizing",
+        "$description": ""
+      },
+      "sheet-max": {
+        "$value": "1280",
+        "$type": "sizing",
+        "$description": ""
+      },
+      "target-min": {
+        "$value": "44",
+        "$type": "sizing",
+        "$description": ""
+      }
+    }
+  },
+  "$themes": [
+    {
+      "id": "508e9c7e-bdf0-8046-8009-114b93c98070",
+      "name": "light",
+      "group": "scheme",
+      "description": "",
+      "isSource": false,
+      "selectedTokenSets": {
+        "color\/light": "enabled",
+        "size": "enabled"
+      }
+    },
+    {
+      "id": "508e9c7e-bdf0-8046-8009-114b93d2a540",
+      "name": "dark",
+      "group": "scheme",
+      "description": "",
+      "isSource": false,
+      "selectedTokenSets": {
+        "color\/dark": "enabled",
+        "size": "enabled"
+      }
+    }
+  ],
+  "$metadata": {
+    "tokenSetOrder": ["color\/light", "color\/dark", "size"],
+    "activeThemes": [],
+    "activeSets": []
+  }
+}
