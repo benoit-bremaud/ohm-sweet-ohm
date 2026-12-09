@@ -1,0 +1,21 @@
+{
+  "project": "701afee9-4abd-8027-8008-f9b060fecba0",
+  "illustrations": [
+    {
+      "svg": "troubleshooting/90_inspection_visuelle/indices.svg",
+      "file": "oso-illustrations",
+      "fileId": "701afee9-4abd-8027-8008-f9b06121c7e2",
+      "page": "9 Board techniques",
+      "board": "90 · indices",
+      "boardId": "66eb6d2f-6512-8030-8009-114cdb72d9c3"
+    },
+    {
+      "svg": "troubleshooting/90_inspection_visuelle/joints.svg",
+      "file": "oso-illustrations",
+      "fileId": "701afee9-4abd-8027-8008-f9b06121c7e2",
+      "page": "9 Board techniques",
+      "board": "90 · joints de brasure",
+      "boardId": "66eb6d2f-6512-8030-8009-114d11d4516b"
+    }
+  ]
+}
