@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import runpy
+
 import pytest
 
 import design_tokens as dt
@@ -110,3 +112,9 @@ def test_rounding_never_turns_a_failing_ratio_into_a_pass() -> None:
     assert "| 4.50 | 4.5 | NO |" in dt.contrast_table(
         {"light": colours, "dark": colours}
     )
+
+
+def test_main_prints_the_committed_table(capsys: pytest.CaptureFixture[str]) -> None:
+    runpy.run_path(str(dt.__file__), run_name="__main__")
+    doc = dt.CONTRAST_DOC.read_text(encoding="utf-8")
+    assert capsys.readouterr().out == doc[doc.index("| Pair |") :]
