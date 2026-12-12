@@ -33,7 +33,7 @@ Project `ohm-sweet-ohm` (`701afee9-4abd-8027-8008-f9b060fecba0`) on the local in
 
 | File | Content |
 | --- | --- |
-| `oso-system` | mood boards (#181); tokens `color/light`, `color/dark` (12 each) and `size` (16), themes `scheme/light` and `scheme/dark`, exported to `penpot/oso-system.tokens.json`; Foundations specimen bound to the tokens, exported to `penpot/foundations-light.png` and `penpot/foundations-dark.png` |
+| `oso-system` | mood boards (#181); tokens `color/light`, `color/dark` (12 each) and `size` (16), themes `scheme/light` and `scheme/dark`, exported to `penpot/oso-system.tokens.json`; Foundations specimen bound to the tokens, exported to `penpot/foundations-light.png` and `penpot/foundations-dark.png`; direction D (#219): sets `target/color/light`, `target/color/dark` (14 colours each plus `focus`) and `target/base`, themes `target/light` and `target/dark` (the sets above mirror the code until #221); Foundations D exported to `penpot/foundations-d-light.png` and `penpot/foundations-d-dark.png`; Components page (every component in every state) exported to `penpot/components-light.png` and `penpot/components-dark.png`; measured contrast in [contrast.md](contrast.md) |
 | `oso-site` | empty content pages (Flows, Wireframes, Mock-ups mobile, Mock-ups desktop, Prototype) |
 | `oso-illustrations` | the two guide 90 illustrations, with editable texts; board ids in `penpot-manifest.json` |
 

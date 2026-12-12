@@ -219,6 +219,454 @@
       }
     }
   },
+  "target\/color\/light": {
+    "color": {
+      "ink": {
+        "$value": "#1f2933",
+        "$type": "color",
+        "$description": ""
+      },
+      "rule": {
+        "$value": "#d5dbe3",
+        "$type": "color",
+        "$description": ""
+      },
+      "paper": {
+        "$value": "#f7f8fa",
+        "$type": "color",
+        "$description": ""
+      },
+      "meter": {
+        "$value": "#f2a900",
+        "$type": "color",
+        "$description": ""
+      },
+      "accent-tint": {
+        "$value": "#e8eefc",
+        "$type": "color",
+        "$description": ""
+      },
+      "focus": {
+        "$value": "{color.accent}",
+        "$type": "color",
+        "$description": ""
+      },
+      "hazard-bg": {
+        "$value": "#fdecec",
+        "$type": "color",
+        "$description": ""
+      },
+      "sheet": {
+        "$value": "#ffffff",
+        "$type": "color",
+        "$description": ""
+      },
+      "hazard": {
+        "$value": "#b91c1c",
+        "$type": "color",
+        "$description": ""
+      },
+      "lcd-ink": {
+        "$value": "#1a2016",
+        "$type": "color",
+        "$description": ""
+      },
+      "accent-ink": {
+        "$value": "#ffffff",
+        "$type": "color",
+        "$description": ""
+      },
+      "lcd": {
+        "$value": "#c9d6b0",
+        "$type": "color",
+        "$description": ""
+      },
+      "panel": {
+        "$value": "#f3f5f8",
+        "$type": "color",
+        "$description": ""
+      },
+      "ink-muted": {
+        "$value": "#5f6b7a",
+        "$type": "color",
+        "$description": ""
+      },
+      "accent": {
+        "$value": "#1d4ed8",
+        "$type": "color",
+        "$description": ""
+      }
+    }
+  },
+  "target\/color\/dark": {
+    "color": {
+      "ink": {
+        "$value": "#e6edf3",
+        "$type": "color",
+        "$description": ""
+      },
+      "rule": {
+        "$value": "#30363d",
+        "$type": "color",
+        "$description": ""
+      },
+      "paper": {
+        "$value": "#0d1117",
+        "$type": "color",
+        "$description": ""
+      },
+      "meter": {
+        "$value": "#f2a900",
+        "$type": "color",
+        "$description": ""
+      },
+      "accent-tint": {
+        "$value": "#16223a",
+        "$type": "color",
+        "$description": ""
+      },
+      "focus": {
+        "$value": "{color.accent}",
+        "$type": "color",
+        "$description": ""
+      },
+      "hazard-bg": {
+        "$value": "#2d1517",
+        "$type": "color",
+        "$description": ""
+      },
+      "sheet": {
+        "$value": "#161b22",
+        "$type": "color",
+        "$description": ""
+      },
+      "hazard": {
+        "$value": "#f87171",
+        "$type": "color",
+        "$description": ""
+      },
+      "lcd-ink": {
+        "$value": "#e8ecdf",
+        "$type": "color",
+        "$description": ""
+      },
+      "accent-ink": {
+        "$value": "#0d1117",
+        "$type": "color",
+        "$description": ""
+      },
+      "lcd": {
+        "$value": "#3a4a2e",
+        "$type": "color",
+        "$description": ""
+      },
+      "panel": {
+        "$value": "#1c232c",
+        "$type": "color",
+        "$description": ""
+      },
+      "ink-muted": {
+        "$value": "#9aa7b4",
+        "$type": "color",
+        "$description": ""
+      },
+      "accent": {
+        "$value": "#60a5fa",
+        "$type": "color",
+        "$description": ""
+      }
+    }
+  },
+  "target\/base": {
+    "font": {
+      "sans": {
+        "$value": ["IBM Plex Sans"],
+        "$type": "fontFamilies",
+        "$description": ""
+      },
+      "mono": {
+        "$value": ["IBM Plex Mono"],
+        "$type": "fontFamilies",
+        "$description": ""
+      }
+    },
+    "weight": {
+      "regular": {
+        "$value": "400",
+        "$type": "fontWeights",
+        "$description": ""
+      },
+      "semibold": {
+        "$value": "600",
+        "$type": "fontWeights",
+        "$description": ""
+      },
+      "bold": {
+        "$value": "700",
+        "$type": "fontWeights",
+        "$description": ""
+      }
+    },
+    "type": {
+      "ui": {
+        "$value": "15",
+        "$type": "fontSizes",
+        "$description": ""
+      },
+      "reading": {
+        "$value": "20",
+        "$type": "fontSizes",
+        "$description": ""
+      },
+      "overline": {
+        "$value": "12",
+        "$type": "fontSizes",
+        "$description": ""
+      },
+      "body": {
+        "$value": "17",
+        "$type": "fontSizes",
+        "$description": ""
+      },
+      "lead": {
+        "$value": "19",
+        "$type": "fontSizes",
+        "$description": ""
+      },
+      "small": {
+        "$value": "14",
+        "$type": "fontSizes",
+        "$description": ""
+      },
+      "h2": {
+        "$value": "24",
+        "$type": "fontSizes",
+        "$description": ""
+      },
+      "display": {
+        "$value": "40",
+        "$type": "fontSizes",
+        "$description": ""
+      },
+      "caption": {
+        "$value": "13",
+        "$type": "fontSizes",
+        "$description": ""
+      }
+    },
+    "tracking": {
+      "overline": {
+        "$value": "1.2",
+        "$type": "letterSpacing",
+        "$description": ""
+      },
+      "table-head": {
+        "$value": "0.6",
+        "$type": "letterSpacing",
+        "$description": ""
+      }
+    },
+    "radius": {
+      "box": {
+        "$value": "4",
+        "$type": "borderRadius",
+        "$description": ""
+      }
+    },
+    "focus": {
+      "width": {
+        "$value": "2",
+        "$type": "borderWidth",
+        "$description": ""
+      },
+      "offset": {
+        "$value": "2",
+        "$type": "spacing",
+        "$description": ""
+      }
+    },
+    "text": {
+      "ui": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Sans"],
+          "fontSizes": "{type.ui}",
+          "fontWeights": "{weight.regular}",
+          "letterSpacing": "0",
+          "lineHeights": "1.5"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "reading": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Mono"],
+          "fontSizes": "{type.reading}",
+          "fontWeights": "{weight.semibold}",
+          "letterSpacing": "0",
+          "lineHeights": "1.5"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "overline": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Mono"],
+          "fontSizes": "{type.overline}",
+          "fontWeights": "{weight.semibold}",
+          "letterSpacing": "{tracking.overline}",
+          "lineHeights": "1.5",
+          "textCase": "uppercase"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "body": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Sans"],
+          "fontSizes": "{type.body}",
+          "fontWeights": "{weight.regular}",
+          "letterSpacing": "0",
+          "lineHeights": "1.5"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "index": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Mono"],
+          "fontSizes": "{type.caption}",
+          "fontWeights": "{weight.regular}",
+          "letterSpacing": "0",
+          "lineHeights": "1.5"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "lead": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Sans"],
+          "fontSizes": "{type.lead}",
+          "fontWeights": "{weight.regular}",
+          "letterSpacing": "0",
+          "lineHeights": "1.5"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "small": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Sans"],
+          "fontSizes": "{type.small}",
+          "fontWeights": "{weight.regular}",
+          "letterSpacing": "0",
+          "lineHeights": "1.5"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "wordmark": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Sans"],
+          "fontSizes": "{type.reading}",
+          "fontWeights": "{weight.bold}",
+          "letterSpacing": "0",
+          "lineHeights": "1.5"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "h2": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Sans"],
+          "fontSizes": "{type.h2}",
+          "fontWeights": "{weight.semibold}",
+          "letterSpacing": "0",
+          "lineHeights": "1.25"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "value": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Mono"],
+          "fontSizes": "{type.ui}",
+          "fontWeights": "{weight.regular}",
+          "letterSpacing": "0",
+          "lineHeights": "1.5"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "table-head": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Sans"],
+          "fontSizes": "{type.caption}",
+          "fontWeights": "{weight.semibold}",
+          "letterSpacing": "{tracking.table-head}",
+          "lineHeights": "1.5",
+          "textCase": "uppercase"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "reading-label": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Mono"],
+          "fontSizes": "{type.overline}",
+          "fontWeights": "{weight.semibold}",
+          "letterSpacing": "{tracking.overline}",
+          "lineHeights": "1.5",
+          "textCase": "uppercase"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "display": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Sans"],
+          "fontSizes": "{type.display}",
+          "fontWeights": "{weight.semibold}",
+          "letterSpacing": "0",
+          "lineHeights": "1.15"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "caption": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Sans"],
+          "fontSizes": "{type.caption}",
+          "fontWeights": "{weight.regular}",
+          "letterSpacing": "0",
+          "lineHeights": "1.5"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "ui-strong": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Sans"],
+          "fontSizes": "{type.ui}",
+          "fontWeights": "{weight.semibold}",
+          "letterSpacing": "0",
+          "lineHeights": "1.5"
+        },
+        "$type": "typography",
+        "$description": ""
+      },
+      "reading-plain": {
+        "$value": {
+          "fontFamilies": ["IBM Plex Mono"],
+          "fontSizes": "{type.reading}",
+          "fontWeights": "{weight.regular}",
+          "letterSpacing": "0",
+          "lineHeights": "1.5"
+        },
+        "$type": "typography",
+        "$description": ""
+      }
+    }
+  },
   "$themes": [
     {
       "id": "508e9c7e-bdf0-8046-8009-114b93c98070",
@@ -241,10 +689,41 @@
         "color\/dark": "enabled",
         "size": "enabled"
       }
+    },
+    {
+      "id": "6cc4cd6a-a6a2-80fe-8009-115c76f3ca10",
+      "name": "light",
+      "group": "target",
+      "description": "",
+      "isSource": false,
+      "selectedTokenSets": {
+        "target\/color\/light": "enabled",
+        "target\/base": "enabled",
+        "size": "enabled"
+      }
+    },
+    {
+      "id": "6cc4cd6a-a6a2-80fe-8009-115c7e97320a",
+      "name": "dark",
+      "group": "target",
+      "description": "",
+      "isSource": false,
+      "selectedTokenSets": {
+        "target\/base": "enabled",
+        "size": "enabled",
+        "target\/color\/dark": "enabled"
+      }
     }
   ],
   "$metadata": {
-    "tokenSetOrder": ["color\/light", "color\/dark", "size"],
+    "tokenSetOrder": [
+      "color\/light",
+      "color\/dark",
+      "size",
+      "target\/color\/light",
+      "target\/color\/dark",
+      "target\/base"
+    ],
     "activeThemes": [],
     "activeSets": []
   }
