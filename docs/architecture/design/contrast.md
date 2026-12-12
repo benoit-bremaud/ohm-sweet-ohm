@@ -6,7 +6,7 @@ WCAG 2.2 contrast of every colour pair the D components use, computed from the t
 - Floors: 4.5:1 for text (1.4.3), 3:1 for focus ring, active bar and safety rule (1.4.11).
 - Exempt: `color.rule` borders and table rules (decorative, never the only boundary of a control) and `color.meter` (decorative frame of the reading strip, never text).
 - `color.focus` is `{color.accent}`.
-- Regenerate: `dt.contrast_table` in `scripts/figures/design_tokens.py`; the test fails when this table is stale.
+- Regenerate the table: `python3 scripts/figures/design_tokens.py`; the test fails when this table is stale. Ratios are shown rounded to 0.01 but compared unrounded.
 
 | Pair | Foreground | Background | Theme | Ratio | Required | Pass |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,6 +42,12 @@ WCAG 2.2 contrast of every colour pair the D components use, computed from the t
 | safety box title | `color.hazard` | `color.hazard-bg` | dark | 6.17 | 4.5 | yes |
 | faulty verdict in a table | `color.hazard` | `color.sheet` | light | 6.47 | 4.5 | yes |
 | faulty verdict in a table | `color.hazard` | `color.sheet` | dark | 6.25 | 4.5 | yes |
+| faulty verdict in a table on the page | `color.hazard` | `color.paper` | light | 6.09 | 4.5 | yes |
+| faulty verdict in a table on the page | `color.hazard` | `color.paper` | dark | 6.84 | 4.5 | yes |
+| faulty verdict, hovered row | `color.hazard` | `color.panel` | light | 5.92 | 4.5 | yes |
+| faulty verdict, hovered row | `color.hazard` | `color.panel` | dark | 5.72 | 4.5 | yes |
+| link in the safety box | `color.accent` | `color.hazard-bg` | light | 5.87 | 4.5 | yes |
+| link in the safety box | `color.accent` | `color.hazard-bg` | dark | 6.71 | 4.5 | yes |
 | reading strip | `color.lcd-ink` | `color.lcd` | light | 10.88 | 4.5 | yes |
 | reading strip | `color.lcd-ink` | `color.lcd` | dark | 7.96 | 4.5 | yes |
 | focus ring | `color.focus` | `color.paper` | light | 6.31 | 3.0 | yes |

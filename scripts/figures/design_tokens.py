@@ -36,6 +36,9 @@ PAIRS: tuple[tuple[str, str, float, str], ...] = (
     ("accent-ink", "accent", TEXT, "selection, skip link"),
     ("hazard", "hazard-bg", TEXT, "safety box title"),
     ("hazard", "sheet", TEXT, "faulty verdict in a table"),
+    ("hazard", "paper", TEXT, "faulty verdict in a table on the page"),
+    ("hazard", "panel", TEXT, "faulty verdict, hovered row"),
+    ("accent", "hazard-bg", TEXT, "link in the safety box"),
     ("lcd-ink", "lcd", TEXT, "reading strip"),
     ("focus", "paper", GRAPHIC, "focus ring"),
     ("focus", "sheet", GRAPHIC, "focus ring"),
@@ -57,12 +60,19 @@ def direction_table(text: str | None = None) -> dict[str, dict[str, str]]:
         if len(cells) < 3 or "#" not in cells[1]:
             continue
         names = re.findall(r"`--([a-z-]+)`", cells[0])
-        for theme, cell in zip(THEMES, cells[1:3]):
+        for theme, cell in zip(THEMES, cells[1:3], strict=True):
             values = re.findall(r"`(#[0-9a-f]{6})`", cell)
             if len(values) != len(names):
                 raise ValueError(f"token row does not match its values: {line}")
-            table[theme].update(zip(names, values))
+            table[theme].update(zip(names, values, strict=True))
     return table
+
+
+def direction_colours() -> dict[str, dict[str, str]]:
+    """The direction table plus focus, which aliases accent as in the Penpot sets."""
+    return {
+        theme: {**c, "focus": c["accent"]} for theme, c in direction_table().items()
+    }
 
 
 def penpot_colours(tokens: dict, theme: str) -> dict[str, str]:
@@ -102,9 +112,9 @@ def contrast(foreground: str, background: str) -> float:
 
 
 def contrast_rows(colours: dict[str, dict[str, str]]) -> list[tuple]:
-    """(fg, bg, theme, ratio rounded to 0.01, required, use) for every pair and theme."""
+    """(fg, bg, theme, ratio, required, use) for every pair and theme; ratio not rounded."""
     return [
-        (fg, bg, theme, round(contrast(colours[theme][fg], colours[theme][bg]), 2), need, use)
+        (fg, bg, theme, contrast(colours[theme][fg], colours[theme][bg]), need, use)
         for fg, bg, need, use in PAIRS
         for theme in THEMES
     ]
@@ -122,3 +132,7 @@ def contrast_table(colours: dict[str, dict[str, str]]) -> str:
             f"| {use} | `color.{fg}` | `color.{bg}` | {theme} | {ratio:.2f} | {need} | {verdict} |"
         )
     return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    print(contrast_table(direction_colours()), end="")
