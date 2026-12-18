@@ -15,7 +15,7 @@
     "@ohm-sweet-ohm/schemas": "workspace:*"
   },
   "devDependencies": {
-    "@testcontainers/postgresql": "12.2.1",
-    "tsx": "4.23.15"
+    "@testcontainers/postgresql": "12.2.3",
+    "tsx": "4.23.16"
   }
 }
