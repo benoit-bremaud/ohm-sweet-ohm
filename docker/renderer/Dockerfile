@@ -1,7 +1,7 @@
 # Catalogue renderer: KiCad 9 (schematic to SVG) plus Inkscape (crop to the drawing).
 # Inkscape is pinned: a new version must be a deliberate change, not a side effect of a rebuild.
 # See docs/architecture/decisions/0002-schematic-rendering.md.
-FROM kicad/kicad:9.0.9@sha256:e638b79b0321f29395a5b783e94bb9f3c73303e8da15da27b8f5cb4b67a37729
+FROM kicad/kicad:10.0.9@sha256:a76312572fee46b01e877c387935de542c5715d5c538ae7a6b3557663e92cc10
 
 USER root
 RUN apt-get update \
